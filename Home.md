@@ -1,1 +1,54 @@
-Welcome to the AutoAutoAP wiki!
+# Ascension planner wiki
+
+A planner for Egg, Inc. virtue ascensions, with searches that look for the fastest route to a Truth Egg (TE) target. This wiki explains how it works in more detail than the site does.
+
+> **Beta site now, live site soon:** Hide from the public, Light pricing the instant answer's routes at once, the About and privacy page, and a few fixes (near-tie wording for fewer ascensions, search limits that follow the instant answer, and the hours-filter fix) are on the beta site now and are coming to the live site soon. The pages below say where each one applies. To have rows removed on the live site today, message Williamthe5thc on Discord.
+
+It is an unofficial fan tool, built on **Joo's Auto Ascension Planner** and the **wasmegg tools**. It is not affiliated with, or endorsed by, Auxbrain, the makers of Egg, Inc. The maintainer is **Williamthe5thc** (Discord).
+
+## What it does
+
+You reach a TE target by ascending at a stop, prestiging, ascending at a higher one, and so on. A **route** is that list of stops, like `195 219 248 286 327 490`. Two routes to the same target can finish about twelve days apart on a plan that runs roughly two years, so the choice of stops matters.
+
+The planner gives you:
+
+- an **instant answer**: a fast estimate of the best routes for your save, in seconds;
+- **Check exactly**: the full simulator priced on your save, to confirm it;
+- a **Stronger check** (Light, Fast, Exact, Very high) that looks near the instant answer for something faster;
+- **Exhaustive**: every route in boxes you set, when you want an answer that is proven inside them;
+- **Highest TE by a date**: how much TE you can have by a date, such as Egg Day.
+
+Everything runs in your browser. Nothing goes to the leaderboard until you tick an agreement and press a button.
+
+## Start here
+
+- [[Getting started]]: load a save, set up your hours, find the screens.
+- [[Instant answer]]: how the instant answer is built, what it leaves out, and why a search can still beat it.
+- [[FAQ]]: short answers to the questions testers ask most.
+
+## All pages
+
+| Page | What it covers |
+|---|---|
+| [[Getting started]] | Loading a save, Your setup, the screens |
+| [[Instant answer]] | How it works, Check exactly, what it does not model |
+| [[Search nearby]] | Light, Fast, Exact, Very high, and what each finds |
+| [[Exhaustive]] | Boxes, cost, and what it proves |
+| [[Highest TE by a date]] | The by-date screen and Prestige by (experimental) |
+| [[Build-up and low-TE accounts]] | Continue my build-up, Finish without buying, low-TE starts |
+| [[Leaderboard]] | Compare, sending runs, CSVs, Hide from the public |
+| [[Long runs]] | Workers, memory, hidden tabs, carry-on, the phone watch |
+| [[Privacy and security]] | What stays on your computer, what is sent, retention |
+| [[FAQ]] | Common questions |
+| [[Technical overview]] | How it is built: architecture, tables, searches, reliability, the collector, upstream sync |
+
+## About the numbers
+
+Where this wiki gives a time or a result, it says how it was measured. Most figures come from players' runs so far, and the samples are small. The planner's Science tab (How it works) holds the dated checks, and `FOR_MATH_NERDS.md` in the repository has the search math.
+
+## Links
+
+- The planner: <https://egg.williamstest.fyi/>
+- Source: <https://github.com/william-egginc/AutoAutoAP>
+- Upstream: <https://github.com/wasmegg-carpet/egg>
+- Report a problem: see `/.well-known/security.txt` on the site, or open a GitHub issue.

@@ -1,0 +1,107 @@
+How to run a long search (Very high, a big Exhaustive sweep, a long By a date run) so that it finishes: workers, memory, background tabs, crash recovery and watching from your phone.
+
+Every search runs in your own browser, on your own computer's cores. Nothing runs on a server. So a long run needs the tab open, the computer awake, and enough memory.
+
+## Workers
+
+A **worker** is one copy of the simulator running on one core.
+
+- **Default: half your computer's logical cores, at least 1 and at most 12.** On an 8-core (8-thread) computer that is 4; on a 20-thread PC, 10.
+- Set it in Your setup › This computer, with the slider "How much of this computer to use" (1 up to every logical core). Once you set it, your count is remembered in this browser, above 12 too.
+- You can move the slider during a run. The change takes effect within about a minute, and no route in progress is lost.
+- More is not always faster. On the one 20-thread PC we measured, 12 workers were as fast as 19 (about 120 to 140 routes a minute either way).
+- Three presets sit above the slider: **Background** (a quarter of your cores, a small cache), **Balanced** (every core but one), **Overnight** (every core, and per-leg detail kept for far more routes).
+
+**Above 16 workers**, a long run shows a warning beside Find: "More than 16 workers may run out of browser memory on long runs (each tab's workers share about 4 GB). It may work. If the tab crashes, the routes already priced are kept and you can carry on." It is a warning, never a block. It shows for By a date, Exhaustive, Very high, or any run estimated over about 2 hours.
+
+## Memory
+
+- Each tab's workers share one memory budget of about 4 GB, and every worker holds its own copy of the simulator and its memory of legs. More workers use more memory.
+- When a tab runs out, the browser closes the page itself. In Safari the page can go white while the workers keep running; check Activity Monitor.
+- Nothing priced is lost. The next time the page opens, a notice says "Last time, this page stopped without finishing", what it was doing, whether the tab was hidden, how much memory was in use where the browser reports it, and the likely cause. Then you can carry on.
+- If it keeps happening, carry on with fewer workers. "Carry on by itself after a crash" (below) does that for you.
+- Under Your setup › This computer › Memory, "Keep per-leg detail for N fastest routes" limits how many runners-up keep their per-leg timings. Every route keeps its total time whatever this says. 0 keeps everything, which on a run of hundreds of thousands of routes is how a tab gets killed overnight.
+- "Let the instant answer run during a search" uses more memory, so a big run could crash. Unticked, it warns you first.
+
+**Safari** reports no memory figures, so the page can't warn you before it runs short. For runs longer than a few hours in Safari, the page suggests about 60% of your cores (at most 12), turning off extensions that change web pages for this site, keeping the window open rather than minimised, and keeping the Mac plugged in and awake.
+
+## Hidden tabs and sleep
+
+**A hidden tab runs several times slower.** Browsers throttle and sometimes freeze tabs you can't see. Measured on one Edge run, speed fell from about 125 routes a minute to 10-20 while hidden (6 to 12 times slower). On 4 of 9 Safari runs that report it, frozen time was 22% to 59% of the whole run.
+
+- Keep the run in its own window, in front, not minimised.
+- **When this tab is in the background** (Your setup › This computer): "keep full speed", or "slow to N workers" so you can use the computer and get full speed back when you return. It takes effect within about a minute. The browser can still freeze a hidden tab whatever this says.
+- **Keep my computer awake while a search runs** is on by default. If the computer sleeps, every worker freezes until you wake it. It can't stop a laptop sleeping when the lid is closed.
+
+## Browser tips
+
+The page shows the advice for the browser you're using. In short:
+
+| Browser | Keep the tab awake | Allow pop-ups (for the watcher tab) |
+|---|---|---|
+| Chrome | `chrome://settings/performance`, "Always keep these sites active" (under Memory Saver), Add this site | `chrome://settings/content/popups`, Add next to "Allowed to send pop-ups" |
+| Edge | `edge://settings/system`, "Never put these sites to sleep", Add this site | `edge://settings/content/popups`, Add next to Allow |
+| Firefox | Keep the tab visible. Firefox doesn't put tabs to sleep by default, but may unload one when memory runs low | Settings › Privacy & Security › Permissions › Block pop-up windows › Exceptions |
+| Safari | No setting. Keep the window visible (not minimised, not on another Space), the Mac awake and plugged in | Safari › Settings › Websites › Pop-up Windows, set this site to Allow |
+
+Chrome and Edge handle long background runs better than Safari.
+
+## Stepping away?
+
+A box beside Find on every search, with four helpers for runs left going for hours. All are **off** until you tick them, and remembered in this browser. None of them slows the run.
+
+1. **Carry on by itself after a crash.** If the browser closes the page mid-run, the next time it opens it counts down 10 seconds (with a Cancel button) and carries on with fewer workers: about a quarter fewer, at least one fewer. It won't do this more than 3 times an hour, or for a run unfinished for over 24 hours. A page you reload or close on purpose is not carried on by itself.
+2. **Watch this run from a second tab and reopen it if it crashes.** Opens a small watcher tab that checks in about once a minute. If the run goes quiet for 2 minutes, it reopens the run's page (at most 3 times an hour), and the page carries on. Keep both tabs open. If the browser blocks the watcher as a pop-up, the box says how to allow it.
+3. **Watch this run from your phone.** See below.
+4. **Send my progress every 1 hour** (or 2 to 6 hours) **while this runs.** Puts your best so far on the [[Leaderboard]] as an in-progress row, with the CSV so far if "Send my CSV too" is ticked and diagnostics if "Also send diagnostics" is. Only when something new was priced. The finished run replaces it all. It asks for your OK when a run starts, unless you started with Find and submit.
+
+## Carrying on after a crash or refresh
+
+What is saved as the run goes, in this browser:
+
+- every route priced so far and its time;
+- the best route and its per-leg detail;
+- the settings, target, schedule, time off and plan start;
+- the save the run started with, so both halves are priced on the same farm.
+
+Carrying on replays every route already priced without simulating it again, then continues. The page puts your settings and plan start back to the run's, and says so. Starting a different search moves the unfinished run aside rather than deleting it (up to 3 are kept). Finished runs go in **Saved runs** (up to 20 per player).
+
+## Run log, black box and diagnostics
+
+- **Run log (for checking):** on Nearby routes, a folded list of every stage and every accepted move, in order. Handy for bug reports.
+- **The black box:** a few KB in this browser that records what the page was doing every beat of a run (phase, progress, workers, tab hidden or not, memory where reported; the last 40 beats). It is how the page can tell you what happened after a crash. "Download the black box" saves it as a file. It isn't sent anywhere by itself.
+- **Download diagnostics** (Exhaustive): a small file of what the run was given. Attach it to a report.
+- **Also send diagnostics** (off unless you tick it, or tick "Tick this by default from now on"): memory readings, how many workers ran, any crash or carry-on, the run's size and time, the app version, and your browser and system. It goes with a result you share or a progress send, privately to Williamthe5thc, never on the board, no player ID and no save. Kept for 180 days. See [[Privacy and security]].
+
+## Watching from your phone
+
+Tick **Watch this run from your phone** in Stepping away?. When the run starts you get a private link and a QR code. Scan it, then bookmark it or Add to Home Screen. You can close the phone page; it keeps updating when you open it.
+
+- **What it shows:** progress, time left, the best route so far with its TE and finish date (days to spare on By a date), when it last reported, and your optional label. If a run stops reporting for 15 minutes, it says so.
+- **How often:** your tab sends every 5 minutes, and at once when the run starts, finishes, stops or fails. The phone page checks every minute.
+- **Encrypted:** progress is locked with a key that lives only in the part of the link after `#`, which browsers never send to a server. The server stores data it can't read. Never your save, player ID or name. Only someone with the link or QR code can see it, so keep it private.
+- **Kept 7 days:** a run is forgotten 7 days after its last report.
+- A carry-on keeps the same link.
+- It needs the site's collector. A copy of the planner without one can't offer it.
+
+**Optional ntfy notifications.** Tick "Also notify my phone", install the free ntfy app and subscribe to the random topic shown. You get a note when the run finishes or fails, and if it stops reporting for 15 minutes. Progress notes come every 3 hours by default (never, or 1 to 6 hours). Notes only say what happened unless you tick "Include results in notifications". Anyone who knows a topic can read it, so keep it random.
+
+## Phones
+
+On a phone, the page says beside Find: "Searches run much faster on a computer. This phone can still run short ones." On phones and small computers the instant answer also keeps to the answer itself and uses less memory. For a long run, use a computer and watch it from your phone.
+
+## Before an overnight run
+
+- [ ] Plug in the computer and turn off sleep, or leave "Keep my computer awake" ticked. Don't close a laptop lid.
+- [ ] Use Chrome or Edge if you can, and add the site to the keep-awake list (table above).
+- [ ] Give the run its own window, in front, not minimised.
+- [ ] Workers: the default (half your cores, at most 12) is a good start. Above 16, expect memory trouble.
+- [ ] Check the page's own time estimate. On Exhaustive, press Benchmark my PC first.
+- [ ] Tick "Carry on by itself after a crash". Add the watcher tab if pop-ups are allowed.
+- [ ] Optional: "Watch this run from your phone", and "Send my progress every…" so a crash loses less.
+- [ ] Close other heavy tabs and apps.
+- [ ] In the morning: if a notice says the page stopped, press Carry on.
+
+## See also
+
+[[Search nearby]] · [[Exhaustive]] · [[Highest TE by a date]] · [[Privacy and security]] · [[Leaderboard]] · [[FAQ]] · [[Home]]

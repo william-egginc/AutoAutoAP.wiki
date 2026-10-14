@@ -1,0 +1,24 @@
+**Ascension planner**
+
+- [[Home]]
+- [[Getting started]]
+- [[Instant answer]]
+- [[Search nearby]]
+- [[Exhaustive]]
+- [[Highest TE by a date]]
+- [[Build-up and low-TE accounts]]
+- [[Leaderboard]]
+- [[Long runs]]
+- [[Privacy and security]]
+- [[FAQ]]
+
+**Technical**
+
+- [[Technical overview]]
+- [[Architecture]]
+- [[Tables and the route finder]]
+- [[Searches in detail]]
+- [[Reliability]]
+- [[Collector]]
+- [[Analytics and open questions]]
+- [[Contributing and upstream sync]]

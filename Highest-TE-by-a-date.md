@@ -1,0 +1,89 @@
+# Highest TE by a date
+
+Highest TE by a date finds the highest TE you can reach by a date you pick (Egg Day by default), from your save and Your setup.
+
+## What it answers
+
+Fastest to 490 TE asks "when do I get there?". Highest TE by a date asks "how far can I get by then?". The finish line is a date, and the answer is the highest TE reached by it, then the most time to spare at that TE.
+
+Plans include the weekly Research Sale and the Monday 2× earnings boost, the same as Your plan. Other game events aren't simulated. Like any run, it uses the plan start, hours, time off and computer settings in Your setup.
+
+Near the end of a route, one more TE is worth about two days at TE 240-340. So a few hours either way can decide whether you make a TE.
+
+## The instant answer's line
+
+At the top is the [[Instant answer]], in a green card headed "Highest TE by" your date:
+
+- the TE you reach and the time to spare, marked **tight** when it's under a day;
+- the route and when it gets there;
+- one row for each number of ascensions near the best (up to two more than the best), each with the instant answer's TE, the exact TE on your account once Check exactly has run, the spare time and a Simulate this plan button.
+
+Check exactly fills in the exact column by itself. If a route misses the date on your account, it tries the same stops with a lower last stop, so each row ends on a route that really makes it. If the exact answer differs, the card says what the instant answer said.
+
+## The answer card
+
+When a search (Nearby routes or Exhaustive) finishes, its best route shows in a green card:
+
+- **"Highest by" your date**, the route, the TE, when it's reached and the time to spare. If you can ascend before you reach the last stop, it says from when.
+- **TE per egg at the end:** each egg's TE, how many eggs its next TE needs, and how long that takes at your final delivery rate.
+- **Next TE time:** "If you keep laying after the last stop, your next TE would arrive about …", on the egg the farm ends on.
+- **Simulate this plan** opens the route in Your plan (Joo's Classic planner), step by step on your save. Share, CSV and Save answer sit beside it.
+
+## "A better route may exist"
+
+Sometimes a run may not have searched as far as it could. This hint shows when the run stopped early, its boxes were narrow, or its best route sits on the edge of a box. It also needs the route to have more time to spare than one more TE costs.
+
+What one more TE costs comes from the run's own numbers where it can (its last TE against the TE below). Otherwise it uses measured figures: about 51 hours at TE 239-248 and about 45 hours at TE 327-338, measured on two accounts. A finished search over its whole space with its best route inside its boxes already tried the last stop one TE higher, so the hint doesn't show then.
+
+It says, for example, "A better route may exist: this run stopped early with … spare, more than one TE's worth. Let it finish, or widen the boxes."
+
+## Stronger check: Light, Fast, Exact, Very high
+
+The Stronger check box sits under the instant answer. Each level says what it does, how long it should take on your computer, and what it can miss.
+
+- **Light** runs by itself after Check exactly. It prices the instant answer's routes ascending at once, on your hours, and prices your own earlier routes for this date on your save. If the instant answer's top route misses the date on your account, it also tries that route one TE lower (two if needed). It doesn't look for new routes.
+- **Fast** does Light, then Nearby routes. For each number of ascensions the instant answer has, it tries every route with each early stop within **3 TE** of the instant answer's route. The last stop is found to the exact TE. Sized to stay under about **25 minutes** on a typical 8-core computer.
+- **Exact** is the same with **4 TE** either side, sized to stay under about **2 hours**.
+- **Very high** is the same with **5 TE** either side, sized to stay under about **8 hours**.
+
+Those widths are for routes of up to 3 stops. Longer routes get one or two TE less, because the number of routes grows fast with each stop. If a search would still take too long, it narrows the biggest set first. The instant answer's own route is always tried. The times are caps, not measurements: only one timed Nearby run on this screen exists (7 minutes for 1,184 routes on a 20-thread PC).
+
+Without an instant answer yet, Nearby routes checks suggested routes for 1-5 ascensions instead. When the instant answer arrives, the routes follow it.
+
+More on these levels: [[Search nearby]].
+
+## Exhaustive here
+
+In Exhaustive you set the early stops yourself, as boxes (ranges of TEs). It tries every set of early stops in the boxes, and for each one finds the highest last stop that still makes the date: step up, step down, then halve the gap. The last stop isn't held to a box. Its winner is the best route in your boxes, and only in them. One 12-hour Exhaustive run on 10 Oct simulated 153,785 routes. See [[Exhaustive]] and [[Long runs]].
+
+## What players' runs show so far
+
+From the analytics of 13 Oct 2026, a small sample:
+
+- 22 search runs could be paired with an instant answer for the same save. They came from 11 saves, only 4 of them from real players, and none was above TE 250.
+- **No search has beaten the instant answer's TE by a date yet.** On the one save with like-for-like runs, a 43.7-hour run and a 7-minute Nearby run found the same route. Both reached the same TE as the checked instant answer, 17 minutes sooner and with one ascension fewer. That small gain came from ascending at once rather than on the hour.
+- Runs that searched fewer numbers of ascensions finished 2 to 3 TE below the instant answer.
+
+So a long search here mostly confirms the instant answer. That may change as more players, and higher-TE accounts, send runs.
+
+## Prestige by (experimental)
+
+**What it estimates.** How long your next prestige can wait before you lose a TE. It shows as one line under the instant answer, for example: "Prestige by Fri Nov 27, 2 pm to keep 248 TE", then what you'd get after that. On Fastest to 490 TE the same line says how long you can wait before your finish date slips by more than an hour.
+
+**How.** It prices your routes again from each later whole hour, up to 8 days ahead. The farm keeps laying while you wait, for as long as its silos hold. Then it confirms the hour the answer drops with the route finder itself. The time it gives is a whole hour, one before the last start that keeps it. It only shows when your next prestige is within about a week, or the window is short.
+
+**Where it is.** Turn it on in Your setup › Experimental, or add `?prestigeBy=1` to the address for one visit (`?prestigeBy=0` turns it off for one visit). On this build it is **off by default on the live site** and on by default on the beta site.
+
+**What research is behind it.** It was checked on five test cases. In four, its cutoff matched the full simulator to within an hour. In the fifth it was two hours early. If Check exactly gives a different answer from the instant answer the line was worked out on, it warns you.
+
+**Treat it as a hint.** Five cases are too few to trust. Leave yourself a margin, and work it out again from your new save after you prestige. A badly timed prestige near the weekly sale can cost up to a week.
+
+## See also
+
+- [[Instant answer]]
+- [[Search nearby]]
+- [[Exhaustive]]
+- [[Long runs]]
+- [[Build-up and low-TE accounts]]
+- [[Leaderboard]]
+- [[FAQ]]

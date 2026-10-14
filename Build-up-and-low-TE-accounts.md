@@ -1,0 +1,107 @@
+# Build-up and low-TE accounts
+
+This page covers how the planner handles the ascension you're part-way through, and what it does for accounts that start below TE 120.
+
+## Your first ascension
+
+Your first ascension starts from the farm you have now, so it's worked out from your save, not looked up. Your setup offers four choices.
+
+### Fastest (the default)
+
+Fastest works out all three ways to finish: keep building from where your farm is, stop buying and just lay, or prestige now. It takes whichever reaches the first stop sooner. A tie goes to prestiging now over the build-up, and just laying has to be strictly sooner to win.
+
+Your setup starts on this one, and the [[Instant answer]] and the searches all read the same setting. So unless you pick another, they all assume Fastest.
+
+### Continue my build-up
+
+Continue my build-up finishes the standard build from where your farm is. It was added on 10 Oct 2026, and Joo's Classic planner doesn't have it.
+
+- Each build step buys toward a goal: research maxed, every hab a Chicken Universe, every vehicle slot a full hyperloop, enough silos. What your farm already owns isn't bought again.
+- A step whose purchases you can afford within half an hour is done where you are, without switching eggs. In the game a shift resets your chickens and cash, so this skips a shift you don't need.
+- A step that would take longer runs exactly as a fresh build runs it, shift and all.
+- The opening research step only runs if your farm hasn't bought a hab or a vehicle yet.
+- Then the sale-timed buying carries on as usual.
+
+If just laying from here is sooner (your build is already done), it does that instead.
+
+### Finish without buying
+
+This is Joo's "Continue Asc.". The farm stays as it is and lays its way to the first stop at today's rate, with no more purchases. That's fine when your build is done and slow when it's half done.
+
+- If that finishes within a week, it is taken outright.
+- After a week, a fresh start that is strictly faster still wins.
+- Past about six months (183 days) on one farm, it isn't used at all.
+
+### Prestige now
+
+The first ascension is a fresh build straight away. Finishing the current one is never considered.
+
+### Why it matters
+
+On a test account part-way through a build (10 Oct 2026), the first ascension took:
+
+- **70.1 days** continuing the build-up;
+- **72.4 days** prestiging now;
+- **86.5 days** finishing without buying.
+
+By Egg Day that was TE 248 with the build-up against 247 prestiging now. These are full-simulator numbers from one account.
+
+### How the instant answer handles it
+
+The instant answer uses the same setting. Finishing your current ascension (with or without the build-up) is simulated from your save on a background worker, which takes a few seconds. It only simulates the build-up when your setting is Fastest or Continue my build-up and your save has a farm. A fresh first ascension is looked up and moved onto your real egg counts. Every later ascension is a fresh one the instant answer already has. On one check of the test account, the first ascension came out the same in the instant answer and the full simulator (47.34 days), and the whole route within 0.7 hours.
+
+### Plans that start later
+
+A plan that starts more than an hour from now has no ascension to continue, so it's priced as a fresh build, as Your plan (Joo's Classic planner) does.
+
+## Low-TE accounts (below TE 120)
+
+### The problem
+
+Some accounts don't earn enough yet to buy their habs quickly. A fresh build reaches the Integrity shift (where it buys habs), shipping almost nothing, and sits there saving up. A healthy account is through that in under an hour. Accounts that stall can sit there for days, months, or longer.
+
+### What the planner does: Joo's low-TE opening
+
+For a fresh build that starts **below TE 120** and **stalls** (its hab-buying step would take more than 4 hours), the simulator switches to Joo's low-TE opening. It runs rounds of:
+
+1. research (about 30 minutes),
+2. vehicles (about 30 minutes, skipped in a round when it would buy nothing),
+3. habs, capped at 4 hours,
+
+and repeats until every hab is a Chicken Universe. The 10th round's hab step has no cap, so the opening always ends with every hab maxed. After the opening, the fleet research and vehicle steps are skipped when they'd buy nothing, and tier 12 research is unlocked during the sale-timed buying if it wasn't already.
+
+This applies wherever the simulator runs on this site: Your plan, Nearby routes, Exhaustive, Check exactly, and Continue my build-up (when its hab step would stall). Every build that doesn't stall, or starts at TE 120 or above, runs exactly as before.
+
+The opening comes from a change to Joo's planner that hasn't been merged yet. The planner uses it here as a temporary measure until it is.
+
+### What is different from higher-TE accounts
+
+- **No instant answer below TE 120.** The instant answer starts at TE 120, so it says there's no instant answer yet. The searches still work as always. Nearby routes starts from a suggested route, or one you type. Exhaustive works on the boxes you set. The Prestige by line needs the instant answer, so it doesn't show either.
+- **A low-TE note.** The instant answer area says your fresh ascension goes round research, vehicles and habs some number of times, and about how long before its habs are maxed. The instant answer's ascensions use the standard opening, so their dates for your low-TE ascensions are rough. Check exactly prices the low-TE opening.
+- **Each ascension decides for itself.** The gate is checked per fresh build, from that build's own start. Once a later ascension starts at TE 120 or above, it goes back to the standard opening.
+- **The Integrity check reads differently.** On the low-TE path, the rounds replace the long wait, so there's usually no stall warning. If all 10 rounds are needed, the last round's wait is what's measured.
+
+### What the planner will and won't do
+
+It will:
+
+- plan low-TE ascensions with Joo's low-TE opening, in Your plan and every search;
+- warn you when a fresh ascension stalls on Integrity for over an hour, with its times including that wait;
+- tell you plainly when an account can't be planned yet.
+
+It won't:
+
+- give an instant answer, or a Prestige by line, for a start below TE 120;
+- show routes when a fresh ascension would sit on the Integrity shift for over a week. Every date would be that wait and not a plan. It shows your Clothed TE against the roughly 225 that accounts get through at, and what raises it: Truth Eggs, or a stronger earnings set (totem, ankh, necklace and their stones);
+- use the low-TE opening for builds at TE 120 or above, even when they stall. The instant answer's ascensions there were simulated with the standard opening, and switching would make them disagree with Check exactly.
+
+If a search finds no route that finishes at all, it says so ("No route in this space finishes"). It says the usual cause is earnings, and that a different space won't fix it.
+
+## See also
+
+- [[Instant answer]]
+- [[Getting started]]
+- [[Search nearby]]
+- [[Exhaustive]]
+- [[Highest TE by a date]]
+- [[FAQ]]

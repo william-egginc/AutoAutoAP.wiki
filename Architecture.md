@@ -1,0 +1,294 @@
+# Architecture
+
+How the planner is put together: Joo's simulator underneath, our search layer on top, the workers, the precomputed table behind the instant answer, and the collector. Paths are relative to `wasmegg/ascension-planner` unless they start with `lib/`.
+
+This is an unofficial fan tool, built on Joo's Auto Ascension Planner and the wasmegg tools, and not affiliated with Auxbrain.
+
+## Two layers: whose code is whose
+
+The repo is a fork of `wasmegg-carpet/egg` (Carpet's fork of the original `fanaticscripter/egg`). The README puts it this way: the planner "is built on wasmegg-carpet/egg (the `ascension-planner` branch) and scores every candidate with the planner's own simulator" (`README.md`).
+
+What `git log` and `git log --diff-filter=A` show:
+
+| Layer | Directories | Origin |
+|---|---|---|
+| Engine | `src/engine/` (`compute.ts`, `simulate.ts`, `apply/`, `adapter.ts`, `types.ts`) | Upstream. Came in with the original planner merge on 28 Feb 2026 (`b2366be6`, Joo's PR #477). Since then nearly all commits are Joo's. |
+| Auto Ascension Planner | `src/auto/` (`ascension.ts`, `shifts/*`, `useAscensionGenerator.ts`, `te-thresholds.ts`, `export.ts`, ...) | Joo's. Added 26 May 2026 (`PLAN.md`, `AGENT.md`, `IMPLEMENTATION.md` are his design notes). Joo has 66 commits to `src/auto` and `src/engine`; we have about 14. |
+| Classic UI | `src/stores/autoPlanner.ts`, `src/components/auto/AutomaticPlanner.vue`, the manual planner | Upstream. The site shows Joo's Classic planner as **Your plan**. |
+| Our hooks into the simulator | `src/auto/hold.ts`, `src/auto/buildUp.ts`, `src/auto/lowTeOpening.ts`, plus small edits (below) | Ours, Oct 2026. |
+| Search layer | `src/search/`, `src/stores/chainSearch.ts`, `src/stores/stronger.ts`, `src/workers/chainSearch.*`, `src/workers/routeFinder.*` | Ours. The first commit is `0527db42` (10 Sep 2026, "chain search over prestige checkpoints"). |
+| Table generator and CLI | `scripts/precompute.ts`, `scripts/fastsearch.ts`, `scripts/siteRun.ts`, `scripts/node-*.ts`, `vite.search.config.ts` | Ours. |
+| Collector | `collector/` (Cloudflare Worker: `worker.js`, `watch.js`, `wrangler.toml`, `migrations/`) | Ours. First commit `f0dc5392` (13 Sep 2026). |
+
+### How the search relates to the planner's own simulator
+
+The search does not have its own model of the game. Each ascension ("leg") is simulated by Joo's code, called the same way the Auto Planner tab calls it. `src/search/leg.ts` says so:
+
+> The call sequence -- `runUntilShift('C3')` once, then `runC3Variants`, then `runAscensionFromC3Variant` per surviving variant, then the app's own `pickVariant` -- is deliberately identical, because the whole point of the exercise is that the search scores chains with the SAME code path the Auto Planner tab does. Any divergence here is a bug, not an optimisation.
+
+The one structural change: Joo's code reads its inputs from Pinia (`getSimulationContext()`, `createBaseEngineState()` in `src/engine/adapter.ts`), and a Web Worker has no Pinia. So `src/search/types.ts` defines `SearchInputs`, which the store resolves once on the main thread (`chainSearch.ts` `collectInputs()`) and posts to each worker. Everything the simulation itself calls is already Pinia-free (`src/stores/chainSearch.ts` header).
+
+Measured cost, from the `leg.ts` header: about 2.5 s per leg on a 20-core Windows box through the CLI, so a 6-leg route is about 15 s. `runC3Variants` (in particular `evaluateStones` inside it) is the hotspot.
+
+## Layer diagram
+
+```
+                       Player's browser (Vue 3 + Pinia)
+ +--------------------------------------------------------------------------------+
+ |  UI: components/auto/*  (InstantRoute.vue, StrongerBox.vue, StrongerCheck.vue,  |
+ |      ChainSearchPanel.vue, InsanePanel.vue, DeadlinePanel.vue, ...)            |
+ +--------------------------------------------------------------------------------+
+ |  Stores:  stores/chainSearch.ts (runs, pool, persistence, sends)               |
+ |           stores/stronger.ts (level bar)   stores/autoPlanner.ts (Classic)     |
+ |           stores/initialState.ts (the save)                                    |
+ +--------------------------------------------------------------------------------+
+ |  OUR SEARCH LAYER  src/search/*   (pure TS, runs on page, workers and Node)    |
+ |   driver.ts  effort.ts  exhaustive.ts  deadline.ts  strongerCheck.ts           |
+ |   lightAtOnce.ts  chain.ts (prefix memo)  leg.ts (one ascension)               |
+ |   routeFinder.ts  precomputedLeg.ts  precomputedTable.ts  tableBuild.ts        |
+ |   availability.ts  timeOff.ts  milestones.ts  firstAscension.ts  rules.ts      |
+ |   persistence.ts  submission.ts  csv.ts  instantRecord.ts  simVersion.ts ...   |
+ +----------------------------+---------------------------------------------------+
+ |  Worker pools              |  routePool.ts -> workers/routeFinder.worker.ts     |
+ |  (search/pool.ts,          |     (each holds a decoded table, does the route    |
+ |   search/routePool.ts)     |      finder's heavy steps)                         |
+ |                            |  pool.ts -> workers/chainSearch.worker.ts          |
+ |                            |     (stateful: SearchInputs + prefix memo; prices  |
+ |                            |      routes with the full simulator)               |
+ +----------------------------+---------------------------------------------------+
+ |  OUR HOOKS (in src/auto, inside the simulator hash):                           |
+ |   hold.ts (Let me pick my hours)   buildUp.ts (Continue my build-up)           |
+ |   lowTeOpening.ts (low-TE gate, Joo's PR 717 rounds)   C3Params.stayOnCuriosity|
+ +--------------------------------------------------------------------------------+
+ |  JOO'S SIMULATOR  src/auto/* (ascension.ts, shifts/c1..h1, te-wait,            |
+ |                   useAscensionGenerator.ts)  +  src/engine/* (compute, apply)  |
+ +--------------------------------------------------------------------------------+
+ |  lib/ (workspace package: proto, artifacts, colleggtibles, API)                |
+ +--------------------------------------------------------------------------------+
+            |  fetch tables (public/precompute/*.bin[.gz], tables.json)
+            |  POST /submit, /csv, /csvd, /instant, /hide, /claim; /watch
+            v
+ +----------------------------------+     +------------------------------------+
+ | Static site (dist/), tables      |     | collector/ (Cloudflare Worker, KV; |
+ | built offline by                 |     | D1 for /watch): board, CSVs,       |
+ | scripts/precompute.ts            |     | instant records, quarantine        |
+ +----------------------------------+     +------------------------------------+
+```
+
+The same `src/search` code also runs under Node for the CLI: `vite.search.config.ts` bundles `scripts/fastsearch.ts` and the worker into `dist-search/`, and `scripts/siteRun.ts` drives the real `chainSearch` store with the browser's worker module on Node worker threads (`README.md`, "Running a search").
+
+## Where we hook into the simulator
+
+All of these live in `src/auto` or `src/engine`, so all of them are covered by the simulator hash (see "SIM_VERSION" below).
+
+### "Let me pick my hours": `src/auto/hold.ts`
+
+- The hook is an optional field on Joo's context: `SimulationContext.holdUntil?: (unixSeconds) => number` (`src/engine/types.ts`).
+- Only the search sets it: `src/search/leg.ts` `legContext()` adds `holdUntil: t => nextAvailable(t, hours)` when the player has picked hours (`inputs.availability` with `deferShifts`, and `isConstrained()`). The manual planner, Classic, the precomputed tables and every run without hours never reach the code (`hold.ts` header).
+- `holdForPlayer(state, context, startTime, elapsedSeconds, toEgg)` runs before each egg shift. If the player is not around, the shift waits and the farm keeps laying the egg it is on: eggs, TE and the bank's offline earnings are all credited. It records the wait as a `wait_for_te` action marked `heldForPlayer: true`.
+- Called from `ascension.ts` (`runUntilShift`, `runAscensionFromC3Variant`, the TE-wait loop), `buildUp.ts` and `lowTeOpening.ts`. `heldSecondsOf()` adds the waits up.
+- The design comment states the limit: inside the build phase the farm is credited at its rate at that moment and does not grow while held, so a hold there is "if anything, slightly under-credited".
+- The schedule model itself (sleep is one preset of a weekly calendar) is `src/search/availability.ts` and `availabilitySchedule.ts`. The instant answer's "Works inside my hours" filter is done by the route finder (`routeFinder.ts` `FindOptions.hours`).
+
+This is different from time off. Time off ends the ascension when it starts and credits nothing while away (see below).
+
+### "Continue my build-up": `src/auto/buildUp.ts`
+
+- Added 10 Oct 2026 (`0059d471`). It runs the standard build (C1 to R1, then C3 on) from the farm in the save, part-way through an ascension, instead of from a fresh prestige.
+- Each step is first tried in place, on the egg the farm is on, without a shift. If its purchases take at most `IN_PLACE_SECONDS` (1800 s), they are kept and the shift is dropped (no reset, no soul-egg cost). Otherwise the step runs as the standard build runs it, shift and all.
+- C1 only runs on a farm still in C1 (`stillInC1()`: one starter hab, one starter vehicle). K1/I1 order is fixed (K1 then I1).
+- `runBuildUpUntilC3()` returns a `BuildUpPre` that plugs into `runC3Variants` and `runAscensionFromC3Variant`, as `runUntilShift(.., 'C3')` does for a fresh build.
+- The search side is `src/search/leg.ts` (`buildUpBuild()`, cached per run and plan start; `buildUpTailParams()` for the instant answer's first legs) and `src/search/instantFirstLegs.ts`.
+- Your plan (Classic) has no Continue my build-up. A route whose first ascension was a build-up is passed to it as is, and Classic prices that ascension as a fresh build or a continue (`src/search/byDateSimulate.ts`).
+
+### The C3 `stayOnCuriosity` parameter
+
+- Where: `C3Params.stayOnCuriosity?: boolean` in `src/auto/shifts/c3.ts`, added by the same commit as `buildUp.ts` (`0059d471`). `runC3Variants(..., base)` passes it to every `runC3` call.
+- What it does: C3's step 1 normally shifts to Curiosity. With `stayOnCuriosity` and a farm already on Curiosity, C3 skips the shift and only syncs the research sale (`syncResearchSale`). The reason, from the comment: "a shift resets the farm's chickens and cash, and a player already on Curiosity has no reason to shift". A farm on any other egg shifts as usual.
+- Who sets it: only `src/search/leg.ts` `buildUpBuild()`, from `BuildUpPre.stayOnCuriosity` (true when the build-up ends on Curiosity). When it is false, leg.ts first holds for the player before C3's shift.
+- Status: ours, not upstream. The default is `false`, so every fresh build (Classic, the tables, the search) still shifts exactly as before. Nothing in the code refers to an upstream PR for it, unlike the low-TE gate.
+
+### The low-TE gate: `src/auto/lowTeOpening.ts`
+
+Every touched line is marked `// LOW-TE GATE (temporary until Joo's PR 717 merges)`. Those lines are in `ascension.ts`, `buildUp.ts`, `lowTeOpening.ts`, `shifts/c1.ts`, `shifts/c3.ts`, `engine/types.ts`, and on the search side in `leg.ts`, `pool.ts`, `instantIntegrity.ts`, `chainSearch.ts` and the chainSearch worker and protocol.
+
+- Source: Joo's low-TE opening from `wasmegg-carpet/egg` PR 717, commits `c6a8e406` ("cki cki start") and `85dd6af2` ("unlock T12 on C3"). Those commits are on the `carpet/pr717` ref and are not in our branch. The gate is a port of them, added 13 Oct 2026 (`7fb46bb9`, `44cc7f03`).
+- The gate is decided per fresh build, from that build's own start state:
+  1. the build starts below `LOW_TE_TABLE_FLOOR` (TE 120, the lowest start any deployed table covers), and
+  2. the current opening's I1 takes longer than `LOW_TE_STALL_SECONDS` (4 h, Joo's own I1 cap `I1_TIME_LIMIT_SECONDS`) to max the habs.
+- When both hold, the current opening is thrown away and the build runs Joo's rounds (`runLowTeRounds`): C1 (30 min), K1 (30 min, dropped when it buys nothing), I1 (capped at 4 h), repeated until the habs are all Chicken Universe. `MAX_OPENING_ROUNDS` = 10 is a backstop, and the last round's I1 is uncapped. After the opening, on this path only, C2 and K2 are dropped when they would buy nothing (`SKIP_WHEN_NO_PURCHASES`), and C3 unlocks Tier 12 if C1/C2 never did (`lowTeTier12Step`).
+- The path is marked on the state (`EngineState.lowTeOpening`, the number of rounds). Tests and probes can force it with `SimulationContext.lowTeOpening: 'force' | 'never'`.
+- Why below 120 only: every build at or above TE 120 runs exactly as before, so "no table cell can change (bitcheck-head.sh, 195/195)", and the instant answer and Check exactly still agree on every leg the tables price (`lowTeOpening.ts` header).
+- When PR 717 lands upstream, the plan in the comments is to take Joo's version and remove the gate. That is a simulator change, so it needs a SIM_VERSION decision (see [[Contributing and upstream sync]]).
+
+Player-facing explanation: [[Build-up and low-TE accounts]].
+
+### Time off
+
+- `SearchInputs.timeOff` (`src/search/types.ts`): sorted, non-overlapping windows in unix seconds. "The ascension in progress ENDS when the time off begins -- it keeps the TE it reached -- nothing happens while away, and the player comes back to a complete rebuild: a fresh ascension toward the same checkpoint."
+- It is applied in the route evaluator, not the simulator: `src/search/chain.ts` splits a leg into `stopped` and `restarted` segments. `src/search/timeOff.ts` turns typed dates into whole local days in the plan's timezone.
+- On the Classic side, `useAscensionGenerator.ts` was changed to carry the search's time-off cuts into a plan (`c6453eac`, `afe07874`, `a7d70e4f`).
+
+### First ascension choices
+
+- `src/search/firstAscension.ts`: `FirstAscension = 'auto' | 'buildup' | 'continue' | 'fresh'`, default `'auto'`. It "follows the Classic planner (Joo's)": Classic works out the fresh builds and "continue current" for A1 and takes the fastest unless the dropdown picks one.
+  - `auto`: fastest of continue, Continue my build-up and fresh.
+  - `buildup`: Continue my build-up.
+  - `continue`: Finish without buying (the farm frozen as it is; the old `forceContinue: true`).
+  - `fresh`: Prestige now.
+- The continue rule's thresholds are `CONTINUE_PIN_MAX_SECONDS` and `CONTINUE_MAX_SECONDS` in `src/search/rules.ts`. In words (from `leg.ts`): taken outright under a week, compared with the fresh starts up to six months, not a candidate past six months.
+- `readFirstAscension()` is the one place that reads either the new field or the old boolean, for stored runs, board rows and CLI flags.
+- Simulator side: `d36cdbe5` changed `useAscensionGenerator.ts` so Classic keeps the chosen first ascension when regenerating. An earlier change (`0527db42`) scores Classic's continue variant against `getOptimalELRSet` rather than whatever set is equipped. The README calls this one of "the two modified files" that matter for results.
+
+### Dated milestones
+
+- `src/search/milestones.ts`: "be at 248 TE by the first of June". A route meets a milestone when some leg ends at or above that TE at or before the deadline.
+- Implementation: `chain.ts` returns `null` for a route that misses one, and the driver already treats null as "not a candidate". So milestones needed no change to `driver.ts` (whose header begins "READ THIS BEFORE CHANGING ANY OF IT").
+
+## The search layer in brief
+
+Details are on [[Searches in detail]] and [[Tables and the route finder]].
+
+- **Route evaluator** (`chain.ts`): walks a route leg by leg. The prefix memo is "the single biggest saving in the whole search": routes form a trie, so routes with the same first stops share those legs. `HandoffChoice` is `'now' | 'hour' | 'sooner'`: a fresh ascension starts at once, on the next whole hour (how the table was simulated), or whichever is sooner.
+- **Driver** (`driver.ts`): a port of the staged recipe in `scripts/autoplan.py`: `resolveLast`, coordinate `descent` (radius 8), `slices` (pairs, and triples on Very high), `countProbe`, and `otherCounts` (Fast only). It never prunes by prefix cost, because "a prefix that arrives later can arrive with a higher delivery rate and win overall".
+- **Effort tiers** (`effort.ts`, `EFFORT`): `quick` (Fast), `normal` (Exact), `thorough` (Very high). The retired Balanced tier maps to Exact (`offline.ts`).
+- **Stronger check** (`strongerCheck.ts`, pure; the component `StrongerCheck.vue` owns the workers): your earlier routes (`MAX_EARLIER` = 6), Refine (`RADIUS` = 2, capped at `REFINE_BUDGET_SECONDS` = 600), and by a date one TE lower (`STEP_DOWN_MAX` = 2). Levels (`stores/stronger.ts`): `light`, `quick`, `normal`, `thorough`, shown as Light / Fast / Exact / Very high.
+- **Light** (`lightAtOnce.ts`): prices the instant answer's routes with handoff `'now'` (ascend at once), on the player's hours and time off, after Check exactly.
+- **Exhaustive** (`exhaustive.ts`): every strictly increasing route over the boxes. It is "the only reason this project can say 'rank 1 of 4913' about anything".
+- **Highest TE by a date** (`deadline.ts`, `deadlineStore.ts`, `simpleByDate.ts`, `stickyDealer.ts`).
+- **Worker pool** (`pool.ts`): chain-search workers. The default count is half the logical cores, capped at `DEFAULT_WORKER_CAP` = 12 (`batch.ts`). `maxPoolSize()` is cores minus one. Route workers (`routePool.ts` `poolSize()`): `min(4, cores - 1)`.
+
+## What `src/stores/chainSearch.ts` owns
+
+It is about 8,500 lines, the largest file in the app. Its header gives two rules:
+
+1. **It owns the worker pool.** A search runs for hours, so the pool's lifetime belongs to the run, not to a component: it is created in `start()` and ended in `stop()` or on completion.
+2. **All Pinia reads happen here, on the main thread, once** (`collectInputs()`).
+
+What it holds, grouped by area (function names are from the store):
+
+- **Run lifecycle:** `start`, `stop`, `stopRun`, `startExhaustive`, `startDeadline`, `prepareDeadline`, `runDeadline`, `resumeDeadline`, `findBestStart`, `benchmarkMachine`, `applyChain` (hands a route to Classic).
+- **Inputs and settings:** `collectInputs`, `firstAscension` (`setFirstAscension`, `firstAscensionFor`), plan start (`pinPlanStart`, `resetPlanStartTo`), availability, time off, milestones, effort, limits, `seedChain`, `instantSeed` and `instantCountSeeds` (Nearby routes starts from the instant answer's route).
+- **Instant-answer hooks:** `instantRoutes`, `buildUpTails`, `liveFreshBuilds`, `integrityBlocked` (`probeIntegrity`, `gateIntegrity`), and keeping the instant answer's workers off while a run sends (`beginResultSend`).
+- **Workers and memory:** `workerBudget`, `setWorkersByHand`, `fitWorkersToRun`, `applyWorkerBudget`, `memoryTight`, `pruneLegDetail`, worker faults.
+- **Persistence:** checkpoints (`persist`, via `search/persistence.ts`), the run library (`saveCurrentRun`, `openSavedRun`), saves kept per run (`storeRunSave`, `loadOlderSave`, `useEntrySave`), carry-on after a crash (`resumeCrashedRun`, `checkResumable`), sweep queues (`persistQueue`).
+- **Sending:** `buildRunSubmission`, `buildDeadlineSubmission`, `sendSubmission`, CSV upload (`postTable`, `sendCsvSoFar`, `sendCsvDeltas`), progress sends (`autoTick`, `sendBestSoFar`), pending sends (`keepFinishedResult`, `sendPending`), `claimName`, rechecks of earlier plans (`computeRechecks`).
+- **Diagnostics:** black box (`blackBoxBeat`, `blackBoxMark`), run timeline, speed learning (`noteRate`, `noteDeadlineSpeed`), run locks (`holdRunLock`, `holdSaveLock`, `holdScreenLock`).
+- **Charts and results:** shortlist, heat-map data, CSV export (`exportCsv`, `deadlineCsv`).
+
+## The precomputed table
+
+- Built offline by `scripts/precompute.ts --generate`. Every start TE (default 100 to 489) at each of the 168 Pacific hours of the week, simulated once in `REFERENCE_WEEK` (Monday 11 Jan 2027, 00:00 Pacific; `src/search/tableBuild.ts`). The build code is shared with the page through `tableBuild.ts`.
+- Why one build covers every stop: after the build (C1 to R1 plus the C3 sale variants), the rest of an ascension is waiting at the build's peak delivery rate, which is arithmetic (`precomputedLeg.ts`, "THE SPLIT").
+- File format (`precomputedTable.ts`): a uint32 header length, a JSON header, then float64 cells. Each cell holds 9 numbers: `[sales + 8 if tier 13, waitStart, saleEnd, peakELR, delivered x 5]`.
+- Served gzipped (`tableFetch.ts`). Per-account tables are named by PBKDF2-SHA256 of the id (`tableGear.ts`), so the file name does not reveal the id. `tableBracket.ts` uses the nearest tables above and below. `tablePrefetch.ts` fetches in the background.
+- Above `USEFUL_STOP_MAX` (360, `routeFinder.ts`) the fastest route is one ascension straight to the target. `liveCell.ts` simulates that one cell live, so tables need not be built above the useful stops.
+- Stamped with `SIM_VERSION` (next section).
+
+More: [[Tables and the route finder]], [[Instant answer]].
+
+## SIM_VERSION and the hash guard
+
+`src/search/simVersion.ts`:
+
+- `SIM_VERSION` (currently `'2026-10-13-lowte-gate'`) is **set by hand**. It names the simulator a table's cells came from. "The rule: never deploy cells built with a different engine than the page."
+- `SIM_SOURCES = ['src/engine', 'src/auto', 'src/search/tableBuild.ts', 'src/search/precomputedLeg.ts']`. Directories are taken whole: every `.ts` file except `*.spec.ts`.
+- `SIM_SOURCE_HASH`: sha256 over each file's repo-relative path and bytes, sorted by path, computed in `src/search/simVersion.spec.ts` (`simSourceHash()`).
+- The spec fails whenever that code changes. Someone then has to decide which case it is:
+  - **Results changed** (any table cell can move): bump `SIM_VERSION` (format: a date and a word), then regenerate the tables or restamp them after a bitcheck shows they are identical, then paste the new hash into `SIM_SOURCE_HASH`.
+  - **Refactor or comment only** (bitcheck identical): paste the new hash into `SIM_SOURCE_HASH` only.
+- Why not a pure content hash: "a comment or a refactor would then disown every table although no cell moved". The bitcheck script (`~/code/aaap-tools/bitcheck-head.sh`, outside the repo) is what proves cells unchanged.
+- Coverage limit: `lib/` and `src/calculations/` are not hashed. A change there that moves results "still needs a bump by hand".
+- Where the stamp goes: `precompute.ts` writes it into `meta.json` (`--generate`) and the table header (`--pack`), and `--manifest` copies it into `tables.json`. `--generate` refuses to add cells to a directory stamped with a different simulator unless `--allow-sim-change` is passed. The page compares at load (`tableSimMismatch()`) and says so on the instant answer. The stamp also goes in the CSV header and the instant record. A joined table keeps a stamp only if both parts agree (`jointSimVersion()`).
+
+## Data flow of one Fastest request
+
+1. **Save load.** The save comes in by player ID through the CORS proxy, or from a backup file, into `stores/initialState.ts`. The plan start defaults to now (never earlier than the save), and the farm is caught up from its last sync at its current rate, capped at what the silos hold (`c4f48b52`, `src/lib/saveAge.ts`).
+2. **Instant answer** (`components/auto/InstantRoute.vue`):
+   - It picks the table: the player's own-gear table if one is deployed, else the maxed one with a delivery scale. It checks `tableSimMismatch(header)`.
+   - It builds the first legs (`instantFirstLegs.ts`): continue, Continue my build-up (simulated on a worker via `store.buildUpTails()`), or a fresh build from the table. Above the table's top it uses `liveCell.ts`.
+   - `findRoutes()` (`routeFinder.ts`) runs, split across the route workers (`routePool.ts`, `workers/routeFinder.worker.ts`).
+   - Then a background polish, the nearest tables above and below (`tableBracket.ts`), and the Prestige by line (experimental, off for players).
+   - The answer is cached in `instantSnapshot.ts` (localStorage) and published to `store.instantRoutes` for the searches.
+3. **Check exactly** (`runExact()` in `InstantRoute.vue`): `createChainSearchPool(store.collectInputs(), { size })` with at most 4 workers, pricing the shown routes with the full simulator, handoff `'hour'` (as the table was simulated). It starts by itself after the polish on desktops. On a phone or small machine it runs only when pressed (`device.ts`). It waits while a search the player started is running. Results go to `checkHistory.ts` (local only).
+4. **Light** (`StrongerCheck.vue` + `lightAtOnce.ts` + `strongerCheck.ts`): after Check exactly, the same routes are priced with handoff `'now'` on the player's hours and time off. Then the player's earlier routes for the goal are priced on this save (by a date, also one TE lower). Results go to `stores/stronger.ts` (`atOnce`) and the comparison block (`SearchCompare.vue`, `compareAnswers.ts`).
+5. **Nearby routes** (levels Fast / Exact / Very high in `StrongerBox.vue`): `store.start()` runs `runChainSearch()` (`driver.ts`) at that effort, seeded from `instantSeed` (the instant answer's fastest route inside the limits) and, for Fast's `otherCounts`, `instantCountSeeds`. It is priced by the chain-search pool (`pool.ts`, `workers/chainSearch.worker.ts`, `chain.ts`, `leg.ts` and Joo's simulator), checkpointed to IndexedDB (`persistence.ts`).
+6. **Submission:**
+   - A finished run's result is built by `submission.ts`. It uses a whitelist, never a scrubber: "a field added to the CSV tomorrow cannot leak by default". It is sent by `store.sendSubmission()` to `POST /submit`, then the gzipped CSV to `POST /csv` with the returned `uploadToken`.
+   - Separately, if the player ticked "Share this check", a finished Check exactly sends one private instant record to `POST /instant` (`instantRecord.ts`).
+   - Unsent results are kept in `pendingSends.ts`.
+
+More: [[Instant answer]], [[Search nearby]], [[Reliability]], [[Collector]].
+
+## The collector
+
+`collector/` is a standalone Cloudflare Worker with no build step. Its specs (`collector/*.spec.js`) run in the planner's `pnpm test` (`vitest.config.ts` `include`).
+
+- `worker.js`: `POST /submit`, `/claim`, `/hide`, `/csv` (POST and GET), `/csvd` (CSV deltas), `/instant`; `GET /leaderboard`, `/all`, `/mine`, `/flagged`, `/`.
+- `watch.js`: `POST/GET /watch`, the end-to-end-encrypted "watch from your phone" heartbeat, stored in D1 (`migrations/0001_watch.sql`).
+- Submissions and CSVs are kept in one KV namespace (`collector/README.md`, "The collector").
+- The Chain Explorer (`explorer.html`, `src/explorer/`) is a static reader of the collector's public endpoints.
+
+Details: [[Collector]], [[Privacy and security]].
+
+## Main modules
+
+| File | Purpose |
+|---|---|
+| `src/engine/compute.ts` | Joo/upstream: `computeSnapshot`, the farm's rates and capacities from an `EngineState`. |
+| `src/engine/apply.ts` (`apply/`) | Upstream: applying one action to the state. |
+| `src/engine/simulate.ts` | Upstream: stepping actions and passive egg delivery through time. |
+| `src/engine/adapter.ts` | Upstream: builds `SimulationContext` and the base state from Pinia (main thread only). |
+| `src/engine/types.ts` | `EngineState`, `SimulationContext`; our `holdUntil` and `lowTeOpening` fields. |
+| `src/auto/ascension.ts` | Joo: `runUntilShift`, `runAscensionFromC3Variant`, `runContinueCurrent`, `deriveNextStartState`. |
+| `src/auto/shifts/c3.ts` | Joo: C3 and its sale variants (`runC3Variants`); our `stayOnCuriosity`. |
+| `src/auto/useAscensionGenerator.ts` | Joo: Classic's plan generator (Your plan). |
+| `src/auto/hold.ts` | Ours: waits for the player's hours before an egg shift, crediting what the farm lays. |
+| `src/auto/buildUp.ts` | Ours: Continue my build-up, the standard build from the farm in the save. |
+| `src/auto/lowTeOpening.ts` | Ours: the low-TE gate, Joo's PR 717 rounds for builds below TE 120 that stall on I1. |
+| `src/search/leg.ts` | One ascension via Joo's code path, plus the continue rule and build-up caching. |
+| `src/search/chain.ts` | Route evaluator: prefix memo, handoff, time off, milestones. |
+| `src/search/driver.ts` | Staged search (Nearby routes): resolveLast, descent, slices, count probe, other counts. |
+| `src/search/effort.ts` | Effort tiers (Fast, Exact, Very high) and their measured accuracy notes. |
+| `src/search/coarse.ts` | Finding a starting route from nothing and fixing the ascension count. |
+| `src/search/seedChain.ts` | The route the search starts from, and why a typed one will not work. |
+| `src/search/exhaustive.ts` | Exhaustive: every strictly increasing route in the boxes. |
+| `src/search/deadline.ts` | Highest TE by a date's search. |
+| `src/search/deadlineStore.ts` | Keeping a By a date run across reloads (replay of priced routes). |
+| `src/search/simpleByDate.ts` | By a date's routes around the instant answer. |
+| `src/search/strongerCheck.ts` | Stronger check: earlier routes, Refine, one TE lower (pure). |
+| `src/search/lightAtOnce.ts` | Light: the instant answer's routes priced ascending at once. |
+| `src/search/routeFinder.ts` | Fastest route from the precomputed table (`findRoutes`, `USEFUL_STOP_MAX`). |
+| `src/search/routePool.ts` | The route workers and how each step is split among them. |
+| `src/search/precomputedLeg.ts` | One precomputed ascension as a few numbers, and the exact tail arithmetic. |
+| `src/search/precomputedTable.ts` | The packed table file format, read by the site. |
+| `src/search/tableBuild.ts` | One table build, shared by generator and page; `REFERENCE_WEEK`. |
+| `src/search/tableGear.ts` | Per-account table names (PBKDF2) and gear stamps. |
+| `src/search/tableBracket.ts` | Nearest deployed tables above and below the player's gear. |
+| `src/search/liveCell.ts` | One table cell simulated live for players above the table. |
+| `src/search/instantFirstLegs.ts` | The instant answer's first-legs request, shared by page and CLI. |
+| `src/search/simVersion.ts` | `SIM_VERSION`, `SIM_SOURCES`, `SIM_SOURCE_HASH`, `tableSimMismatch`. |
+| `src/search/availability.ts` | The player's hours: next available instant, schedule logic. |
+| `src/search/timeOff.ts` | Time off as typed dates, turned into windows. |
+| `src/search/milestones.ts` | Dated TE milestones as a filter on routes. |
+| `src/search/firstAscension.ts` | The first ascension setting (auto, buildup, continue, fresh). |
+| `src/search/rules.ts` | Policy thresholds (continue rule, integrity warnings) with player wording. |
+| `src/search/pool.ts` | Chain-search worker pool (`createChainSearchPool`). |
+| `src/search/batch.ts` | Worker counts and how a batch is split (`DEFAULT_WORKER_CAP`). |
+| `src/search/persistence.ts` | Checkpointing a run to IndexedDB. |
+| `src/search/submission.ts` | Whitelisted submission payload for the board. |
+| `src/search/csv.ts` | Per-leg CSV of everything a run priced. |
+| `src/search/instantRecord.ts` | Opt-in private instant answer records (`POST /instant`). |
+| `src/search/blackBox.ts` | Flight recorder for tabs the browser kills. |
+| `src/workers/chainSearch.worker.ts` | Stateful worker that prices batches of routes. |
+| `src/workers/routeFinder.worker.ts` | Worker holding a decoded table for the route finder. |
+| `src/stores/chainSearch.ts` | The run store: pool, inputs, persistence, sends. |
+| `src/stores/stronger.ts` | Stronger check level bar and comparison data. |
+| `src/components/auto/InstantRoute.vue` | Instant answer, Check exactly, Light rows, sharing. |
+| `scripts/precompute.ts` | Table generator, verifier, packer, stamper, manifest. |
+| `scripts/fastsearch.ts` / `scripts/siteRun.ts` | The CLI and the site's searches on Node. |
+| `collector/worker.js` | The board, CSVs, instant records, quarantine. |
+
+## See also
+
+[[Technical overview]] · [[Tables and the route finder]] · [[Searches in detail]] · [[Reliability]] · [[Collector]] · [[Contributing and upstream sync]] · [[Instant answer]] · [[Build-up and low-TE accounts]]
