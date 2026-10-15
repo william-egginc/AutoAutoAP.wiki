@@ -2,8 +2,6 @@ Load your save, find your way around the screens, set up Your setup, and get you
 
 The planner is an unofficial fan tool, built on Joo's Auto Ascension Planner and the wasmegg tools. It is not affiliated with Auxbrain.
 
-> **Beta site now, live site soon:** Light pricing at once, the About and privacy link in the footer, and Hide from the public are on the beta site now and are coming to the live site soon.
-
 ## Loading your save
 
 1. Type your player ID into the box at the top of the page and press **Load Player Data**. The "Where do I find my ID?" tip under the box says where the game shows it (Settings, then Privacy & Data, at the very bottom). The ID is case-sensitive.

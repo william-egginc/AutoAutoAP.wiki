@@ -2,8 +2,6 @@
 
 For developers and testers who read code. These pages describe how the planner is built, with file paths (relative to `wasmegg/ascension-planner`), constants and measured costs. The player pages ([[Home]]) explain what the tool does; these explain why and how.
 
-> **Beta site now, live site soon:** Hide from the public, Light's at-once pricing, search limits that follow the instant answer and the hours-filter fix are on the beta site now and are coming to the live site soon.
-
 The planner is an unofficial fan tool built on **Joo's** Auto Ascension Planner (the simulator) and the **wasmegg** tools by **Carpet**. It is not affiliated with Auxbrain. The maintainer is **Williamthe5thc**.
 
 ## Pages

@@ -2,8 +2,6 @@
 
 The instant answer prices every route from your TE to your goal in a second or two, using ascensions that were simulated ahead of time, then checks its routes against the full simulator on your own save.
 
-> **Beta site now, live site soon:** Light pricing the instant answer's routes ascending at once, the near-tie wording for fewer ascensions, and the hours-filter fix are on the beta site now and are coming to the live site soon. This page describes the beta behaviour where it differs.
-
 AutoAutoAP is an unofficial fan tool built on Joo's Auto Ascension Planner and the wasmegg tools. It is not affiliated with Auxbrain. Every number comes from Joo's simulator; the planner's job is choosing which TEs to ascend at.
 
 ## How it is built

@@ -2,8 +2,6 @@ How each search level works in the code: what Light prices, the stages Nearby ro
 
 This is the technical layer under [[Search nearby]], [[Exhaustive]], [[Highest TE by a date]] and [[Long runs]]. Paths are relative to `wasmegg/ascension-planner`. The search is a port of the staged recipe in `scripts/autoplan.py`. Measured numbers carry their source and sample. Treat everything from players' runs as a small sample.
 
-> **Beta site now, live site soon:** Light's at-once pricing of the instant answer's routes and search limits that follow the instant answer are on the beta site now and are coming to the live site soon.
-
 ## The words used here
 
 - **route**: one list of stops ending at the target, e.g. `195 219 248 286 327 490`. Code calls it a chain (`number[]`, final included).

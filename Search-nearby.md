@@ -2,8 +2,6 @@ The Search nearby tab under the instant answer re-checks it on your own save and
 
 ## Where it is
 
-> **Beta site now, live site soon:** Light pricing the instant answer's routes ascending at once, and search limits that follow the instant answer, are on the beta site now and are coming to the live site soon.
-
 On Fastest to 490 TE and [[Highest TE by a date]], two tabs sit under the instant answer: **Search nearby** (the default) and **Exhaustive** (see [[Exhaustive]]). One search runs at a time.
 
 Search nearby holds the **Stronger check**. Its level bar, "How hard to look", has four levels: **Light**, **Fast**, **Exact** and **Very high**. Light is the stronger check on its own. Fast, Exact and Very high do the same and then run **Nearby routes** (it used to be called Simple), a search of the routes near the instant answer's route.

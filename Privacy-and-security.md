@@ -2,8 +2,6 @@
 
 Your save stays in your browser, nothing goes to the leaderboard unless you press a button, and your player ID is never sent to it. This page has the details.
 
-> **Beta site now, live site soon:** **Hide from the public** and the About and privacy page (with its footer link) are on the beta site now and are coming to the live site soon. On the live site today, to have rows removed, message Williamthe5thc on Discord.
-
 This is an unofficial fan tool, built on Joo's Auto Ascension Planner and the wasmegg tools. It is not affiliated with, or endorsed by, Auxbrain. The short version is on the site's own About and privacy page (about.html); this page goes further.
 
 ## Where your save comes from

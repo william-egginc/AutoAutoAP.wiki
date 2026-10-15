@@ -2,8 +2,6 @@
 
 A planner for Egg, Inc. virtue ascensions, with searches that look for the fastest route to a Truth Egg (TE) target. This wiki explains how it works in more detail than the site does.
 
-> **Beta site now, live site soon:** Hide from the public, Light pricing the instant answer's routes at once, the About and privacy page, and a few fixes (near-tie wording for fewer ascensions, search limits that follow the instant answer, and the hours-filter fix) are on the beta site now and are coming to the live site soon. The pages below say where each one applies. To have rows removed on the live site today, message Williamthe5thc on Discord.
-
 It is an unofficial fan tool, built on **Joo's Auto Ascension Planner** and the **wasmegg tools**. It is not affiliated with, or endorsed by, Auxbrain, the makers of Egg, Inc. The maintainer is **Williamthe5thc** (Discord).
 
 ## What it does

@@ -2,8 +2,6 @@ Short answers to the questions testers ask most, each checked against the planne
 
 New here? Start with [[Getting started]].
 
-> **Beta site now, live site soon:** Hide from the public, Light pricing at once, and the hours-filter fix are on the beta site now and are coming to the live site soon. On the live site today, to have rows removed, message Williamthe5thc on Discord.
-
 ## The instant answer and the checks
 
 ### Does the instant answer check every option?

@@ -2,8 +2,6 @@
 
 The collector is one Cloudflare Worker (`collector/worker.js`, plus `collector/watch.js` for the phone watch) that takes results from the planner, keeps them in one KV namespace, serves the public leaderboard and its JSON, and holds a few private records nobody can read through it.
 
-> **Beta site now, live site soon:** The `/hide` endpoint and hidden rows are on the beta collector and site now and are coming to the live ones soon.
-
 This page is the technical layer for [[Leaderboard]] and [[Privacy and security]]. Paths are relative to `wasmegg/ascension-planner`. The long-form source is `collector/README.md` (section 2), which also lists the KV cost of every request; this page follows the code where the two differ.
 
 ## What it is

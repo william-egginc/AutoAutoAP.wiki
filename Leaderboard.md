@@ -2,8 +2,6 @@
 
 The Compare tab is the route leaderboard: who reaches a TE first, who gets highest by a date, your own plans, and every run anyone chose to send.
 
-> **Beta site now, live site soon:** **Hide from the public** is on the beta site now and is coming to the live site soon. On the live site today, to have rows removed, message Williamthe5thc on Discord.
-
 Nothing reaches the board unless you tick the acknowledgement and press a send button. For what is sent and kept, see [[Privacy and security]].
 
 ## The views
