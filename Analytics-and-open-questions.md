@@ -86,7 +86,7 @@ Each item says what is known, what would settle it, and whether it is a **decisi
 14. **The one known finder miss.** Known: on Fliris's runs at 4 ascensions, brute force found a route 12 hours better than the instant answer (`HowItWorks.vue`). To settle: a brute-force check of that case to see which pruning step dropped it.
 15. **Collector housekeeping.** Known: a run's final send should delete its `csvd:` deltas (`deleteRow` in `collector/worker.js`), not yet confirmed on a live run in the maintainer's notes; the `worker.js` header says the rate-gate key lives 60 seconds while the code uses 120. To settle: list `csvd:` after one long run finishes; fix the comment.
 
-I found no `TODO` or `FIXME` comments in `src/search` or `collector/`.
+There are no `TODO` or `FIXME` comments in `src/search` or `collector/`.
 
 ## See also
 

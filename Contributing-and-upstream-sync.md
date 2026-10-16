@@ -91,7 +91,7 @@ What the repo itself shows (`README.md`, `git branch`, merge history):
 - Work happens on short-lived topic branches (`lowte-gate`, `buildup`, `prestige-by`, `spec-words`, `spec-ui`, ...) that are merged back with `Merge branch '<topic>' into ascension-chain-search`. Several of these are checked out as git worktrees under `.claude/worktrees/` in the maintainer's clone.
 - Upstream syncs come in as merge commits, for example `283ffa8c` (upstream's `ascension-planner` branch, to take Joo's ELR/earnings-set fix) and `2be051c8` "Merge upstream's automatic data updates ... up to d06c7e05; not Joo's d29a440a lookahead".
 
-I found no written branch policy beyond this.
+There is no written branch policy beyond this.
 
 ## What mirrors upstream, and what we changed
 
