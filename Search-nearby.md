@@ -28,11 +28,15 @@ Light runs by itself once Check exactly has finished. There is nothing to start,
 What it does:
 
 - **Prices the instant answer's routes ascending at once.** Each fresh ascension starts the moment the one before ends, not on the next hour. Those times show under each row of the instant answer, next to the on-the-hour times.
-- **Prices routes you have already found** for this target, on your save as it is now. That means your searches here, your saved runs and answers, your earlier checks, and board runs sent from this browser.
+- **Prices routes you have already found** for this target, on your save as it is now. That means your searches here, your saved runs and answers, your earlier checks, and your runs on the board, read the way [[My runs]] reads them (so runs this account sent from another browser count too, and the status line says so).
 - **Uses your hours and time off.** With "Let me pick my hours", each prestige and egg switch waits for your awake window. The instant answer's own estimate leaves these out.
 - **By a date only:** if the instant answer's top route misses the date on your account, Light also tries that route one TE lower (two if needed).
 
 If one of these beats the answer, it shows as "Best now". Light does not look for new routes. We haven't measured yet how often it finds something better. Check exactly itself took a median of 45 seconds in 20 recorded checks.
+
+**Sharing Light's result.** Under Light's results there is a **Share this result** box, the same consent box, name, CSV and diagnostics choices as a search's. Its button reads **Send this route (Light)** on Fastest, or **Send 248 TE by this date (Light)** on By a date (with your TE). It sends Light's best route, from the instant answer's routes priced at once, your earlier routes, or (By a date) the route one TE lower, and the board row says it was found by Light and where the route came from. Nothing is sent until you press it.
+
+On the [[Leaderboard]], a Light row and a searched row of the same plan never replace each other. Light prices a route at once, a search prices what it found, and the two prices differ, so each keeps its own row. A newer row of the same kind still replaces the older one.
 
 ## Fast (the default search)
 
@@ -107,12 +111,15 @@ Limits, in the search settings:
 - **Stop & keep best** stops it at any point. You keep the best route priced so far, with what the finished steps found.
 - **Send best so far** can post the best route to the board as an "in progress" row. The final result replaces it.
 - Every route shown is priced with the full simulator on your save, the same as Check exactly.
+- A finished result says which hours and time off it was priced with, for example "Priced with your hours 9 am to 11 pm on Mon–Fri, no time off" or "Priced with any hour, no time off". It names the run's own settings, not what Your setup says now, since you may have changed those since. The instant answer's Check exactly says the same.
+- Every row sent to the board records the level that found it: Light, Fast, Exact, Very high, or Exhaustive.
 
 ## Refresh, crash and Saved runs
 
 - **A refresh is safe.** Progress is saved as it goes. When you come back, "Carry on" replays every route already priced without simulating it again, then continues.
 - **Saved runs** keeps up to 20 runs in this browser, per player, for both Nearby routes and Exhaustive. A saved run keeps the save it was priced from, so you can go back to it after the game has moved on.
 - For overnight runs, crash recovery and watching from your phone, see [[Long runs]].
+- **Dig deeper into your plan ›** under the result card opens [[My runs]] › Your latest run, with when each stop and egg happens on its routes.
 
 ## On Highest TE by a date
 
@@ -122,4 +129,4 @@ Fast is sized to stay under about 25 minutes, Exact about 2 hours, Very high abo
 
 ## See also
 
-[[Instant answer]] · [[Exhaustive]] · [[Highest TE by a date]] · [[Long runs]] · [[Leaderboard]] · [[FAQ]] · [[Home]]
+[[Instant answer]] · [[Exhaustive]] · [[Highest TE by a date]] · [[Long runs]] · [[Leaderboard]] · [[My runs]] · [[FAQ]] · [[Home]]

@@ -52,7 +52,11 @@ The instant answer uses the same setting. Finishing your current ascension (with
 
 ### Plans that start later
 
-A plan that starts more than an hour from now has no ascension to continue, so it's priced as a fresh build, as Your plan (Joo's Classic planner) does.
+A plan that starts more than an hour from now has no ascension to continue, so it's priced as a fresh build, as Single run (Joo's Classic planner) does.
+
+### A first ascension of 0 days
+
+If your save is older than the plan start, the planner catches your farm up to the plan start. Sometimes the ascension you're in has already passed its first stop by then, so continuing it takes 0 days. Since 15 Oct 2026 the leaderboard accepts a run like that. Before, it quarantined such a send (stored privately, not shown) as "a leg takes no time". Only the first ascension, and only when it continues the one under way, may be 0 days.
 
 ## Low-TE accounts (below TE 120)
 
@@ -70,7 +74,7 @@ For a fresh build that starts **below TE 120** and **stalls** (its hab-buying st
 
 and repeats until every hab is a Chicken Universe. The 10th round's hab step has no cap, so the opening always ends with every hab maxed. After the opening, the fleet research and vehicle steps are skipped when they'd buy nothing, and tier 12 research is unlocked during the sale-timed buying if it wasn't already.
 
-This applies wherever the simulator runs on this site: Your plan, Nearby routes, Exhaustive, Check exactly, and Continue my build-up (when its hab step would stall). Every build that doesn't stall, or starts at TE 120 or above, runs exactly as before.
+This applies wherever the simulator runs on this site: Single run, Nearby routes, Exhaustive, Check exactly, and Continue my build-up (when its hab step would stall). Every build that doesn't stall, or starts at TE 120 or above, runs exactly as before.
 
 The opening comes from a change to Joo's planner that hasn't been merged yet. The planner uses it here as a temporary measure until it is.
 
@@ -85,7 +89,7 @@ The opening comes from a change to Joo's planner that hasn't been merged yet. Th
 
 It will:
 
-- plan low-TE ascensions with Joo's low-TE opening, in Your plan and every search;
+- plan low-TE ascensions with Joo's low-TE opening, in Single run and every search;
 - warn you when a fresh ascension stalls on Integrity for over an hour, with its times including that wait;
 - tell you plainly when an account can't be planned yet.
 

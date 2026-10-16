@@ -25,6 +25,10 @@ A **worker** is one copy of the simulator running on one core.
 
 **Safari** reports no memory figures, so the page can't warn you before it runs short. For runs longer than a few hours in Safari, the page suggests about 60% of your cores (at most 12), turning off extensions that change web pages for this site, keeping the window open rather than minimised, and keeping the Mac plugged in and awake.
 
+## The progress bar
+
+A run's progress is one floating bar that stays at the top of the page on every tab, so you can look at the [[Leaderboard]] or [[My runs]] while it goes. It shows what is running, how far it has got, about how long is left, and the best so far, with **Stop & keep best** beside it (and **Send best so far** when the run can send one). **Jump to it** scrolls to the run's panel, and from another tab **Show it** takes you back to the run's screen. A folded **Details** line holds what the panel's own progress used to add, such as the measured seconds per route, the first guess (By a date) and the legs simulated. There is no second progress bar inside the panel any more.
+
 ## Hidden tabs and sleep
 
 **A hidden tab runs several times slower.** Browsers throttle and sometimes freeze tabs you can't see. Measured on one Edge run, speed fell from about 125 routes a minute to 10-20 while hidden (6 to 12 times slower). On 4 of 9 Safari runs that report it, frozen time was 22% to 59% of the whole run.
@@ -48,7 +52,7 @@ Chrome and Edge handle long background runs better than Safari.
 
 ## Stepping away?
 
-A box beside Find on every search, with four helpers for runs left going for hours. All are **off** until you tick them, and remembered in this browser. None of them slows the run.
+A box beside Find on every search, with four helpers for runs left going for hours. All are **off** until you tick them. Each is remembered per account in this browser ("Remember my choice for this account"), and once remembered it folds to one line with its own tick and a Change link, so one click turns it off or on again. A second account on the same browser starts with all four off. None of them slows the run.
 
 1. **Carry on by itself after a crash.** If the browser closes the page mid-run, the next time it opens it counts down 10 seconds (with a Cancel button) and carries on with fewer workers: about a quarter fewer, at least one fewer. It won't do this more than 3 times an hour, or for a run unfinished for over 24 hours. A page you reload or close on purpose is not carried on by itself.
 2. **Watch this run from a second tab and reopen it if it crashes.** Opens a small watcher tab that checks in about once a minute. If the run goes quiet for 2 minutes, it reopens the run's page (at most 3 times an hour), and the page carries on. Keep both tabs open. If the browser blocks the watcher as a pop-up, the box says how to allow it.
@@ -104,4 +108,4 @@ On a phone, the page says beside Find: "Searches run much faster on a computer. 
 
 ## See also
 
-[[Search nearby]] · [[Exhaustive]] · [[Highest TE by a date]] · [[Privacy and security]] · [[Leaderboard]] · [[FAQ]] · [[Home]]
+[[Search nearby]] · [[Exhaustive]] · [[Highest TE by a date]] · [[Privacy and security]] · [[Leaderboard]] · [[My runs]] · [[FAQ]] · [[Home]]

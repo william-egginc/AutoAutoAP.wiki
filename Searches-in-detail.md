@@ -17,7 +17,7 @@ Light is not a search. It runs by itself after Check exactly finishes, and only 
 What it prices, in order (`StrongerCheck.vue` `runAuto`):
 
 1. **The instant answer's routes, ascending at once** (since 14 Oct, `src/search/lightAtOnce.ts`). Check exactly prices each fresh ascension on the next whole hour (`HandoffChoice` `'hour'`, `src/search/chain.ts`). Light prices the same routes with handoff `'now'`, on the player's hours and time off (`store.collectInputs`). `atOnceQueue` puts the lead (Check exactly's answer) first, then the counts table's other rows. `runAtOnce` prices the lead alone so its line paints first, then the rest, one route per worker (`workerOf: i % workers`, `piece: 1`).
-2. **The player's earlier routes** (`src/search/strongerCheck.ts` `earlierRoutes`), at most `MAX_EARLIER = 6`, priced on the save loaded now. Order: the last search on this page, board rows sent from this browser (read from the collector's `/mine` with the owner code, 5 s timeout), saved searches or answers, then earlier Check exactly results. Stops already passed are cut off (`cutRoute`). Routes the instant answer already priced are skipped.
+2. **The player's earlier routes** (`src/search/strongerCheck.ts` `earlierRoutes`), at most `MAX_EARLIER = 6`, priced on the save loaded now. Order: the last search on this page, the account's board rows as My runs counts them (since 15 Oct 2026: `/mine` with this browser's owner code merged with `/all` rows that look like the account's from another browser or site, by account key and names; `readMyBoardRows` in `src/search/myBoardRows.ts`, 10 s timeout, `/all` reused for a minute after the board read it; `/mine` alone missed runs sent from another browser), saved searches or answers, then earlier Check exactly results. Stops already passed are cut off (`cutRoute`). Routes the instant answer already priced are skipped.
 3. **By a date only, one TE lower** (`stepDown`). If the top instant route misses the date on the player's account, the route finder is asked again for the fastest routes to one TE lower (`STEP_DOWN_MAX = 2`, so two lower if needed). Earlier routes that miss get their last stop lowered by one or two (`lowerLastStops`).
 
 Other details:
@@ -161,7 +161,7 @@ A box over `maxSetsPerRow` narrows until it fits, down to W = 0. Then the whole 
   - what the farm lays after the last stop.
 
   No source, no hint.
-- **Simulate this plan** (`src/search/byDateSimulate.ts`). Hands the route, its plan start, its legs and the first-ascension setting to Your plan. A build-up first leg carries a note that Your plan prices it as a fresh build or continue.
+- **Simulate this plan** (`src/search/byDateSimulate.ts`). Hands the route, its plan start, its legs and the first-ascension setting to Single run (Classic; `NAMES.classic`, was Your plan). A build-up first leg carries a note that Single run prices it as a fresh build or continue. The button's title is `SIMULATE_TITLE` in `src/lib/siteNav.ts`.
 
 ## Prestige by (experimental)
 

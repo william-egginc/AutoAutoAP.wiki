@@ -1,21 +1,27 @@
 # Leaderboard
 
-The Compare tab is the route leaderboard: who reaches a TE first, who gets highest by a date, your own plans, and every run anyone chose to send.
+The Leaderboard tab is the route leaderboard: who reaches a TE first, who gets highest by a date, and every run anyone chose to send.
+
+The tab was called Compare until mid-October 2026. Its address is still `#/compare`, and `#/leaderboard` works too. Your own runs now have a tab of their own, [[My runs]].
 
 Nothing reaches the board unless you tick the acknowledgement and press a send button. For what is sent and kept, see [[Privacy and security]].
 
 ## The views
 
-Compare has six views, in this order:
+The Leaderboard has six views, in this order:
 
 - **Egg Day** (shown with the year, for example "Egg Day 2027"). Opens first. The highest TE each player can reach by Egg Day (14 July, 9:00 am Pacific), from [[Highest TE by a date]] with the Egg Day preset. Players are ranked by the TE they reach, then by time to spare. Game events are not simulated, including Egg Day's own.
 - **Race to 490** (the number follows the Target TE picker; with no target picked it just says "Race"). Named players ranked by when their current best plan reaches the target. How far along they already are counts, so this shows who gets there first, not whose plan is best. Press **Use** to put a route into the Auto Planner and price it on your account.
-- **My plans.** Only the account whose save you loaded: the runs this browser sent for it, plus older runs with your timezone and artifacts. It says when your best current plan finishes and where you sit in the race. Filters let you slice by goal, playing hours, start day, start time, ascensions and time off, and "Best for each" lines up the best plan per value.
 - **All runs.** Every run on the board, every column sortable. A result sent more than once shows once, with a count; open it to see each copy and its CSV.
 - **By a date.** The same as Egg Day for every other deadline, one table per date.
+- **Your latest run.** One line now: "Your latest run is now in My runs ›". The block itself moved to [[My runs]], and it only shows a run made for the account you have loaded.
 - **Insights.** Charts built from the board: which ascension count finishes first, where each stop lands, whether one more ascension helps, gear, sale plans, and more. Its section "Runs the planner can't help yet" is the flagged board (below).
 
 Dates are shown in your timezone. Hover a finish to see it in the player's own.
+
+To open a row, click anywhere on its name or route, not just the small arrow. A click on a link or button in the row (Use, CSV, Hide) does that thing instead, and selecting text to copy a route opens nothing. The arrow is still the keyboard way in.
+
+The old **My plans** view is gone. Your own runs, with filters, are on [[My runs]], and old links to My plans land there.
 
 ### You, and "maybe you"
 
@@ -27,7 +33,7 @@ If your best plan was sent anonymously, the race shows a line only you can see: 
 
 A plan's length counts from its own start. Run the same plan a day later and it is a day shorter. A board sorted by length rewards whoever sent most recently, so the race ranks by **finish date**.
 
-The same goes for your own plans. Two plans that started on different days can't be compared by their day counts. Compare when each one finishes, within one account. A route's length on someone else's account says little about yours until you press **Use** and price it from your save.
+The same goes for your own runs. Two plans that started on different days can't be compared by their day counts. Compare when each one finishes, within one account. A route's length on someone else's account says little about yours until you press **Use** and price it from your save.
 
 ### How the race is judged
 
@@ -36,16 +42,38 @@ The same goes for your own plans. Two plans that started on different days can't
 - Only your own runs can knock out your plans. Nobody can do it by sending runs under your name.
 - Anonymous runs are not in the race. On Egg Day and By a date they are listed but not ranked.
 - Runs tagged **in progress** are a run's best so far. They lose every tie to a finished row.
+- A Light row and a searched row of the same plan never replace each other. Light prices a route at once rather than searching, so the two are different measurements. Only a newer row of the same kind replaces an older one.
 
 ## Sending a run
 
 Every search screen has the same send box.
 
-1. **Tick the acknowledgement.** It lists what goes: the route, its dates and target (or deadline), your artifact inventory, timezone, local plan start, and the random code this browser keeps for the account. Not your player ID. On Fastest it also sends your best three plans already on the board, re-priced from this save. The tick is remembered in this browser, so you are not asked again. Untick it any time to withdraw.
+A result says which hours and time off it was priced with, for example "Priced with your hours 9 am to 11 pm on Mon–Fri, time off Oct 20–22" or "Priced with any hour, no time off". It names the run's own settings, not Your setup as it is now, which may have changed since.
+
+1. **Tick the acknowledgement.** It lists what goes: the route, its dates and target (or deadline), your artifact inventory, timezone, local plan start, and the random code this browser keeps for the account. Not your player ID. On Fastest it also sends your best three plans already on the board, re-priced from this save.
 2. **Press a button.**
    - **Share this result**, under a finished answer.
    - **Find and submit**, which runs the search and sends the result when it finishes. Stop it early and it sends the best it found so far.
+   - **Send this route (Light)**, or **Send N TE by this date (Light)** on Highest TE by a date, under Light's results (see "Light results" below).
    - **Send it now**, on a result that was kept but not sent (see "Unsent results").
+
+### Your yes is remembered per account
+
+The acknowledgement, and the other yes/no boxes (Send my CSV too, the diagnostics default, Keep sharing my checks, the Stepping away? options, a Science sweep's "I understand"), all work the same way:
+
+- Your choice is kept **for each account**, in this browser, filed under a scrambled form of the account, never under the player ID. A yes for one account is never carried to another.
+- Once agreed, the box has **Remember my choice for this account** (on to start with), **Withdraw** and **Done**. With Remember off, the yes lasts for this visit only.
+- A remembered yes folds to **one line**: a tick, a short summary, and **Change**. Untick that line to turn it off in one click.
+- **Withdrawing applies at once.** It stops Find and submit's final send, Send best so far, the automatic progress sends, a run carried on after a crash, and kept unsent results from going on that yes.
+- A remembered yes never sends anything by itself. Something is only sent when you press a button, or when a run you started with Find and submit or "Send my progress every" finishes or reaches its next send.
+
+### Light results
+
+Light, the first level of the Stronger check, is not a search: it prices the instant answer's routes ascending at once on your hours, your earlier routes on this save, and on Highest TE by a date the fastest route one TE lower. Its best result can now be shared from under Light's results, with the same box as Fast's: the agreement, a name or anonymous, the CSV (the routes Light priced, best first) and diagnostics. Light starts by itself, so there is no Find and submit, only the send button, and nothing goes until you press it. A result already sent from this browser says Sent and can't go twice. See [[Search nearby]].
+
+### Every row records its level
+
+Each row now records which level found it: **light**, **quick** (Fast), **normal** (Exact), **thorough** (Very high) or **exhaustive** (an Exhaustive sweep, or Highest TE by a date's boxes). That is how the board tells a Light row from a searched one, so a Light row never replaces a searched row of the same plan (see "How the race is judged").
 
 ### Credit me as
 
@@ -91,7 +119,7 @@ The phone watch, which shows a long run's progress on your phone, is covered on 
 
 If the page closes before a send lands, or nothing sent a finished result, the planner keeps it on this computer with its CSV. You see "This result wasn't sent to the leaderboard" and a **Send it now** button. If you have not agreed yet, you tick first and choose a name or anonymous, as usual.
 
-It only sends when you press the button. The newest 3 are kept until they are sent or dismissed.
+It only sends when you press the button. The newest 3 are kept until they are sent or dismissed. They are also listed on [[My runs]], under Not sent yet.
 
 ## The owner code
 
@@ -99,7 +127,7 @@ The first time this browser sends for an account, it makes a random code and kee
 
 It is what lets the board:
 
-- show your own rows in My plans and tag you in the race, anonymous ones included;
+- show your own rows in [[My runs]] and tag you in the race, anonymous ones included;
 - store the same result once when you send it twice;
 - let you put a name on a run you sent anonymously;
 - let your later runs replace your own older and in-progress plans, which nobody else's can;
@@ -120,19 +148,20 @@ followed by the reasons. Send that code to Williamthe5thc on Discord. Refused re
 
 ## Hide from the public
 
-**Hide from the public** is one click on your own rows, in the row details or in My plans.
+**Hide from the public** is one click on your own rows, in the row details here or in [[My runs]].
 
 - It hides them from every public view (Race, All runs, Egg Day, By a date, the flagged board) and stops other people downloading their CSV.
 - You and the planner's maintainer still see them. Nothing is deleted.
 - **Show again** undoes it.
 - A hidden row leaves the public lists within about a minute.
 
-My plans has a "Who sees your runs" box with **Hide all my runs from the public** and **Show all again**, and lists your hidden runs, each with its own Show again. You need the owner code this browser holds for the account, so this works only from the browser that sent the runs.
+[[My runs]] has a "Who sees your runs" box with **Hide all my runs from the public** and **Show all again**, and lists your hidden runs, each with its own Show again. Hidden runs stay in your My runs list, tagged **hidden**. You need the owner code this browser holds for the account, so this works only from the browser that sent the runs.
 
 Rows and CSVs are public while they show, so someone may have saved a copy before you hid them. To remove anything else, message Williamthe5thc on Discord.
 
 ## See also
 
+- [[My runs]], your own runs, filters and hidden runs
 - [[Highest TE by a date]] and [[Search nearby]], the searches that feed the board
 - [[Exhaustive]]
 - [[Long runs]], including the phone watch

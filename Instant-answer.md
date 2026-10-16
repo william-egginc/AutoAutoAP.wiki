@@ -61,7 +61,9 @@ The files are named by a scrambled code made in your browser, so nobody can tell
 - **The green card.** On Fastest to 490 TE it shows the fastest route, when it reaches your goal, and how many ascensions. On Highest TE by a date it shows the highest TE by your date and the time to spare.
 - **One row per number of ascensions,** inside the card. Each row has the instant answer's date, how far behind the fastest it is, the exact date on your account once Check exactly has run, the route, and a Simulate this plan button. Rows show up to one count past the best. "Show more ascension counts" opens the rest. A row can say "about the same: one more prestige for no gain".
 - **Filters:** "At most N ascensions" (any number, or 1 to 12), and "Works inside my hours" when you use Let me pick my hours. Both are remembered in this browser.
-- **Simulate this plan** opens the route in Your plan (Joo's Classic planner), simulated step by step on your save.
+- **The arrow (›) on a row,** once Check exactly has priced it: it opens when each stop of that route happens. Each ascension shows the stop, when it's reached, and for each egg when it reaches its TE, with its first and last shift (or "on it from the start" and "still on it when the stop is reached"). The "Check exactly: each ascension on the hour" times come first, then Light's "each ascension at once" times when Light has priced the route.
+- **Simulate this plan** opens the route in Single run (Joo's Classic planner, which was called Your plan) and simulates every shift on your save. After Check exactly it opens the checked route (By a date, the one that really makes the date on your account) and passes along the checked legs, for your time off and the first ascension's build. Before Check exactly the route is only the estimate, and Single run can finish it days later; see [[FAQ]].
+- **What if you had maxed gear? (all legendary + T4 stones)**, a folded line under the rows. Open it and the page finds your route again on the maxed instant answer, from your own start and first ascension, and says it in one line: on Fastest, for example, "With maxed gear: 490 on [date], [n] d sooner than your gear"; By a date, the TE you'd reach by then instead of yours. Once Check exactly has run, it also gives the exact figure on your account. It's a ballpark: it assumes you have the gear from your next prestige and uses the maxed instant answer, with maxed epic research and colleggtibles. If your gear is already maxed, it says so.
 
 ## Notes under the answer
 
@@ -81,6 +83,8 @@ Search results (Nearby routes and Exhaustive) have their own health box: a red "
 Check exactly runs the instant answer's routes through the full simulator on your save, ascending on the hour as shown. It fills in the "Exact, your account" column by itself after the answer appears (on a phone or small machine, only when you press it). It takes about 10 to 40 seconds a route. In players' records so far, a whole check took a median of 45 seconds (20 checks). That's the number to plan around.
 
 By a date, if a route misses the date on your account, Check exactly also tries the same stops with a lower last stop.
+
+When it's done it says which hours and time off it priced with, for example "Priced with any hour, no time off". Under the answer, a **One more TE (n)** line says how much later the next TE would come: from what the run itself priced, or else "if you keep laying the same egg at the final rate". Another egg would need a shift, which starts the farm again from one chicken, so it only counts the egg being laid.
 
 **Why it can differ from the estimate:**
 
@@ -139,4 +143,5 @@ On Highest TE by a date, no search has beaten the instant answer's TE yet (22 pa
 - [[Highest TE by a date]]
 - [[Build-up and low-TE accounts]]
 - [[Privacy and security]]
+- [[My runs]]
 - [[FAQ]]

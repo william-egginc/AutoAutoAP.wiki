@@ -6,7 +6,7 @@ Highest TE by a date finds the highest TE you can reach by a date you pick (Egg 
 
 Fastest to 490 TE asks "when do I get there?". Highest TE by a date asks "how far can I get by then?". The finish line is a date, and the answer is the highest TE reached by it, then the most time to spare at that TE.
 
-Plans include the weekly Research Sale and the Monday 2× earnings boost, the same as Your plan. Other game events aren't simulated. Like any run, it uses the plan start, hours, time off and computer settings in Your setup.
+Plans include the weekly Research Sale and the Monday 2× earnings boost, the same as Single run (Joo's Classic planner). Other game events aren't simulated. Like any run, it uses the plan start, hours, time off and computer settings in Your setup.
 
 Near the end of a route, one more TE is worth about two days at TE 240-340. So a few hours either way can decide whether you make a TE.
 
@@ -25,15 +25,20 @@ Check exactly fills in the exact column by itself. If a route misses the date on
 When a search (Nearby routes or Exhaustive) finishes, its best route shows in a green card:
 
 - **"Highest by" your date**, the route, the TE, when it's reached and the time to spare. If you can ascend before you reach the last stop, it says from when.
-- **TE per egg at the end:** each egg's TE, how many eggs its next TE needs, and how long that takes at your final delivery rate.
-- **Next TE time:** "If you keep laying after the last stop, your next TE would arrive about …", on the egg the farm ends on.
-- **Simulate this plan** opens the route in Your plan (Joo's Classic planner), step by step on your save. Share, CSV and Save answer sit beside it.
+- **TE per egg at the end:** each egg's TE, how many eggs its next TE needs, and in the **Next TE** column the date it would arrive. Only the egg the farm is on at the end gets a date. The others say "after a shift", because moving to another egg starts the farm again from one chicken.
+- **The next-TE line** shows only when that next TE would come after your date: "Laying on after the last stop, your next TE (…) would come about …, after the deadline, so it isn't counted." It counts only the egg being laid. If laying on would reach the next TE before the date, the search should have found that route (it prices the last stop one TE higher), so the card shows no line and notes it in the black box instead.
+- **One more TE (n):** under the card, how much later one more TE would come, from the run's own pricing or, failing that, by laying on the same egg at the final rate.
+- **Simulate this plan** opens the route in Single run (Joo's Classic planner) and simulates every shift on your save. Share, CSV and Save answer sit beside it.
+- **The leg table** has an arrow on each ascension that opens its eggs: when each one reaches its TE, and its first and last shift.
+- **Dig deeper into your plan ›** under the card opens [[My runs]] › Your latest run, with when each stop and egg happens on the run's top routes.
+
+**Best for each stop count**, under the card, has the same arrow on each row whose times were kept. The run's top routes are on [[My runs]] › Your latest run, also with an arrow on each row; a row whose times weren't kept has a **Work them out** button there (one route on one worker, about half a minute, with Cancel).
 
 ## "A better route may exist"
 
 Sometimes a run may not have searched as far as it could. This hint shows when the run stopped early, its boxes were narrow, or its best route sits on the edge of a box. It also needs the route to have more time to spare than one more TE costs.
 
-What one more TE costs comes from the run's own numbers where it can (its last TE against the TE below). Otherwise it uses measured figures: about 51 hours at TE 239-248 and about 45 hours at TE 327-338, measured on two accounts. A finished search over its whole space with its best route inside its boxes already tried the last stop one TE higher, so the hint doesn't show then.
+What one more TE costs comes from the run's own numbers where it can (its last TE against the TE below). Otherwise it uses measured figures: about 51 hours at TE 239-248 and about 45 hours at TE 327-338, measured on two accounts. Outside those TEs it falls back on when the route's own next TE would come by laying on the same egg after the last stop, an upper bound. A finished search over its whole space with its best route inside its boxes already tried the last stop one TE higher, so the hint doesn't show then.
 
 It says, for example, "A better route may exist: this run stopped early with … spare, more than one TE's worth. Let it finish, or widen the boxes."
 
@@ -86,4 +91,5 @@ So a long search here mostly confirms the instant answer. That may change as mor
 - [[Long runs]]
 - [[Build-up and low-TE accounts]]
 - [[Leaderboard]]
+- [[My runs]]
 - [[FAQ]]

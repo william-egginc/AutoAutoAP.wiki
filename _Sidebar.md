@@ -8,6 +8,7 @@
 - [[Highest TE by a date]]
 - [[Build-up and low-TE accounts]]
 - [[Leaderboard]]
+- [[My runs]]
 - [[Long runs]]
 - [[Privacy and security]]
 - [[FAQ]]

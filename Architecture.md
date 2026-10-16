@@ -14,7 +14,7 @@ What `git log` and `git log --diff-filter=A` show:
 |---|---|---|
 | Engine | `src/engine/` (`compute.ts`, `simulate.ts`, `apply/`, `adapter.ts`, `types.ts`) | Upstream. Came in with the original planner merge on 28 Feb 2026 (`b2366be6`, Joo's PR #477). Since then nearly all commits are Joo's. |
 | Auto Ascension Planner | `src/auto/` (`ascension.ts`, `shifts/*`, `useAscensionGenerator.ts`, `te-thresholds.ts`, `export.ts`, ...) | Joo's. Added 26 May 2026 (`PLAN.md`, `AGENT.md`, `IMPLEMENTATION.md` are his design notes). Joo has 66 commits to `src/auto` and `src/engine`; we have about 14. |
-| Classic UI | `src/stores/autoPlanner.ts`, `src/components/auto/AutomaticPlanner.vue`, the manual planner | Upstream. The site shows Joo's Classic planner as **Your plan**. |
+| Classic UI | `src/stores/autoPlanner.ts`, `src/components/auto/AutomaticPlanner.vue`, the manual planner | Upstream. The site shows Joo's Classic planner as **Single run** (`NAMES.classic`; called Your plan until 15 Oct 2026). |
 | Our hooks into the simulator | `src/auto/hold.ts`, `src/auto/buildUp.ts`, `src/auto/lowTeOpening.ts`, plus small edits (below) | Ours, Oct 2026. |
 | Search layer | `src/search/`, `src/stores/chainSearch.ts`, `src/stores/stronger.ts`, `src/workers/chainSearch.*`, `src/workers/routeFinder.*` | Ours. The first commit is `0527db42` (10 Sep 2026, "chain search over prestige checkpoints"). |
 | Table generator and CLI | `scripts/precompute.ts`, `scripts/fastsearch.ts`, `scripts/siteRun.ts`, `scripts/node-*.ts`, `vite.search.config.ts` | Ours. |
@@ -99,7 +99,7 @@ This is different from time off. Time off ends the ascension when it starts and 
 - C1 only runs on a farm still in C1 (`stillInC1()`: one starter hab, one starter vehicle). K1/I1 order is fixed (K1 then I1).
 - `runBuildUpUntilC3()` returns a `BuildUpPre` that plugs into `runC3Variants` and `runAscensionFromC3Variant`, as `runUntilShift(.., 'C3')` does for a fresh build.
 - The search side is `src/search/leg.ts` (`buildUpBuild()`, cached per run and plan start; `buildUpTailParams()` for the instant answer's first legs) and `src/search/instantFirstLegs.ts`.
-- Your plan (Classic) has no Continue my build-up. A route whose first ascension was a build-up is passed to it as is, and Classic prices that ascension as a fresh build or a continue (`src/search/byDateSimulate.ts`).
+- Single run (Classic) has no Continue my build-up. A route whose first ascension was a build-up is passed to it as is, and Classic prices that ascension as a fresh build or a continue (`src/search/byDateSimulate.ts`).
 
 ### The C3 `stayOnCuriosity` parameter
 
@@ -211,7 +211,7 @@ More: [[Tables and the route finder]], [[Instant answer]].
    - Then a background polish, the nearest tables above and below (`tableBracket.ts`), and the Prestige by line (experimental, off for players).
    - The answer is cached in `instantSnapshot.ts` (localStorage) and published to `store.instantRoutes` for the searches.
 3. **Check exactly** (`runExact()` in `InstantRoute.vue`): `createChainSearchPool(store.collectInputs(), { size })` with at most 4 workers, pricing the shown routes with the full simulator, handoff `'hour'` (as the table was simulated). It starts by itself after the polish on desktops. On a phone or small machine it runs only when pressed (`device.ts`). It waits while a search the player started is running. Results go to `checkHistory.ts` (local only).
-4. **Light** (`StrongerCheck.vue` + `lightAtOnce.ts` + `strongerCheck.ts`): after Check exactly, the same routes are priced with handoff `'now'` on the player's hours and time off. Then the player's earlier routes for the goal are priced on this save (by a date, also one TE lower). Results go to `stores/stronger.ts` (`atOnce`) and the comparison block (`SearchCompare.vue`, `compareAnswers.ts`).
+4. **Light** (`StrongerCheck.vue` + `lightAtOnce.ts` + `strongerCheck.ts`): after Check exactly, the same routes are priced with handoff `'now'` on the player's hours and time off. Then the player's earlier routes for the goal are priced on this save (by a date, also one TE lower). Results go to `stores/stronger.ts` (`atOnce`) and the comparison block (`SearchCompare.vue`, `compareAnswers.ts`). The earlier routes include the account's board runs, read the way My runs reads them (`/all` and `/mine` merged, `src/search/myBoardRows.ts`), so runs sent from another browser count. Since 15 Oct 2026 Light's best can be sent (`LightShare.vue`, `src/search/lightResult.ts`, `buildLightSubmission` in `stores/chainSearch.ts`): schema 7 with `effort: 'light'` (Fastest) or schema 8 with `effort: 'deadline'` (By a date), `level: 'light'`, `atOnce`, `lightFrom`, no rechecks, no `replaces`. See [[Collector]] for how the Worker keeps those fields.
 5. **Nearby routes** (levels Fast / Exact / Very high in `StrongerBox.vue`): `store.start()` runs `runChainSearch()` (`driver.ts`) at that effort, seeded from `instantSeed` (the instant answer's fastest route inside the limits) and, for Fast's `otherCounts`, `instantCountSeeds`. It is priced by the chain-search pool (`pool.ts`, `workers/chainSearch.worker.ts`, `chain.ts`, `leg.ts` and Joo's simulator), checkpointed to IndexedDB (`persistence.ts`).
 6. **Submission:**
    - A finished run's result is built by `submission.ts`. It uses a whitelist, never a scrubber: "a field added to the CSV tomorrow cannot leak by default". It is sent by `store.sendSubmission()` to `POST /submit`, then the gzipped CSV to `POST /csv` with the returned `uploadToken`.
@@ -242,7 +242,7 @@ Details: [[Collector]], [[Privacy and security]].
 | `src/engine/types.ts` | `EngineState`, `SimulationContext`; our `holdUntil` and `lowTeOpening` fields. |
 | `src/auto/ascension.ts` | Joo: `runUntilShift`, `runAscensionFromC3Variant`, `runContinueCurrent`, `deriveNextStartState`. |
 | `src/auto/shifts/c3.ts` | Joo: C3 and its sale variants (`runC3Variants`); our `stayOnCuriosity`. |
-| `src/auto/useAscensionGenerator.ts` | Joo: Classic's plan generator (Your plan). |
+| `src/auto/useAscensionGenerator.ts` | Joo: Classic's plan generator (Single run). |
 | `src/auto/hold.ts` | Ours: waits for the player's hours before an egg shift, crediting what the farm lays. |
 | `src/auto/buildUp.ts` | Ours: Continue my build-up, the standard build from the farm in the save. |
 | `src/auto/lowTeOpening.ts` | Ours: the low-TE gate, Joo's PR 717 rounds for builds below TE 120 that stall on I1. |

@@ -69,13 +69,14 @@ Nothing serves `extra:`, `inst:`, `quar:` or `quarcsv:`: no route takes a key fr
 
 The app builds a row by whitelist (`src/search/submission.ts`), and the Worker picks it again by whitelist (`pickSubmission` in `worker.js`). An unknown top-level field never becomes part of the public row; it goes to `extra:<id>` (below) or nowhere.
 
-Stored row fields: `schema`, `nickname`, `note`, `chain`, `ascensions`, `durationDays`, `startLocal`, `endLocal`, `timezone`, `currentTE`, `finalTE`, `effort`, `window`, `holdShifts`, `forceContinue`, `firstAscension`, `firstLeg`, `firstLegOtherHours`, `mode`, `waitingHours`, `artifacts` (best piece per family, labels only), `delivery`, `earnings`, `stones` (with counts), `run`, `epicResearch`, `colleggtibles`, `space`, `proof`, `legs`, `seed`, `chainsPriced`, `startWeekday`, `deliveryScore`, `clothedTE`, `teByEgg`, `backupAgeHours`, `sweep`, `machine`, `source`, `flags`, `integrityMinutes`, `timeOff`, `backupTE`, `build`, `simVersion`, `startUtc`, `endUtc`, `rechecks`, `deadline`, `deadlineAscendAt` (schema 8 only), `provisional`, `progress`, `submittedAt`.
+Stored row fields: `schema`, `nickname`, `note`, `chain`, `ascensions`, `durationDays`, `startLocal`, `endLocal`, `timezone`, `currentTE`, `finalTE`, `effort`, `window`, `holdShifts`, `forceContinue`, `firstAscension`, `firstLeg`, `firstLegOtherHours`, `mode`, `waitingHours`, `artifacts` (best piece per family, labels only), `delivery`, `earnings`, `stones` (with counts), `run`, `epicResearch`, `colleggtibles`, `space`, `proof`, `legs`, `seed`, `chainsPriced`, `startWeekday`, `deliveryScore`, `clothedTE`, `teByEgg`, `backupAgeHours`, `sweep`, `machine`, `source`, `flags`, `integrityMinutes`, `timeOff`, `backupTE`, `build`, `simVersion`, `startUtc`, `endUtc`, `rechecks`, `deadline`, `deadlineAscendAt` (schema 8 only), `provisional`, `progress`, `submittedAt`, `level`, and on Light rows only `atOnce` and `lightFrom`.
 
 The Worker then adds `owner` (SHA-256 of the owner code), `receivedAt` (its own clock), sometimes `dupOf` and `hidden`, and privately `provSeq` and `csvRun` on provisional rows.
 
 - **Schemas.** `SCHEMA = 8`; `ACCEPTED_SCHEMAS` is 2 to 8, stored as sent. Why: "the app and the Worker deploy separately", and an exact match once refused every send while 3 shipped first (`worker.js`, comment on `ACCEPTED_SCHEMAS`).
 - **Bounds** are in `MAX`. `DURATION_DAYS: 100000` is load-bearing: a huge value once sorted to the top of the key order (`1e24` was stored as `sub:490:000001e+28:...`).
 - **Validation is duplicated on purpose**: `validateSubmission` exists in the app and the Worker, and "if they drift, the Worker's copy is the one that matters".
+- **`level`** (15 Oct 2026, optional, no schema bump) is the Stronger check level that found the row: one of `light`, `quick`, `normal`, `thorough`, `exhaustive` (`SUBMISSION_LEVELS` in `worker.js` and `src/search/submission.ts`; players read `quick`/`normal`/`thorough` as Fast/Exact/Very high, and `exhaustive` is a sweep or a By a date box run). Anything else is dropped, nothing is refused. A **Light row** (`level: 'light'`, or `effort: 'light'` on a Fastest row; `isLightRow`) may also keep `atOnce` (boolean) and `lightFrom` (`instant`, `earlier` or `lower-te`, where its route came from); on any other row those two are dropped. Light rows exist since the same day: Light's result can be sent with "Share this result" (`src/components/auto/LightShare.vue`), as effort `light` on schema 7 (Fastest) or effort `deadline` on schema 8 (By a date), with no rechecks and no `replaces`.
 - **`simVersion`** (13 Oct 2026, no schema bump) is kept only if it is a plain stamp, `/^[0-9A-Za-z._-]{1,40}$/` (`stamp`). The app sends `SIM_VERSION` from `src/search/simVersion.ts` next to `build`. On instant records it is `simVersion` (the page's simulator) and `gear.tableSim` (the table's, or null), each a string of at most 40 characters (`INSTANT_RECORD`).
 
 ### Scrubbing player IDs
@@ -93,7 +94,7 @@ The Worker then adds `owner` (SHA-256 of the owner code), `receivedAt` (its own 
 
 ## Copies, `dupOf` and the fold
 
-A result's fingerprint (`fingerprint`, identical to `contentFingerprint` in `src/lib/leaderboardRank.ts`) is target, chain, plan start to the minute, duration to 1e-4 day, timezone, artifacts, starting TE, window, held shifts, first-ascension setting and time off. The search signature (`searchSig`) is effort, searched space, chains priced, stopped-early, and `provisional` when set.
+A result's fingerprint (`fingerprint`, identical to `contentFingerprint` in `src/lib/leaderboardRank.ts`) is target, chain, plan start to the minute, duration to 1e-4 day, timezone, artifacts, starting TE, window, held shifts, first-ascension setting and time off. The search signature (`searchSig`) is effort, searched space, chains priced, stopped-early, and `provisional` when set; on a Light row it also carries `light`, `atOnce` and `lightFrom`, so a Light row is never an exact copy of a searched row of the same route (other rows' digests did not move).
 
 Between rows from the **same sender** (same owner code, or no code on either side and the same nickname; `sameSender`), `/submit` lists `<board>:<final>:<dur>:` once and compares KV metadata (`metaOf`: `fp`, `s`, `o`, `n`, `at`, `p`, `h`), with no reads:
 
@@ -102,6 +103,8 @@ Between rows from the **same sender** (same owner code, or no code on either sid
 - **Different senders:** stored as usual.
 
 KV is eventually consistent, so two copies seconds apart can both land. `/leaderboard`'s `foldCopies` is the backstop: one line per fingerprint, `copies: n`, and only the earliest copy's sender may stand for or name the group.
+
+On the page, a newer row of the same plan replaces an older one in the board's ranking only when both are the same kind of measurement: both Light or both searched (`sameMeasurement` in `src/lib/leaderboardRank.ts`, 15 Oct 2026). Why: Light prices a route ascending at once from routes it was handed, a search prices what it found, and the two prices of one route differ, so a Light row never replaces a searched one (or the other way round).
 
 ## Provisional rows and their replacement
 
@@ -136,7 +139,7 @@ Since 11 Oct 2026 a send that passes validation but "cannot be true" is quaranti
 | `ascensions-disagree` | `ascensions` is not the chain's length |
 | `first-checkpoint-reached` | `chain[0] <= currentTE` |
 | `legs-disagree` | the legs' TEs are not increasing, skip a stop, or end elsewhere |
-| `leg-not-positive` | a leg of 0 days or less |
+| `leg-not-positive` | a leg of 0 days or less. Since 15 Oct 2026 a first leg that is a continue may be exactly 0 days: the run under way had already passed its first stop when the plan starts (a save older than the plan start). A negative leg, or 0 on any other leg, is still refused |
 | `legs-sum` | legs total vs `durationDays` off by more than max(3 d, 1%) (`LEGS_SUM_DAYS`, `LEGS_SUM_FRACTION`), plus whole days of time off on the long side |
 | `impossible-te-jump` | a leg gains more than 3 TE a day (`LEG_TE_PER_DAY`), except a first-leg continue |
 | `too-fast` | `(finalTE - currentTE) / durationDays` over 2 TE a day (`PLAN_TE_PER_DAY`) |
@@ -198,7 +201,7 @@ Limits per run: 1 list of at most 1,000 keys (a cursor in `gc:state` walks a lon
 
 ## How the app finds the collector
 
-- **Build-time `VITE_SUBMIT_URL`**, for example `https://<worker>/submit`. `src/stores/chainSearch.ts` reads it (or `globalThis.__AAP_SUBMIT_URL__`, set by `scripts/siteRun.ts --collector`) and derives the board URL by dropping `/submit`. Unset, the Submit button is hidden, only "Save the file instead" is offered, and Compare and Science are not shown (`src/App.vue`). `.env.local` (gitignored) usually holds it.
+- **Build-time `VITE_SUBMIT_URL`**, for example `https://<worker>/submit`. `src/stores/chainSearch.ts` reads it (or `globalThis.__AAP_SUBMIT_URL__`, set by `scripts/siteRun.ts --collector`) and derives the board URL by dropping `/submit`. Unset, the Submit button is hidden, only "Save the file instead" is offered, and the Leaderboard (`#/compare`), My runs and Science are not shown (`src/App.vue`). `.env.local` (gitignored) usually holds it.
 - **The Explorer (Insights, `explorer.html`)** resolves its base in order: `?collector=https://…` on the page URL (only http/https), then `VITE_SUBMIT_URL` minus `/submit`, then a box on the page (`src/explorer/collector.ts` `resolveCollectorBase`).
 - **Explorer prefetch.** The Vite plugin `aap-collector-early-start` (`vite.config.ts`) writes a `<link rel="preconnect" crossorigin>` and a small script into `explorer.html` that starts `fetch(base + '/all')` while the bundle downloads, leaving it on `window.__aapEarlyAll`. `prefetchAll` adopts it (or starts its own just before mount), and `fetchAll` uses it once, for the same base, if under a minute old (`EARLY_MAX_AGE_MS`). Skipped when `?collector=` is set.
 
@@ -215,7 +218,7 @@ pnpm vitest run collector/        # only the collector specs
 
 ## See also
 
-- [[Leaderboard]] and [[Privacy and security]], the player view of the same thing
+- [[Leaderboard]], [[My runs]] and [[Privacy and security]], the player view of the same thing (My runs reads `/all` and `/mine`; `src/search/myBoardRows.ts`)
 - [[Long runs]], for progress sends and the phone watch
 - [[Architecture]] and [[Technical overview]]
 - [[Analytics and open questions]], what the collected data has shown

@@ -16,9 +16,10 @@ The planner runs in your browser. It keeps these in the browser's own storage on
 
 - **Your save and player ID.** The latest save is kept so the page opens quickly. Saves that a saved run or saved answer needs are kept with it (at most 30 saves or 40 MB; the oldest go first).
 - **Your plans**, the plan library and the plan you are working on.
-- **Settings**: search choices, filters, workers, which sections are folded, date style.
+- **Settings**: search choices, filters, workers, the Stronger check level, which sections are folded, date style.
+- **Your setup, per account**: your hours, hold shifts, time off and first ascension, kept for each account under a key made from a SHA-256 hash of its player ID (`aap-setup:` and the hash), never the ID itself. Your setup says "Remembered for this account" with a **Reset to defaults** link. The plan start is never remembered, and workers and the Stronger check level stay one per browser, since they describe the computer, not the account.
 - **Saved runs and saved answers**, unfinished runs, check history, and up to 3 unsent results with their CSVs.
-- **Sharing choices**: your yes to the acknowledgement, "Send my CSV too", diagnostics, "Keep sharing my checks", and your "Credit me as" name.
+- **Sharing choices, per account**: your yes to the acknowledgement, "Send my CSV too", diagnostics, "Keep sharing my checks", the Stepping away? options, a science sweep's "I understand", and your "Credit me as" name. The choices are kept under `aap-consent:` and the same kind of hash, never the player ID. Choices this browser used to keep for every account were moved once to the first account that loaded, then deleted, so a second account never inherits them.
 - **The owner code**: a random code per account (see below).
 
 Nothing expires them. They stay until you clear them.
@@ -35,7 +36,15 @@ This removes your saves, plans, settings, saved runs and the owner code. After t
 
 ## What is sent, and only when you press a button
 
-Nothing goes to the leaderboard until you tick the box that says you understand what is sent, then press **Share this result**, **Find and submit** or **Send it now**. The tick is remembered in this browser; untick it any time. See [[Leaderboard]] for the buttons.
+Nothing goes to the leaderboard until you tick the box that says you understand what is sent, then press **Share this result**, **Find and submit** or **Send it now**. Light's result has its own **Share this result** box too ([[Search nearby]]). See [[Leaderboard]] for the buttons.
+
+Every consent box works the same way:
+
+- **Per account.** Your yes belongs to the account it was given for. Switching account loads that account's own choices, and a yes is never carried from one account to another.
+- **Remember my choice for this account.** On, the yes is kept in this browser until you withdraw it. Off, it lasts for this visit only.
+- **Folds to one line.** A remembered yes shows as one line with a tick and **Change**. Unticking that line turns it off in one click.
+- **Withdraw stops sends at once.** Withdrawing (or unticking) takes the yes back straight away. A run's final send, Send best so far, automatic progress sends, a run carried on after a crash, and kept unsent results all check the live choice, so nothing more is sent.
+- **A remembered yes sends nothing by itself.** You still press a button.
 
 | What | When | Who sees it |
 |---|---|---|
@@ -54,6 +63,7 @@ Sends are anonymous unless you type a name into the **Credit me as** box.
 - **When:** your start and end times and your time zone.
 - **What it was simulated with:** your artifacts, stones and research that the plan uses.
 - **The search:** its settings, how long it ran, and on what kind of computer (cores, workers, minutes).
+- **How it was found:** the level that found it (Light, Fast, Exact, Very high or Exhaustive). A Light row also says whether it was priced ascending at once and where its route came from (the instant answer, your earlier routes, or one TE lower).
 - **Who:** the name you chose to be credited as, if any, and the scrambled owner code (never shown).
 
 Names and notes you type are public, so keep them free of anything personal. The time zone, start time and inventory can also point to one account if someone knows that account well.
@@ -95,7 +105,7 @@ Cloudflare, as the host, may keep its own logs. We don't control or see those.
 
 ## Hide from the public
 
-**Hide from the public** is one click on your own rows (in the row details, or in My plans). It hides them from every public view and stops other people downloading their CSV. You and the planner's maintainer can still see them, and **Show again** undoes it. A hidden row leaves the public lists within about a minute.
+**Hide from the public** is one click on your own rows (in the row details, or in [[My runs]]). It hides them from every public view and stops other people downloading their CSV. You and the planner's maintainer can still see them, and **Show again** undoes it. A hidden row leaves the public lists within about a minute.
 
 For anything else, message **Williamthe5thc** on Discord and say which rows are yours (your name on the board, or the row's ID). Rows and CSVs are public while they show, so someone may have saved a copy before you hid them.
 
@@ -124,6 +134,7 @@ See [/.well-known/security.txt](/.well-known/security.txt). It points to the pro
 ## See also
 
 - [[Leaderboard]]
+- [[My runs]]
 - [[Long runs]] (the phone watch)
 - [[Instant answer]]
 - [[Getting started]]

@@ -16,12 +16,24 @@ Light has nothing to start. It runs by itself once Check exactly finishes: it pr
 
 With **Let me pick my hours** on, the instant answer gets a **Works inside my hours** box. Ticked, it keeps only routes where every prestige falls inside your hours, and says which ascension counts have none. Check exactly and Light price routes with your hours whether it's ticked or not: each prestige and egg switch waits for your window, and the farm keeps laying while it waits. Those waits make the times longer.
 
-### Why is my Fast result different from the board, or from Your plan?
+### Why is my Fast result different from the board, or from Single run?
 
 - **Finish date vs length.** The board ranks by the date a plan finishes. A length counts from that plan's own start, so the same route run a day later looks a day shorter.
 - **On the hour vs at once.** The instant answer and Check exactly start each fresh ascension on the next whole hour. Searches start it the moment the last one ends. Usually that's under an hour, but next to a sale deadline one route can move by days.
 - **Plan start and hours.** A different plan start, or hours and time off, gives different dates.
-- **Your plan** doesn't plan around your hours yet, and only plans around time off when it was built from a search.
+- **Single run** (Joo's Classic planner, which used to be called Your plan) doesn't plan around your hours yet, and only plans around time off when it was built from a search.
+
+### Why did Single run land days after Egg Day?
+
+Most likely the route came from the instant answer before Check exactly had run. Until then, the instant answer's routes are estimates. **Simulate this plan** opens the route in Single run (Joo's original planner), which simulates every shift on your save its own way, and an unchecked route can finish there days later than the estimate said. On Highest TE by a date, a route that misses the date on your account is exactly what Check exactly catches: it then tries the same stops with a lower last stop.
+
+What to do:
+
+- Let **Check exactly** finish first. On a computer it runs by itself after the answer appears; on a phone or small machine, press it.
+- Then press **Simulate this plan**. After the check it opens the checked route and passes along its legs.
+- Single run still doesn't plan around your hours, so with **Let me pick my hours** on its dates can differ from Check exactly's.
+
+See [[Instant answer]].
 
 ## Limits and targets
 
@@ -46,6 +58,23 @@ Every ascension is a full rebuild, and every build is timed to end when the week
 ### What does "First ascension" mean?
 
 It's what happens to the ascension you are in now. **Fastest** (the default) tries the others and takes the quickest. **Continue my build-up** finishes the build from where your farm is. **Finish without buying** lays to the first stop without buying anything. **Prestige now** starts fresh. See [[Build-up and low-TE accounts]].
+
+### Does it account for start day and time, and does it try waiting?
+
+**Start time, yes.** Every build is timed to end when the weekly Research Sale ends, so the hour of the week an ascension starts changes how long it takes. That's why the instant answer was simulated for every hour of the week. It starts each ascension on the next whole hour (inside the sale, at once when that ends sooner). Searches start each one the moment the last one ends.
+
+**Waiting on purpose, no.** Apart from waiting for your own hours when you set them, it never holds a prestige back to start on a better day. Whether it should was tested on 3 and 4 Oct 2026, with the simulator on one test account. That is one account and a small sample:
+
+- Waiting 1, 6 or 24 hours before each prestige gave no gain.
+- Delaying a prestige while the eggs keep accruing saved at most 0.036 days (under an hour). Moving a prestige off a Friday cost 4 to 7 days.
+- Prestiging only on a Thursday or Friday at every ascension, eggs accruing while it waits, was 3.4 hours better over a whole race to 490.
+- By weekday, on that account (some figures from the full simulator, the rest from the instant answer's estimates): Thursday or Friday was best, then Friday only, Thursday only, Wednesday, Monday, Tuesday, Saturday, and Sunday last (about 5.6 days behind Thursday or Friday).
+- An Egg Day scan: moving the first prestige to a Friday reached the same TE with about 1 day more to spare.
+
+So waiting rarely pays, but the first prestige's day can. To look at your own:
+
+- **Science › When should I start?** prices one route from every hour of the next week. It's offered when your save isn't on virtue yet, which is when you pick a start.
+- **Prestige by (experimental)** says how long your next prestige can wait before you lose a TE. See [[Highest TE by a date]].
 
 ### Does it include events?
 
@@ -74,7 +103,7 @@ Your save is fetched from the game's server through a relay and kept in your bro
 
 ### How do I hide or remove my rows?
 
-On the leaderboard, press **Hide from the public** on one of your rows (in My plans, or in a run's details), or **Hide all my runs from the public** on My plans. A hidden row leaves the public board but stays visible to you and the maintainer, and you can show it again. This only works for rows sent from this browser. To remove a row for good, or one sent from another browser, ask Williamthe5thc on Discord. See [[Leaderboard]].
+Press **Hide from the public** on one of your rows (in [[My runs]], or in a run's details on the leaderboard), or **Hide all my runs from the public** on My runs. A hidden row leaves the public board but stays visible to you and the maintainer, and you can show it again. This only works for rows sent from this browser. To remove a row for good, or one sent from another browser, ask Williamthe5thc on Discord. See [[Leaderboard]].
 
 ### Where do I find my player ID?
 
@@ -90,5 +119,6 @@ In the game: Settings, then Privacy & Data, at the very bottom. It's case-sensit
 - [[Highest TE by a date]]
 - [[Build-up and low-TE accounts]]
 - [[Leaderboard]]
+- [[My runs]]
 - [[Long runs]]
 - [[Privacy and security]]

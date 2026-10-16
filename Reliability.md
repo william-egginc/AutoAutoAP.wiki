@@ -66,6 +66,7 @@ The suspend rule exists because an overnight run once reported "no progress for 
   - **Account check:** `accountOf` hashes the game's user ID, so another account's run is never offered.
   - **Pruning:** a save is dropped once nothing refers to it. A running run holds a shared Web Lock on its save (`holdRunSave`). The index is written under `ascension-planner:run-save-index:<partition>`.
 - **Results not yet sent** (`src/search/pendingSends.ts`). The payload, the gzipped CSV and the consent are kept in IndexedDB, at most `MAX_PENDING_SENDS = 3`. This exists because a 19.5-hour By a date run on 9 Oct crashed during its final send, and a reload then lost the answer.
+- **Consent is read live** (15 Oct 2026). Consent is per account (`src/composables/useConsent.ts`, records under `aap-consent:<sha-256 of the player ID>`). Withdrawing the leaderboard or sweep consent calls `withdrawShareConsent` (`stores/chainSearch.ts`), and every send gate reads the live choice (`consentDeclined`): Find and submit's final send, Send best so far, automatic progress sends, an owed final send, a carried-on run's recorded yes and a kept unsent result's yes all stop at once (`chainSearch.withdraw.spec.ts`). A no is stored even when "Remember my choice" is off, so a run carried on from before it does not send. A remembered yes sends nothing by itself: `prepareRechecks` waits for a yes given this visit.
 
 ### Runs in two tabs
 
