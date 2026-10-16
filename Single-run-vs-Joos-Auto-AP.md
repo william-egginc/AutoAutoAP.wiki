@@ -66,11 +66,3 @@ The repo's guard `src/search/simVersion.spec.ts` hashes `src/engine` and `src/au
 
 [[Getting started]] · [[Build-up and low-TE accounts]] · [[Architecture]] · [[Contributing and upstream sync]] · [[Instant answer]] · [[Home]]
 
-## Open questions
-
-- I compared against `d06c7e05`, not the tip of `carpet/ascension-planner` as the brief asked: that branch predates Joo's Auto AP (no `src/auto`). `upstream/main` has 4 newer Joo commits we do not have, including `d29a440a` (lookaheads for earnings optimizations on C2 and C3) and `dd3f0f97`, which has the same title as `fc826760` but a different hash. I did not check whether they differ.
-- I did not find a separate "Integrity wait handling" in Single run beyond the shared notice, which does not block Generate there. If the brief meant something else (for example the integrity-check ladder in `search/rules.ts`), it belongs on the search pages.
-- I did not find "instant-answer-driven target helpers" in Single run's code. They seem to be Fastest's (`LongerRouteHint.vue`, `StartTimeCard.vue`).
-- "My plans" moved to the My runs tab in `34ed3293`. I did not check whether Single run's library plans are listed there. Getting started says they live in the plan library on the Manual Planner.
-- I did not check `ShiftSummary.vue` line by line against `fc826760`. The whole diff since `d06c7e05` comes from that one commit by Joo, so none of it is listed as ours.
-- I did not run anything, so the behaviour above is read from the code and comments, not seen on screen.

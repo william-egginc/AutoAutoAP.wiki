@@ -90,8 +90,3 @@ What exists today: only **Continue my build-up** reuses its build to C3 across t
 - [[Reliability]]
 - [[FAQ]]
 
-## Open questions
-
-- The worker default ("half your cores, at most 12") is taken from [[Long runs]]; I did not re-check it in the code. The `pool.ts` header comment still says `navigator.hardwareConcurrency` workers.
-- The 14900K figures (1.7x, 25 hours, 3 to 3.5 hours per table, 5 GB) are the note's estimates from public benchmarks and scaling. None were measured on that machine.
-- The note profiled at the `spec-reliability` worktree; I checked only the `spec-words` code for the build-up reuse (`buildUpCache` in `src/search/leg.ts`) and the "one extra leg each" comment (`src/search/deadline.ts`). Both are present here.
