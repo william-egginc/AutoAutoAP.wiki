@@ -158,7 +158,7 @@ The guard and the specs below are in the repo. The order is a **suggestion** bui
    - `src/search/precomputedLeg.spec.ts`: `sweepTails` against `tailTo` on random builds. `src/search/chain*.spec.ts`: the evaluator (handoff, holds, hours, time off, first leg).
    - `scripts/precompute.ts --verify`, `--verify-continue`, `--verify-table`, `--verify-cells` and `--route ... --check --brute`: table against simulator. These are heavy; run them on a machine set aside for it.
    - The README's reproduction check: a named route on a reference backup "must print `741d 23h`". It needs that backup, which is not in the repo.
-   - I found **no spec that compares the simulator with the game itself**. Accuracy against real play is measured from board data, not in tests (see [[Reliability]]).
+   - There is **no spec that compares the simulator with the game itself**. Accuracy against real play is measured from board data, not in tests (see [[Reliability]]).
 7. **Tell the table generator** (`scripts/precompute.ts`, header "MODES"), if `SIM_VERSION` was bumped:
    - Regenerate into a new `--out` directory. `--generate` refuses to add cells to a directory stamped with another simulator unless `--allow-sim-change` is passed "once a bitcheck shows the cells are identical".
    - Or, if a bitcheck shows the cells identical: `--stamp-sim --dir DIR --write`, then `--manifest` so `tables.json` carries the stamp.
