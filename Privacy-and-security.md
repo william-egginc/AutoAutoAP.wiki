@@ -21,6 +21,7 @@ The planner runs in your browser. It keeps these in the browser's own storage on
 - **Saved runs and saved answers**, unfinished runs, check history, and up to 3 unsent results with their CSVs.
 - **Sharing choices, per account**: your yes to the acknowledgement, "Send my CSV too", diagnostics, "Keep sharing my checks", the Stepping away? options, a science sweep's "I understand", and your "Credit me as" name. The choices are kept under `aap-consent:` and the same kind of hash, never the player ID. Choices this browser used to keep for every account were moved once to the first account that loaded, then deleted, so a second account never inherits them.
 - **The owner code**: a random code per account (see below).
+- **What My runs remembers**: up to 12 timezone and gear combinations seen for each account, so your own runs are still recognised after your gear changes. Filed under a scrambled form of the account, never sent. See [[My runs]].
 
 Nothing expires them. They stay until you clear them.
 
@@ -68,6 +69,10 @@ Sends are anonymous unless you type a name into the **Credit me as** box.
 
 Names and notes you type are public, so keep them free of anything personal. The time zone, start time and inventory can also point to one account if someone knows that account well.
 
+### Calendar reminders
+
+My runs can add your plan's shifts and prestiges to a calendar. The planner builds them in your browser and sends nothing. **Download .ics** is a file download. **Add to Google Calendar** opens Google's own page with the event's title and words in its address, so Google sees those when you open it. The words say which shift or prestige and when, and which save it came from. Anything shaped like a player ID is taken out first.
+
 ### What is never sent to the leaderboard
 
 - **Your player ID.** It is not a field in anything that is sent. The planner and the server both remove anything shaped like one from names and notes, and the planner removes it from the CSV before compressing it.
@@ -97,7 +102,7 @@ Cloudflare, as the host, may keep its own logs. We don't control or see those.
 
 ## What the collector does
 
-- **Checks every send.** A send that is malformed is rejected. A send that is well formed but cannot be true (legs that don't add up, a finish before its start, a start a year ahead, a save over 90 days old, impossibly fast TE gains, more than 60 results from one account in a day) is **quarantined**: stored privately, shown nowhere, deleted after 180 days. You are told "Refused for the leaderboard, but stored. Contact Williamthe5thc on Discord with this code" and given the code and the reasons.
+- **Checks every send.** A send that is malformed is rejected. A send that is well formed but cannot be true (legs that don't add up, a finish before its start, a start a year ahead, a save over 90 days old, a plan backdated to before its save from a lower TE than the save had, impossibly fast TE gains, more than 60 results from one account in a day) is **quarantined**: stored privately, shown nowhere, deleted after 180 days. You are told "Refused for the leaderboard, but stored. Contact Williamthe5thc on Discord with this code" and given the code and the reasons.
 - **Keeps a flagged board** for accounts the planner can't help yet (a long stall on the first ascension, a plan past ten years). It is anonymous except to the browser that sent the run.
 - **Folds copies.** The same result sent twice is stored once.
 - **Sweeps up once an hour.** It deletes leftover CSV pieces whose row is gone and old counters. Phone-watch messages not updated in 7 days are deleted on the same schedule.

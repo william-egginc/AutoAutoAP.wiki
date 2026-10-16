@@ -140,11 +140,11 @@ Clearing this site's data in your browser makes a new code. The old rows stay on
 
 Some runs come from accounts the planner can't help yet: a first ascension that sits on the Integrity shift for over an hour, or a plan longer than ten years. These go on a separate **flagged board**, shown in Insights under "Runs the planner can't help yet". They are anonymous to everyone except the browser that sent them.
 
-A result that cannot be true is refused for the leaderboard but stored privately so the bug can be found. Examples: legs that don't add up to the total, a finish before its start, a plan to one TE whose route ends at another, a start a year ahead, a save more than 90 days old, impossibly fast TE gains, or more than 60 results from one account in a day. You see:
+A result that cannot be true is refused for the leaderboard but stored privately so the bug can be found. Examples: legs that don't add up to the total, a finish before its start, a plan to one TE whose route ends at another, a start a year ahead, a save more than 90 days old, a plan that starts over an hour before the save it was made from and from a lower TE than that save had ("backdated"), impossibly fast TE gains, or more than 60 results from one account in a day. You see:
 
 > Refused for the leaderboard, but stored. Contact Williamthe5thc on Discord with this code: ...
 
-followed by the reasons. Send that code to Williamthe5thc on Discord. Refused results are deleted after 180 days.
+followed by the reasons, in plain words. For a backdated plan, for example: "it starts 30 hours before the save it was made from, and from TE 240 when that save already had TE 245". Send that code to Williamthe5thc on Discord. Refused results are deleted after 180 days.
 
 ## Hide from the public
 

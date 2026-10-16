@@ -150,9 +150,10 @@ Since 11 Oct 2026 a send that passes validation but "cannot be true" is quaranti
 | `start-out-of-range` | `startUtc` more than 365 days after receipt (`START_DAYS`; before is fine) |
 | `after-deadline` | a schema-8 answer ending over a day after its `deadline` (`DEADLINE_DAYS`) |
 | `save-age` | `abs(backupAgeHours)` over 90 days (`SAVE_AGE_HOURS`), read from the raw body |
+| `backdated-start` | since 16 Oct 2026 (deployed with release 2): `backupAgeHours < -1` (the plan starts more than an hour before the save it was made from) **and** `currentTE < backupTE` (it starts from a TE below that save's own). Either alone is allowed: a start before the save alone is the what-if feature (the board drops those), and a lower TE alone is the app's `contradicts-itself` check. Together they claim an earlier build point while the eggs laid come from the save, which finishes days sooner than any real plan. Two rows from 14 Sep did this and ranked first until the maintainer hid them; 0 of 267 live rows hit the rule when it shipped (commit `9479494f`). Reason text: "it starts N hours before the save it was made from, and from TE X when that save already had TE Y" |
 | `too-many-today` | the owner code already has 60 rows on that board in the last 24 h (`ROWS_PER_DAY`; not for provisional sends) |
 
-Each threshold was set against the live board of 11 Oct 2026 (215 rows); the README table gives the margin each had, and only `target-not-last` caught a live row (a test run).
+Each threshold was set against the live board of 11 Oct 2026 (215 rows); the README table gives the margin each had, and only `target-not-last` caught a live row (a test run). `backdated-start` came later and was checked against the 267 live rows of 16 Oct 2026. The fields it reads are sent by the app (`src/search/submission.ts`): `backupAgeHours` is signed since schema 7 (plan start minus save time, in hours, held to a year either way), and `backupTE` is the save's own TE.
 
 - **Message**, exactly (`quarantineMessage`): "Refused for the leaderboard, but stored. Contact Williamthe5thc on Discord with this code: &lt;id&gt;".
 - **Id**: 8 hex of SHA-256 over sender, fingerprint and search, so a resend gets the same code and the same day costs a read, not a write.

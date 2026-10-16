@@ -31,7 +31,7 @@ The tabs at the top are the same everywhere:
   - **Highest TE by a date.** The highest TE you can reach by a date you pick. See [[Highest TE by a date]].
   - **My runs.** The same page as the My runs top tab.
 - **Leaderboard.** Egg Day, Race, All runs, By a date, Your latest run (now one line pointing to My runs), and Insights (charts from everybody's shared runs). See [[Leaderboard]].
-- **My runs.** Everything of yours: your latest search, your runs on the board (hidden ones too), what this browser saved, and results not sent yet. See [[My runs]].
+- **My runs.** Where you are now (your save's age, your plan's next shifts with calendar reminders, your eggs and gear, your saved answers with How sure), then all your runs: the latest, the ones on the board (hidden ones too), what this browser saved, and results not sent yet. See [[My runs]].
 - **Science.** How it works (how the planner finds routes and how we checked it), What we need to check (runs the board still needs), Submit a sweep (upload a sweep's files), and When should I start? (one route priced from every hour of the next week).
 
 Fastest and Highest TE by a date have the same layout: the [[Instant answer]] first, then two ways to search, one shown at a time: **Nearby routes** (see [[Search nearby]]) and **Exhaustive** (see [[Exhaustive]]).
@@ -76,7 +76,7 @@ Two settings live outside the dock:
 5. **Simulate this plan** opens a route in **Single run** (Joo's original planner) and simulates every shift on your save: when each TE arrives, and each ascension's dates and purchases.
 6. Ascend at the times the plan shows. A few hours either side of the weekly Research Sale (it ends Saturday 9:00 am Pacific) can move a route by days.
 
-Each result says which hours and time off it was priced with, for example "Priced with any hour, no time off". Under a search's result, **Dig deeper into your plan ›** opens [[My runs]], where Your latest run shows when each stop and egg happens on its routes.
+Each result says which hours and time off it was priced with, for example "Priced with any hour, no time off". Under a search's result, **Dig deeper into your plan ›** opens [[My runs]] at Your runs, where the latest run shows each of its routes step by step.
 
 ### The progress bar
 
@@ -86,7 +86,7 @@ After each real ascension, load your latest save and run it again. Several route
 
 ## Where your saved runs and answers live
 
-Everything below is kept in this browser, for each player ID. Clearing site data deletes it. [[My runs]] gathers it in one place: Saved on this computer, Not sent yet, and Your latest run.
+Everything below is kept in this browser, for each player ID. Clearing site data deletes it. [[My runs]] gathers it in one place, under Your runs: the latest run, Saved on this computer, and Not sent yet.
 
 - **Saved runs** (Nearby routes and Exhaustive runs): the list is on the Exhaustive tab, and in My runs. Up to 20; past that, the oldest is dropped. Each keeps the save it was priced from, and an unfinished Exhaustive run can carry on.
 - **Saved answers** (Highest TE by a date): **Save this answer** next to the result, then Open or Delete from the list. They are in My runs too.

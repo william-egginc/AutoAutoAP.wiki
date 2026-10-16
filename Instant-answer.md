@@ -61,9 +61,56 @@ The files are named by a scrambled code made in your browser, so nobody can tell
 - **The green card.** On Fastest to 490 TE it shows the fastest route, when it reaches your goal, and how many ascensions. On Highest TE by a date it shows the highest TE by your date and the time to spare.
 - **One row per number of ascensions,** inside the card. Each row has the instant answer's date, how far behind the fastest it is, the exact date on your account once Check exactly has run, the route, and a Simulate this plan button. Rows show up to one count past the best. "Show more ascension counts" opens the rest. A row can say "about the same: one more prestige for no gain".
 - **Filters:** "At most N ascensions" (any number, or 1 to 12), and "Works inside my hours" when you use Let me pick my hours. Both are remembered in this browser.
-- **The arrow (›) on a row,** once Check exactly has priced it: it opens when each stop of that route happens. Each ascension shows the stop, when it's reached, and for each egg when it reaches its TE, with its first and last shift (or "on it from the start" and "still on it when the stop is reached"). The "Check exactly: each ascension on the hour" times come first, then Light's "each ascension at once" times when Light has priced the route.
-- **Simulate this plan** opens the route in Single run (Joo's Classic planner, which was called Your plan) and simulates every shift on your save. After Check exactly it opens the checked route (By a date, the one that really makes the date on your account) and passes along the checked legs, for your time off and the first ascension's build. Before Check exactly the route is only the estimate, and Single run can finish it days later; see [[FAQ]].
+- **The arrow (›) on a row,** once Check exactly has priced it: it opens that route's timeline (see "The route timeline" below). The "Check exactly: each ascension on the hour" timeline comes first, then Light's "each ascension at once" when Light has priced the route.
+- **Simulate this plan** opens the route in Single run (Joo's Classic planner, which was called Your plan) and simulates every shift on your save. After Check exactly it opens the checked route (By a date, the one that really makes the date on your account) and passes along the checked legs, for your time off and the first ascension's build. Before Check exactly the route is only the estimate, and Single run can finish it days later; see [[FAQ]]. So the button says when that is the case, in a small note under it:
+  - "Instant answer's estimate on standard gear; press Check exactly first", until Check exactly has priced that route (on a phone, until you press it);
+  - "This route couldn't be priced on your account", when Check exactly tried and failed;
+  - on Highest TE by a date, "This route misses the date on your account", on a row the exact check found misses the date.
+  Once the route is priced, the note goes away.
 - **What if you had maxed gear? (all legendary + T4 stones)**, a folded line under the rows. Open it and the page finds your route again on the maxed instant answer, from your own start and first ascension, and says it in one line: on Fastest, for example, "With maxed gear: 490 on [date], [n] d sooner than your gear"; By a date, the TE you'd reach by then instead of yours. Once Check exactly has run, it also gives the exact figure on your account. It's a ballpark: it assumes you have the gear from your next prestige and uses the maxed instant answer, with maxed epic research and colleggtibles. If your gear is already maxed, it says so.
+
+## The route timeline
+
+The arrow on a route opens its timeline. It is the same on the instant answer's rows, Highest TE by a date, Fastest's leg table, [[My runs]] (Right now and the latest run) and the search results. Nothing is worked out for it: it reads the legs the simulator kept.
+
+Each ascension is one line: "A2 → 230 TE · reached Nov 5 at 4:00 pm". Open it and it lists every step of that ascension in order, the way Single run labels them:
+
+- `C1 · Curiosity · Oct 29 at 7:00 pm · 29 min · 28 TE`
+
+That is the step's code, the egg, when the farm moves onto it, how long it is laid, and the egg's TE when the farm moves off it. A typical ascension reads C1, I1, K1 (or K1, I1), C2, K2, R1, C3, H1, K3, C4, I2, R2, H2. Under the list, one small line gives each egg's first and last time in that ascension, with its TE.
+
+A step with nothing laid says "(no laying: artifact swap / build step)". The usual one is **H1, 0 seconds**: the plan shifts to Humility only to swap to the production artifact set, and shifts straight on to Kindness (K3) in the same instant. Shifting and swapping artifacts take no time in the simulator. Both shifts are real and both are paid for. With your hours set, K3 can wait for your window, and then H1 lasts that wait instead.
+
+If the legs were priced before the planner kept each egg's TE, the timeline shows the times without the TE. If the route's legs weren't kept at all, it says so, and on My runs a **Work them out** button prices that one route (about half a minute).
+
+### What the shift codes mean
+
+The letter is the egg, and the number counts the times the farm has been on that egg in this ascension. The egg an ascension starts on counts as 1. So C3 is the third stretch on Curiosity.
+
+| Letter | Egg |
+|---|---|
+| C | Curiosity |
+| I | Integrity |
+| K | Kindness |
+| R | Resilience |
+| H | Humility |
+
+What each step does in Joo's simulator (`src/auto/shifts`):
+
+| Step | What it does |
+|---|---|
+| C1 | Starts the ascension on Curiosity with the earnings set on. Unlocks tiers and buys the fleet-size research, then other research by best return, for up to 30 minutes. |
+| I1 | Integrity: buys habs until all four are Chicken Universes. |
+| K1 | Kindness: buys the best vehicles it can afford for up to 30 minutes. If I1 would take under an hour straight after C1, the order is C1, I1, K1; otherwise C1, K1, I1. |
+| C2 | Curiosity: the rest of the fleet-size research and Graviton Coupling, for up to 4 hours. |
+| K2 | Kindness: fills every vehicle slot with Hyperloops and maxes train length. |
+| R1 | Resilience: buys as many silos as it can in an hour. |
+| C3 | Curiosity: the build phase. It rides out one or more weekly Research Sales buying research (1, 2 or 3 sale weeks, with or without tier 13). |
+| H1 | Humility: swaps to the production set. Takes 0 seconds. |
+| K3 | Kindness: buys any vehicles and trains still missing, then lays Kindness until the build phase ends and its TE target. |
+| C4, I2, R2, H2 | Each lays its egg until that egg's share of the TE target for the stop. A step whose egg already has its share is skipped, so it doesn't appear. |
+
+The TE for a stop is shared out one TE at a time to whichever egg needs the fewest more eggs, so the last steps differ from route to route. A low-TE account's first ascension can use a different opening, with more rounds; the codes still follow the same rule.
 
 ## Notes under the answer
 

@@ -119,7 +119,7 @@ Limits, in the search settings:
 - **A refresh is safe.** Progress is saved as it goes. When you come back, "Carry on" replays every route already priced without simulating it again, then continues.
 - **Saved runs** keeps up to 20 runs in this browser, per player, for both Nearby routes and Exhaustive. A saved run keeps the save it was priced from, so you can go back to it after the game has moved on.
 - For overnight runs, crash recovery and watching from your phone, see [[Long runs]].
-- **Dig deeper into your plan ›** under the result card opens [[My runs]] › Your latest run, with when each stop and egg happens on its routes.
+- **Dig deeper into your plan ›** under the result card opens [[My runs]] at Your runs, where the latest run shows each of its routes' timelines, step by step (see "The route timeline" on [[Instant answer]]).
 
 ## On Highest TE by a date
 

@@ -25,7 +25,7 @@ With **Let me pick my hours** on, the instant answer gets a **Works inside my ho
 
 ### Why did Single run land days after Egg Day?
 
-Most likely the route came from the instant answer before Check exactly had run. Until then, the instant answer's routes are estimates. **Simulate this plan** opens the route in Single run (Joo's original planner), which simulates every shift on your save its own way, and an unchecked route can finish there days later than the estimate said. On Highest TE by a date, a route that misses the date on your account is exactly what Check exactly catches: it then tries the same stops with a lower last stop.
+Most likely the route came from the instant answer before Check exactly had run. Until then, the instant answer's routes are estimates. **Simulate this plan** opens the route in Single run (Joo's original planner), which simulates every shift on your save its own way, and an unchecked route can finish there days later than the estimate said. On Highest TE by a date, a route that misses the date on your account is exactly what Check exactly catches: it then tries the same stops with a lower last stop. The button now says so itself: until the route is checked, a note under it reads "Instant answer's estimate on standard gear; press Check exactly first", and on a By a date row that misses, "This route misses the date on your account".
 
 What to do:
 

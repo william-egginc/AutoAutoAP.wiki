@@ -7,6 +7,7 @@
 - [[Exhaustive]]
 - [[Highest TE by a date]]
 - [[Build-up and low-TE accounts]]
+- [[Single run vs Joos Auto AP]]
 - [[Leaderboard]]
 - [[My runs]]
 - [[Long runs]]

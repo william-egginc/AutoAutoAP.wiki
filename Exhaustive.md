@@ -105,7 +105,7 @@ After a run:
 - **Download diagnostics:** a small JSON file of what the run was given (save age, TE, research, gear). No save and no player ID.
 - **Find and submit,** or **Share this result** afterwards, sends the result to the [[Leaderboard]] with the space it covered, the runners-up, the best route at each ascension count and the spread. "Send my CSV too" adds the CSV, compressed. The board keeps each space you prove as its own row.
 - The result card can open the route in Single run (**Build this plan**; on By a date, **Simulate this plan**), and, for a save not on virtue yet, "Check start times for this route" opens Science › When should I start?.
-- The result says which hours and time off it was priced with, and **Dig deeper into your plan ›** opens [[My runs]] › Your latest run.
+- The result says which hours and time off it was priced with, and **Dig deeper into your plan ›** opens [[My runs]] at Your runs, on the latest run.
 - What is sent, and what never is, is on [[Privacy and security]].
 
 ## Science sweeps

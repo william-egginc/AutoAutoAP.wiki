@@ -20,6 +20,8 @@ At the top is the [[Instant answer]], in a green card headed "Highest TE by" you
 
 Check exactly fills in the exact column by itself. If a route misses the date on your account, it tries the same stops with a lower last stop, so each row ends on a route that really makes it. If the exact answer differs, the card says what the instant answer said.
 
+Under each Simulate this plan button, a small note says when the route it opens is only the instant answer's estimate: "Instant answer's estimate on standard gear; press Check exactly first" before Check exactly has priced it, and "This route misses the date on your account" on a row the exact check found misses it. A checked row has no note. Each row's arrow opens its timeline, every ascension step by step (see "The route timeline" on [[Instant answer]]).
+
 ## The answer card
 
 When a search (Nearby routes or Exhaustive) finishes, its best route shows in a green card:
@@ -29,10 +31,10 @@ When a search (Nearby routes or Exhaustive) finishes, its best route shows in a 
 - **The next-TE line** shows only when that next TE would come after your date: "Laying on after the last stop, your next TE (…) would come about …, after the deadline, so it isn't counted." It counts only the egg being laid. If laying on would reach the next TE before the date, the search should have found that route (it prices the last stop one TE higher), so the card shows no line and notes it in the black box instead.
 - **One more TE (n):** under the card, how much later one more TE would come, from the run's own pricing or, failing that, by laying on the same egg at the final rate.
 - **Simulate this plan** opens the route in Single run (Joo's Classic planner) and simulates every shift on your save. Share, CSV and Save answer sit beside it.
-- **The leg table** has an arrow on each ascension that opens its eggs: when each one reaches its TE, and its first and last shift.
-- **Dig deeper into your plan ›** under the card opens [[My runs]] › Your latest run, with when each stop and egg happens on the run's top routes.
+- **The leg table** has an arrow on each ascension that opens its steps in order (C1, I1, K1, C2 and so on, each with its egg, start, length and TE), then each egg's first and last time. H1 usually shows 0 seconds: it is the artifact swap. See "What the shift codes mean" on [[Instant answer]].
+- **Dig deeper into your plan ›** under the card opens [[My runs]] at Your runs. Press **Latest Egg Day run** (or **Latest Highest TE by a date run**) there if it opens on Fastest; it shows the timeline of each of the run's top routes.
 
-**Best for each stop count**, under the card, has the same arrow on each row whose times were kept. The run's top routes are on [[My runs]] › Your latest run, also with an arrow on each row; a row whose times weren't kept has a **Work them out** button there (one route on one worker, about half a minute, with Cancel).
+**Best for each stop count**, under the card, has the same arrow on each row whose times were kept. The run's top routes are on [[My runs]] › Your runs, also with an arrow on each row; a row whose times weren't kept has a **Work them out** button there (one route on one worker, about half a minute, with Cancel).
 
 ## "A better route may exist"
 
