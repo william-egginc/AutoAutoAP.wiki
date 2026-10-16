@@ -31,7 +31,7 @@ The tabs at the top are the same everywhere:
   - **Highest TE by a date.** The highest TE you can reach by a date you pick. See [[Highest TE by a date]].
   - **My runs.** The same page as the My runs top tab.
 - **Leaderboard.** Egg Day, Race, All runs, By a date, Your latest run (now one line pointing to My runs), and Insights (charts from everybody's shared runs). See [[Leaderboard]].
-- **My runs.** Where you are now (your save's age, your plan's next shifts with calendar reminders, your eggs and gear, your saved answers with How sure), then all your runs: the latest, the ones on the board (hidden ones too), what this browser saved, and results not sent yet. See [[My runs]].
+- **My runs.** Where you are now (your save's age, a switch between Race to 490, Egg Day and By a date, your plan's next shifts with calendar reminders, Building or Producing, Recalculate, your eggs and gear, your saved answers with How sure), then all your runs: the latest, the ones on the board (hidden ones too), what this browser saved, and results not sent yet. See [[My runs]].
 - **Science.** How it works (how the planner finds routes and how we checked it), What we need to check (runs the board still needs), Submit a sweep (upload a sweep's files), and When should I start? (one route priced from every hour of the next week).
 
 Fastest and Highest TE by a date have the same layout: the [[Instant answer]] first, then two ways to search, one shown at a time: **Nearby routes** (see [[Search nearby]]) and **Exhaustive** (see [[Exhaustive]]).
@@ -69,12 +69,13 @@ Two settings live outside the dock:
 
 1. Open **Auto Planner**, then **Fastest to 490 TE**.
 2. **The instant answer** appears within a few seconds. It looks your routes up in ascensions simulated ahead of time, so it covers every number of ascensions at once. It shows the fastest route and a row for each number of ascensions.
-3. **Check exactly** starts by itself once the instant answer is ready. It runs the shown routes through the full simulator on your save, about 10 to 40 seconds a route, and fills in the "Exact, your account" column. That is the number to plan around. The button reads **Check all again** when it's done.
+3. **Check exactly** starts by itself once the instant answer is ready. It runs the shown routes through the full simulator on your save, about 10 to 40 seconds a route, and fills in the "Exact, your account" column. That is the number to plan around. The button reads **Check all again** when it's done. With your hours on, it also prices each row's next-best route, because waiting for your hours can swap two close routes (see [[Instant answer]]).
 4. **Stronger check** (the Nearby routes tab) has four levels:
    - **Light** runs by itself after Check exactly. It prices the instant answer's routes ascending at once, on your hours, then your own earlier routes for the same target. It doesn't look for new routes, so it has no Find button. Its best result can be sent to the [[Leaderboard]] with its own send button.
    - **Fast**, **Exact** and **Very high** do the same, then search the routes near the instant answer's. Pick one and press **Find**. In players' runs so far, Fast took about 5 to 10 minutes on an 8-core computer. Each level says how long it should take on your computer.
-5. **Simulate this plan** opens a route in **Single run** (Joo's original planner) and simulates every shift on your save: when each TE arrives, and each ascension's dates and purchases.
-6. Ascend at the times the plan shows. A few hours either side of the weekly Research Sale (it ends Saturday 9:00 am Pacific) can move a route by days.
+5. **Follow this route**, on the answer and each row, makes [[My runs]]' Right now follow that route instead of the checked one.
+6. **Simulate this plan** opens a route in **Single run** (Joo's original planner) and simulates every shift on your save: when each TE arrives, and each ascension's dates and purchases.
+7. Ascend at the times the plan shows. A few hours either side of the weekly Research Sale (it ends Saturday 9:00 am Pacific) can move a route by days.
 
 Each result says which hours and time off it was priced with, for example "Priced with any hour, no time off". Under a search's result, **Dig deeper into your plan ›** opens [[My runs]] at Your runs, where the latest run shows each of its routes step by step.
 

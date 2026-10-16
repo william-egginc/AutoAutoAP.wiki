@@ -31,6 +31,7 @@ What it does:
 - **Prices routes you have already found** for this target, on your save as it is now. That means your searches here, your saved runs and answers, your earlier checks, and your runs on the board, read the way [[My runs]] reads them (so runs this account sent from another browser count too, and the status line says so).
 - **Uses your hours and time off.** With "Let me pick my hours", each prestige and egg switch waits for your awake window. The instant answer's own estimate leaves these out.
 - **By a date only:** if the instant answer's top route misses the date on your account, Light also tries that route one TE lower (two if needed).
+- **With your hours on, each row's other route too.** That is the route the instant answer ranked second for that number of ascensions, or the instant answer's own pick when the second route won Check exactly. The better of the two leads the row's at-once line. The status counts these extra routes ("Looking at 7 ascensions, next-best route (6 of 10)"). Why: see "With your hours on, the next-best route is checked too" on [[Instant answer]].
 
 If one of these beats the answer, it shows as "Best now". Light does not look for new routes. We haven't measured yet how often it finds something better. Check exactly itself took a median of 45 seconds in 20 recorded checks.
 

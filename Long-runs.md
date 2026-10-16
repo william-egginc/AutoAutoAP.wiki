@@ -108,4 +108,4 @@ On a phone, the page says beside Find: "Searches run much faster on a computer. 
 
 ## See also
 
-[[Search nearby]] · [[Exhaustive]] · [[Highest TE by a date]] · [[Privacy and security]] · [[Leaderboard]] · [[My runs]] · [[FAQ]] · [[Home]]
+[[Would a GPU make it faster]] · [[Search nearby]] · [[Exhaustive]] · [[Highest TE by a date]] · [[Privacy and security]] · [[Leaderboard]] · [[My runs]] · [[FAQ]] · [[Home]]

@@ -11,6 +11,7 @@
 - [[Leaderboard]]
 - [[My runs]]
 - [[Long runs]]
+- [[Would a GPU make it faster]]
 - [[Privacy and security]]
 - [[FAQ]]
 

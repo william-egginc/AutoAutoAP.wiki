@@ -62,6 +62,7 @@ The files are named by a scrambled code made in your browser, so nobody can tell
 - **One row per number of ascensions,** inside the card. Each row has the instant answer's date, how far behind the fastest it is, the exact date on your account once Check exactly has run, the route, and a Simulate this plan button. Rows show up to one count past the best. "Show more ascension counts" opens the rest. A row can say "about the same: one more prestige for no gain".
 - **Filters:** "At most N ascensions" (any number, or 1 to 12), and "Works inside my hours" when you use Let me pick my hours. Both are remembered in this browser.
 - **The arrow (›) on a row,** once Check exactly has priced it: it opens that route's timeline (see "The route timeline" below). The "Check exactly: each ascension on the hour" timeline comes first, then Light's "each ascension at once" when Light has priced the route.
+- **Follow this route**, on the green card and on each row, makes [[My runs]]' Right now follow that route for this goal instead of the checked one. It shows "Following ✓" on the route you follow.
 - **Simulate this plan** opens the route in Single run (Joo's Classic planner, which was called Your plan) and simulates every shift on your save. After Check exactly it opens the checked route (By a date, the one that really makes the date on your account) and passes along the checked legs, for your time off and the first ascension's build. Before Check exactly the route is only the estimate, and Single run can finish it days later; see [[FAQ]]. So the button says when that is the case, in a small note under it:
   - "Instant answer's estimate on standard gear; press Check exactly first", until Check exactly has priced that route (on a phone, until you press it);
   - "This route couldn't be priced on your account", when Check exactly tried and failed;
@@ -136,7 +137,7 @@ When it's done it says which hours and time off it priced with, for example "Pri
 **Why it can differ from the estimate:**
 
 - Your gear isn't the gear the instant answer was built on (see above).
-- Your hours, time off and dates to hit go into Check exactly but not into the instant answer.
+- Your hours, time off and dates to hit go into Check exactly but not into the instant answer. With your hours on, Check exactly also prices each row's next-best route (see below).
 - Your first ascension and any low-TE opening are simulated in full.
 
 **On the hour or at once.** The instant answer and Check exactly start each fresh ascension on the next whole hour (inside the sale, at once when that ends sooner). A search starts it the moment the last one ends. Most of the time that's a fraction of an hour. But a start just before or after a sale deadline can move a single route by days. So ascend at the times the plan shows.
@@ -146,6 +147,20 @@ When it's done it says which hours and time off it priced with, for example "Pri
 The instant answer does not model your hours or time off. With "Works inside my hours" ticked, it only keeps routes where every prestige falls inside your hours. It doesn't add any waiting for them. It also ignores dates to hit.
 
 Check exactly and Light do model them: each prestige and egg switch waits for your awake window, the farm keeps laying while it waits, and time off is planned the same way.
+
+### With your hours on, the next-best route is checked too
+
+When you pick your hours, each egg shift inside an ascension waits for them as well as each prestige. (That is the default. Only a run or link saved with shifts not waiting shows a note in Your setup with **Make them wait too**.) The instant answer can't see those held shifts, and they can move a route by several hours. That is enough to swap two routes that were nearly tied.
+
+So with your hours on, Check exactly and Light also price each row's **next-best route**: the route the instant answer ranked second for that number of ascensions. The better of the two on your account leads the row, and Simulate this plan, the timeline and the saved plan on [[My runs]] use it.
+
+- A muted line under the counts says: "Your hours move shifts inside each ascension, which the instant answer can't see; Check exactly decides."
+- When the second route wins, a small grey note under that row says so, for example "A route the instant answer ranked second finishes sooner with your hours (its pick 161 198 224 248 is 0.27 days later)". By a date it can say the second route makes the date, reaches more TE, or has more to spare.
+- Fastest needs the second route to finish more than a minute sooner. A tie stays with the instant answer's pick.
+- It costs about one more route per row, so Check exactly takes a little longer. Light's progress line counts these as well ("next-best route").
+- With any hour, nothing changes: only each row's own route is priced.
+
+Why it exists: on one tester's save (Egg Day, 7:00 am to 11:00 pm), held shifts moved routes by 4 to 7 hours. The instant answer's pick had 10.4 hours to spare on the account, while the route it ranked second had 16.8 hours. That is one example, not a measured rate.
 
 ## The Stronger check
 

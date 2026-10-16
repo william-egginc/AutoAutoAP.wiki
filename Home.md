@@ -36,8 +36,9 @@ Everything runs in your browser. Nothing goes to the leaderboard until you tick 
 | [[Build-up and low-TE accounts]] | Continue my build-up, Finish without buying, low-TE starts |
 | [[Single run vs Joos Auto AP]] | What our Single run adds to Joo's Auto Ascension Planner, and what it does not do |
 | [[Leaderboard]] | The Leaderboard tab, sending runs, CSVs, Hide from the public |
-| [[My runs]] | Where you are now: your plan's next shifts with calendar reminders, your eggs, saved answers with How sure; then all your runs, filters, "maybe you", hidden runs |
+| [[My runs]] | Where you are now: a switch between your goals, the route you follow, your next shifts with calendar reminders, Building or Producing, your eggs, saved answers with How sure; then all your runs, filters, "maybe you", hidden runs |
 | [[Long runs]] | Workers, memory, hidden tabs, carry-on, the phone watch |
+| [[Would a GPU make it faster]] | Why graphics cards don't fit, and what does speed things up |
 | [[Privacy and security]] | What stays on your computer, what is sent, retention |
 | [[FAQ]] | Common questions |
 | [[Technical overview]] | How it is built: architecture, tables, searches, reliability, the collector, upstream sync |

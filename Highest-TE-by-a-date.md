@@ -44,11 +44,17 @@ What one more TE costs comes from the run's own numbers where it can (its last T
 
 It says, for example, "A better route may exist: this run stopped early with … spare, more than one TE's worth. Let it finish, or widen the boxes."
 
+## With your hours on
+
+When you pick your hours, the egg shifts inside each ascension wait for them too, and the instant answer can't see that. So Check exactly also prices each row's next-best route: the route the instant answer ranked second for that number of ascensions. The second route leads the row when it makes the date and the pick misses it, reaches more TE, or has the same TE with more time to spare. A small grey note under the row then says which and names the pick it replaced. A tie stays with the pick.
+
+Check exactly only tries lower last stops for a row when neither route makes the date. With any hour, nothing changes. It costs about one more route per row. More on why on [[Instant answer]].
+
 ## Stronger check: Light, Fast, Exact, Very high
 
 The Stronger check box sits under the instant answer. Each level says what it does, how long it should take on your computer, and what it can miss.
 
-- **Light** runs by itself after Check exactly. It prices the instant answer's routes ascending at once, on your hours, and prices your own earlier routes for this date on your save. If the instant answer's top route misses the date on your account, it also tries that route one TE lower (two if needed). It doesn't look for new routes.
+- **Light** runs by itself after Check exactly. It prices the instant answer's routes ascending at once, on your hours, and prices your own earlier routes for this date on your save. If the instant answer's top route misses the date on your account, it also tries that route one TE lower (two if needed). With your hours on, it also prices each row's other route (see below). It doesn't look for new routes.
 - **Fast** does Light, then Nearby routes. For each number of ascensions the instant answer has, it tries every route with each early stop within **3 TE** of the instant answer's route. The last stop is found to the exact TE. Sized to stay under about **25 minutes** on a typical 8-core computer.
 - **Exact** is the same with **4 TE** either side, sized to stay under about **2 hours**.
 - **Very high** is the same with **5 TE** either side, sized to stay under about **8 hours**.

@@ -67,6 +67,10 @@ The acknowledgement, and the other yes/no boxes (Send my CSV too, the diagnostic
 - **Withdrawing applies at once.** It stops Find and submit's final send, Send best so far, the automatic progress sends, a run carried on after a crash, and kept unsent results from going on that yes.
 - A remembered yes never sends anything by itself. Something is only sent when you press a button, or when a run you started with Find and submit or "Send my progress every" finishes or reaches its next send.
 
+### Follow this route
+
+Runs on the board, and your own runs on My runs, have **Follow this route** next to them. It makes Right now on [[My runs]] follow that run's route for its goal (an Egg Day run under Egg Day, another date under that date, a race under its own target), with the stops you have already passed dropped. Its times come from what Check exactly has already priced on your saves, or **Price it ›** on My runs runs Check exactly on it. The pick is kept only in this browser, per account, and nothing is sent.
+
 ### Light results
 
 Light, the first level of the Stronger check, is not a search: it prices the instant answer's routes ascending at once on your hours, your earlier routes on this save, and on Highest TE by a date the fastest route one TE lower. Its best result can now be shared from under Light's results, with the same box as Fast's: the agreement, a name or anonymous, the CSV (the routes Light priced, best first) and diagnostics. Light starts by itself, so there is no Find and submit, only the send button, and nothing goes until you press it. A result already sent from this browser says Sent and can't go twice. See [[Search nearby]].

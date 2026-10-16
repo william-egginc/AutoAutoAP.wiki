@@ -7,7 +7,7 @@ My runs shows where you are now, from your save and the answers already worked o
 - Old links to the Leaderboard's "My plans" view land here. My plans only listed one target's runs, so a tester who sent an Egg Day answer found nothing there.
 - A copy of the planner with no leaderboard behind it has no My runs tab.
 
-**Nothing is calculated on this page.** It runs no instant answer, no Check exactly and no search. It reads your save and the answers this browser (or the board) already holds. The buttons open the screen that does the work, set up, and you press Find there. Your setup is the floating button in the corner.
+**Nothing is calculated on this page.** It runs no instant answer, no Check exactly and no search. It reads your save and the answers this browser (or the board) already holds. The buttons open the screen that does the work, set up, and you press Find there. **Recalculate** and **Price it ›** open the screen and run Check exactly there for you. Your setup is the floating button in the corner.
 
 From the top, the page has: the save-age strip, Right now, Your eggs, two saved-answer tiles, Try next, and Your runs.
 
@@ -25,18 +25,80 @@ The link fetches your save again and stays on My runs. With no save loaded, the 
 
 Right now shows the plan you are on. The plan is the instant answer kept after **Check exactly** finished, so its times are the simulator's on your account. It is kept for a day. Computers run Check exactly by themselves; on a phone, press it. Without one, the card says so and offers **Work out my plan ›**.
 
-Which plan it shows, in order: a plan from the save you loaded, then one priced with your current hours and time off, then the goal (Fastest to 490 first, then your own target, then Egg Day). The header says when it was calculated, whether it was Check exactly or only the instant answer, what hours it was priced with, and which save it came from. If your setup changed since, it says **Your setup changed since this plan** with **Work it out again ›**. If the plan came from an older save, it says that too.
+### Which plan: the switch
+
+A row of buttons at the top of the card picks the goal: **Race to 490** (your own target, if it isn't 490), **Egg Day** (with the year), and **By a date** for any other date you have a saved plan for. A race to another target or a date you follow a route for (see below) gets its own button too. Each button says when its plan was calculated, or "no saved plan yet", or "no saved plan with its times yet" when only an answer without its times is kept.
+
+Everything under the switch follows the goal you pick: the route line, Next step, the events, the calendar reminders, the on-track chip, the shift total and the full timeline. A goal with nothing saved says "no saved plan for this goal yet" with **Work it out ›**, which opens that goal's screen.
+
+The card opens on the goal you checked last. Your pick holds for this visit; it isn't stored, and it goes back to the goal checked last when you load another account or a new save.
+
+Within a goal, which plan it shows, in order: a plan from the save you loaded, then one priced with your current hours and time off, then one that was checked, then the best for the goal. The header says "Plan for Race to 490 calculated …", whether it was Check exactly or only the instant answer, what hours it was priced with, and which save it came from. If your setup changed since, it says **Your setup changed since this plan** with **Work it out again ›**. If the plan came from an older save, it says that too.
+
+Under the switch, one line names the route: "Following 197 → 222 → 247 → 285 → 313 (Egg Day 2027)". The stop of the ascension you are in is underlined, and the stops already passed are grey. The same line goes into every calendar event.
+
+### The card
 
 The card shows:
 
 - **The egg** you are on, with its picture, which ascension of the plan you are in, and your TE so far.
+- **Building or Producing**, a badge on the egg's line, with your laying rate under it (see below).
 - **On track or not.** When the plan came from an older save, a chip compares your save with where the plan expected you: "On plan" (within half an hour), "5 h ahead of plan", or "Behind by 5 h" with **Check again ›**. On the save it was made from, it says "Made from this save". If it can't tell (for example the plan was kept without its timeline), it says why.
 - **Next step**, for example "Shift to Humility today at 4:00 pm (in 1 h 20 m), then Kindness tomorrow at 9:15 am", with **Add to calendar**.
+- **Recalculate** (see below).
 - **Gear** (see below).
-- **The events table**: What, When, How far, and an **Add** button. Each row has the date, the time and how far away it is ("today, in 1 h 20 m", "in 2 days"). The next event is highlighted. The last one that passed stays, greyed, marked "passed". A passed prestige says when the plan had you prestige and asks you to load a newer save. The table shows what is ahead up to the next prestige (at most 6 events), then the goal. For a date, the goal row also shows the time to spare.
+- **The events table**: What, When, How far, and an **Add** button. Each row has the date, the time and how far away it is ("today, in 1 h 20 m", "in 2 days"). The next event is highlighted. The last one that passed stays, greyed, marked "passed". A passed prestige says when the plan had you prestige and asks you to load a newer save. The table shows what is ahead up to the next prestige (at most 6 events), then the goal. For a date, the goal row also shows the time to spare. On a phone, When and How far sit under each event's name, with the Add button, so the name keeps the full width.
 - **Full timeline**, folded: every ascension of the plan, step by step. See "The route timeline" on [[Instant answer]].
 
 Two shifts in the same minute show as one row. The usual case is Joo's H1 step: "Shift to Humility (Joo's H1 step: artifact swap), then straight to Kindness". The plan shifts to Humility only to swap to the production set, then shifts on to Kindness at once. Both shifts still count in the shift total below.
+
+### Building or Producing
+
+The badge says where you are in the current ascension:
+
+- **Building** before Joo's H1 step (the shift to Humility and straight on to Kindness, when the artifacts are swapped).
+- **Producing** after it.
+
+It reads that from the plan's timeline. A plan kept without its timeline goes by what you are wearing: the earnings set means Building, the production set means Producing.
+
+Under the badge is your laying rate per hour. When you wear the set for that phase, it is your save's own rate ("· from your save"). When you are Producing without the production set on, or wear a mix, it is the plan's top rate for this ascension ("· projected"). The badge only shows on a virtue farm.
+
+### Recalculate
+
+**Recalculate** opens the goal's screen (Fastest, or By a date on Egg Day or your date) with your save and runs Check exactly there. If your save is 6 hours old or more, it loads a fresh one first. My runs itself still works nothing out. The check doesn't run while a search is going.
+
+### Following a route of your own
+
+Right now follows the planner's checked route for each goal unless you pick another. **Follow this route** is on:
+
+- the instant answer's green card and each of its rows (one per number of ascensions);
+- saved answers and saved runs ("Saved on this computer");
+- your runs on the board, and every run on the [[Leaderboard]].
+
+The button turns into **Following ✓** on the route you follow. A board run follows under its own goal: an Egg Day run under Egg Day, another date under that date, a race under its own target. Stops you have already passed are dropped.
+
+You can also type one: under the route line, **Follow another route** takes stops split by spaces, commas or arrows ("197 222 247 490"). Each stop must be above the one before, 490 at most, and a race must end on its target. Stops at or below your TE now are dropped.
+
+While you follow your pick, the card says **Following your pick**, the goal reads "· your pick", and the events, Next step, timeline and calendar text follow that route. Its times come from what is already saved, in this order:
+
+1. Check exactly's prices on your loaded save. Check exactly keeps every route it priced, not just the leads, so a route that was a row of the instant answer usually has its times already.
+2. The same from an older save of this account. The card then says "priced on your save of …, may have drifted".
+3. Check exactly's history: a finish date only, "checked …: lands …, no timeline kept".
+
+If nothing has priced it on this save, it says "not priced on this save yet" and offers:
+
+- **Price it ›**: Recalculate, with your route added, so Check exactly prices it as one more route (about a minute more on a phone).
+- **Simulate it ›**: opens the route in Single run on your save. Nothing from there is kept for this page.
+
+On a date it says "lands after the date" when the route misses it. **Use the checked route ›** goes back to the planner's pick.
+
+Your pick is kept in this browser, per account and per goal. It is filed under a scrambled form of your account, never the player ID, and never sent anywhere. Another account loaded here has its own picks. In a private window the pick holds for that visit only.
+
+### Not on virtue yet
+
+When your save has no virtue farm yet, there is nothing to do on a farm, so the card shows no Next step, events, calendar or Recalculate. It says **Not on virtue yet** and leads with **When should I start? ›**, which opens Science › When should I start? for this save (on the plan's route when there is one). It prices a route from every hour of the next week.
+
+Above the button, each goal's saved plan gives one line, for example "If you start Oct 30 at 6:00 pm: 490 on Nov 20 at 3:00 am (Race to 490, Check exactly)", or "Egg Day 2027: no start time is priced yet". The route line reads "If you start then: Following …". With nothing priced at all, it says so.
 
 ### Calendar reminders
 
@@ -53,7 +115,7 @@ The events are built in your browser and nothing is sent by the planner. The .ic
 
 **Gear · from your save** has three rows, each with four artifact icons and a short line. Each unfolds into every artifact and its stones.
 
-- **Equipped now**: what the save has on.
+- **Equipped now**: what the save has on. The row says which set that is: "Equipped now = your earnings set", "= your production set", "= your earnings and production set" (when they are the same), or "= a mix". Two sets count as the same when they hold the same artifacts with the same stones, in any slot order.
 - **Earnings set**: the set from your inventory with the most Clothed TE, and how many Clothed TE more than you have equipped.
 - **Production set**: the set that ships the most eggs. The plan swaps to it at its H1 step.
 

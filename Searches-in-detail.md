@@ -26,6 +26,7 @@ Other details:
 - **Better means:** a route has to finish at least `BETTER_BY_SECONDS = 60` s sooner to count. By a date, it needs a higher end TE that still makes the date, or the same TE with more to spare (`beats`).
 - **What stops it:** a new instant answer, Check exactly starting, a search starting, or leaving the screen (the generation counter `autoGen` and `pool.terminate()`).
 - **Hours:** there are no timed Light runs. Check exactly itself took a median of 45 s (20 instant-answer records, 10-13 Oct; middle half 31-79 s; one 84-minute outlier, almost certainly a hidden tab). Source: `analytics-2026-10-13.md`, part 2.
+- **Hours runner-up (HOURS FIX B, commit `444c9728`, live with release 3).** When `isConstrained(store.availability) && store.deferShifts` (the player's hours on, shifts held for them), each row's `AtOnceItem` carries an `alt`: the table's pick when its runner-up won Check exactly, else `nextBest` over the count's `alternatives` (`src/search/hoursRunnerUp.ts`). `atOnceQueue` appends the alts after every row's own route, flagged `extra`, and `lookingText` names them ("next-best route"). `rowAtOnce` shows whichever of the two `beats` the other. With hours off there is no `alt` and nothing changes. See the next section for why.
 - **Retired:** Refine. It was a small search within `RADIUS = 2` TE of each stop of the best route, capped at `REFINE_BUDGET_SECONDS = 600`. Its code is still in `strongerCheck.ts`, but the UI was retired on 12 Oct (comment in `StrongerCheckView.vue`). Nearby routes does that job now.
 
 ## Nearby routes (Fast, Exact, Very high)
@@ -128,6 +129,25 @@ The seed's length matters. Descent only moves stops. The probe and 4c reach one 
 - **Estimate** (`src/search/speed.ts`). Seconds = routes × worker-seconds per route × `contention(workers)` ÷ workers. `contention` is flat to 9 workers, then +3% per extra worker. Worker-seconds come from this machine's own measured rate when there is one, else the board's median for that length, else `FALLBACK` (re-measured 7 Oct: 6 s for 2-3 ascensions, 5.5 for 4, 6.5 for 5, 7 for 6, 10 for 7, 9.5 for 8). The time left during a run (`src/search/sweepEstimate.ts`) uses only freshly priced routes, not replayed ones, over the last 12 minutes. It says "measuring" for the first 2 minutes.
 - **Benchmark my PC** (`chainSearch.ts` `benchmarkMachine`). Prices the first `max(workers × 2, 32)` routes of the space as a throwaway run and stores the rate (`saveChainBenchmark`). A live run's first chunk replaces it.
 - **Memo:** the default 3,000 entries per worker.
+
+## Check exactly with hours on: the runner-up (`src/search/hoursRunnerUp.ts`)
+
+Not a search, but it changes which route Check exactly reports, so it is listed here.
+
+**Why.** The precomputed table behind the instant answer is simulated at any hour. With the player's hours on and each shift held (`store.deferShifts`, set whenever "Let me pick my hours" is switched on, `YourSetup.vue`), Joo's simulator holds the shifts inside each leg until the window (`src/auto/hold.ts`). The table cannot see that. The module header gives one case (an Oct 10 save, Egg Day, 7:00 am to 11:00 pm): per-route errors of 4 to 7 h, and the table's pick `161 198 224 248` had 10.4 h to spare on the account while the route the table ranked second, `161 198 218 248`, had 16.8 h. One example, not a measured rate. With the hold off, shifts go at once and only the prestige waits, which the instant answer's own estimate already includes, so nothing is done then (`hoursMoveShifts` in `InstantRoute.vue`).
+
+**What it does** (`InstantRoute.vue` `runExact`, through `priceWithRunnerUps`):
+
+| Step | Function | Rule |
+|---|---|---|
+| Pick the runner-up | `nextBest(pick, alternatives[k])` | First of the finder's other kept routes for count k (`FoundRoutes.alternatives`, By a date `dateAlternatives`) that is not the row's route |
+| Price both | `routesToPrice` | Row's route plus the runner-up in one `price` call, one route per worker; about one extra exact route per count |
+| Winner, Fastest | `exactWinner` | Runner-up only if it ends more than `BETTER_BY_SECONDS` (60 s) sooner; ties stay with the pick |
+| Winner, By a date | `exactWinner` | Runner-up if it makes the date and the pick misses (`makes`), else higher end TE (`higher`), else same TE and over 60 s more to spare (`spare`) |
+| Swap in | `withWinners` / `withPicks` | Fastest: the winner replaces `byAscensions[k]`; `best` stays the table's own. A check run again starts from the table's picks |
+| Row note | `secondNote` | "A route the instant answer ranked second finishes sooner with your hours (its pick … is N days later)", or makes the date / reaches more TE / has more to spare |
+
+By a date tries lower last stops for a count only when neither route makes the date (`hi > floor && !made && !altMade`). The winner leads the row, Simulate this plan, the timeline, the kept snapshot (`secondWins`) and Light. A muted line (`data-testid="hours-shifts-note"`) under each counts table says hours move shifts and that Check exactly decides. `instantFilters.ts` `atMostAscensions` now keeps the alternatives for the counts it keeps. Specs: `hoursRunnerUp.spec.ts`, `lightAtOnce.spec.ts`, `InstantRoute.hoursB.spec.ts`.
 
 ## By a date
 

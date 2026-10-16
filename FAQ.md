@@ -14,7 +14,7 @@ Light has nothing to start. It runs by itself once Check exactly finishes: it pr
 
 ### Why does the hours setting change the instant answer?
 
-With **Let me pick my hours** on, the instant answer gets a **Works inside my hours** box. Ticked, it keeps only routes where every prestige falls inside your hours, and says which ascension counts have none. Check exactly and Light price routes with your hours whether it's ticked or not: each prestige and egg switch waits for your window, and the farm keeps laying while it waits. Those waits make the times longer.
+With **Let me pick my hours** on, the instant answer gets a **Works inside my hours** box. Ticked, it keeps only routes where every prestige falls inside your hours, and says which ascension counts have none. Check exactly and Light price routes with your hours whether it's ticked or not: each prestige and egg switch waits for your window, and the farm keeps laying while it waits. Those waits make the times longer. Waiting for your hours also holds the egg shifts inside each ascension, which the instant answer can't see, and that can swap two close routes. So with your hours on, Check exactly and Light also price each count's next-best route, and the better one leads the row; a grey note says when the route the instant answer ranked second won. See [[Instant answer]].
 
 ### Why is my Fast result different from the board, or from Single run?
 
@@ -90,6 +90,10 @@ The weekly Research Sale and the Monday 2× earnings boost, yes. Other game even
 - **Box size.** Exhaustive's time follows how many routes are in your boxes.
 
 See [[Long runs]].
+
+### Would a graphics card (GPU) make it faster?
+
+Not as things stand. A leg's time is almost all branchy decision logic that needs exact 64-bit numbers, which graphics cards do slowly (and browsers can't use at all). More CPU threads do help. A planned "share the C3 build" speed-up is not built yet. The reasons and the measurements are on [[Would a GPU make it faster]].
 
 ### Why does the planner say my save is old?
 
