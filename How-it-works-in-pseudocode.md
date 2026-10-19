@@ -1,0 +1,99 @@
+# How it works in pseudocode
+
+*Written 18 Oct 2026.*
+
+Paths are relative to `wasmegg/ascension-planner`. Detail: [[Tables and the route finder]], [[Architecture]], [[Instant answer]], [[Searches in detail]].
+
+## 0. The layers
+
+```
+Joo's simulator      src/engine, src/auto      plays ONE ascension shift by shift (C1 K1 I1 C2 K2 R1 C3 H1 K3 C4 I2 R2 H2)
+our layer            src/search                prices routes (chains of stops) with that simulator, searches, tables
+site                 src/components, stores    Vue 3 + Pinia; workers run the simulator in parallel
+command line         scripts/*.ts              the same store and search in Node (fastsearch, precompute)
+collector            collector/worker.js       Cloudflare Worker + KV: the leaderboard, CSVs, instant records
+```
+
+## 1. Pricing one route (the core of everything)
+
+```
+priceRoute(save, start_time, stops = [197, 222, 247, 285, 313]):
+    state = startStateFrom(save)                 # TE, eggs delivered per egg, research, artifacts
+    t = start_time
+    for each stop in stops:
+        if first leg: options = [continue current ascension, build-up, fresh build]   # player's setting decides
+        else:         options = [fresh build]
+        for each option, for each C3 variant (1, 2, 3 sale weeks; with/without tier 13):
+            leg = Joo.runAscension(state, t, target = stop, variant)    # build, then lay until stop reached
+        best = the variant whose leg reaches `stop` soonest           # pickVariant
+        t = best.end   (or the next whole hour, or the next waking hour if hours are set)
+        state = deriveNextStartState(best)       # eggs delivered carry over; farm resets
+    return (end time of last stop, every leg's details)
+```
+
+## 2. Why a table works (the instant answer)
+
+A fresh ascension = **build** (C1..R1, C3's sale weeks, H1, K3's vehicles) + **tail** (lay at peak delivery until each egg's share of the stop is reached).
+- The build depends only on: the **start TE**, the **Pacific hour of the week** (the Research Sale and Monday 2x are at fixed Pacific times), and the **gear/epic research/colleggtibles** (fixed per table).
+- The tail is arithmetic from the build's result (peak delivery rate, eggs delivered so far).
+
+So we precompute the builds once and do the tails on the spot.
+
+## 3. Building a table (scripts/precompute.ts --generate)
+
+```
+for start_TE in 120..339 (top down; one file per TE; resumable):
+    for hour in 0..167 (Pacific hour of week, hour 0 = Monday 00:00 PT, in a fixed reference week Jan 11 2027):
+        state = canonicalStartState(save_gear, start_TE)   # as if the last ascension just ended at that TE:
+                                                           # reset farm, TE spread over the 5 eggs, each exactly on its threshold
+        builds = []
+        for variant in C3 variants (1-3 sales x tier 13 or not; tier 13 only from TE 190):
+            run Joo's simulator through the build only (C1 .. K3 purchases)
+            builds.append(BuildParams{ sales, tier13, waitStart, saleEnd, peakELR, delivered[5] })
+        cell[start_TE][hour] = builds
+pack all cells -> table.bin  (header JSON + float64s; 9 numbers per build)
+```
+
+220 TEs × 168 hours × up to 6 builds. All 13 tables together ≈ 63-70 PC hours. Tables exist for: maxed gear (`table.bin`), a few common gear sets (`gear-<hash>.bin`), and some accounts' own gear (`acct-<hash>.bin`).
+
+## 4. Using a table in the browser (the instant answer)
+
+```
+pick table: own gear table if it matches exactly, else nearest gear table, else maxed table scaled to your delivery rate
+findRoutes(table, your save):                            # label-setting search over (ascensions, TE), one pass upward
+    arrivals = your first leg's options to every stop
+    for TE upward:
+        for each arrival at this TE (keep only unbeaten: earlier AND at least as many eggs):
+            cell = table[TE][pacificHour(arrival.time)]
+            for each build in cell: rebase onto the arrival's real egg counts
+            sweep the tail to every stop above -> new arrivals (fastest build per stop)
+    return the best route for every number of ascensions (1-12), in 1-2 seconds
+then Check exactly = priceRoute() on the top routes with the real simulator
+```
+
+## 5. The searches (when you want proof, not the table's estimate)
+
+```
+Light:      priceRoute() on the instant answer's routes (with your hours)
+Nearby:     for each ascension count, every route within ±1-3 TE of the instant answer's route at each stop
+Exhaustive: every route inside the boxes you set ("195-197:2; 209-240:1; ...")
+            each last stop found to the exact TE (bracket: one route makes the date, the next misses)
+speed-ups:  legs shared between routes with the same prefix (checkpointed);
+            C3 builds shared across targets from one start (release 4)
+workers:    one simulator per CPU thread; the store deals out batches; a checkpoint lets a long run resume
+```
+
+## 6. Where results go
+
+```
+CSV:        one row per leg of the top 20,000 routes + one summary line per route priced; header says
+            what was searched, the hours, gear, simulator version, workers over time
+collector:  POST /submit (summary + gzipped CSV) -> KV -> /all (board), /mine (your runs), /csv?id=
+My runs:    reads the board rows + this browser's saved answers; nothing is recalculated there
+```
+
+## 7. What a table needs
+
+Not end dates or routes: **one simulated build per (start TE, Pacific hour of week, C3 variant)**, from a fixed gear state. Per build we store: `sales`, `tier13`, `waitStart` (when the build's last purchase is done and waiting starts), `saleEnd`, `peakELR` (delivery rate at the end of the build), and `delivered[5]` (eggs delivered per egg during the build). Inputs: the account's artifacts/stones inventory, epic research, colleggtibles; start TE; start time.
+
+A possible split with the upstream simulator: **upstream exposes `buildAt(gear, startTE, startTime) -> BuildParams[]`** (the C1..K3 build for each C3 variant), and a script that runs it over the grid whenever the simulator changes. Our code only reads the tables plus his tail helpers (`distributeTargetTE`, `timeToEarnTE`, `computeTEEarned`).

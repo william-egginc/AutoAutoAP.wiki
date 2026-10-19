@@ -18,6 +18,7 @@
 **Technical**
 
 - [[Technical overview]]
+- [[How it works in pseudocode]]
 - [[Architecture]]
 - [[Tables and the route finder]]
 - [[Searches in detail]]
