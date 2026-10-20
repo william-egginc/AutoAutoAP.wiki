@@ -9,7 +9,7 @@ My runs shows where you are now, from your save and the answers already worked o
 
 **Nothing is calculated on this page.** It runs no instant answer, no Check exactly and no search. It reads your save and the answers this browser (or the board) already holds. The buttons open the screen that does the work, set up, and you press Find there. **Recalculate** and **Price it ›** open the screen and run Check exactly there for you. Your setup is the floating button in the corner.
 
-From the top, the page has: the save-age strip, Right now, Your eggs, two saved-answer tiles, Try next, and Your runs.
+From the top, the page has: the save-age strip, Right now, Your eggs, two saved-answer tiles, Try next, Your routes at a glance, and Your runs.
 
 ## The save-age strip
 
@@ -71,7 +71,7 @@ Under the badge is your laying rate per hour. When you wear the set for that pha
 
 Right now follows the planner's checked route for each goal unless you pick another. **Follow this route** is on:
 
-- the instant answer's green card and each of its rows (one per number of ascensions);
+- the instant answer's green card and each of its rows (one per number of ascensions). With **Prefer fewer ascensions** on, the green card's button follows the route the card leads with; the setting alone never changes Right now;
 - saved answers and saved runs ("Saved on this computer");
 - your runs on the board, and every run on the [[Leaderboard]].
 
@@ -120,6 +120,18 @@ The events are built in your browser and nothing is sent by the planner. The .ic
 - **Production set**: the set that ships the most eggs. The plan swaps to it at its H1 step.
 
 The two sets are worked out from your save the same way the instant answer works them out. If the maxed-gear what-if was worked out for this save and kept with the answer, a line says what maxed gear would give, for example "With maxed gear: 3.2 days sooner".
+
+### Missing for a perfect set
+
+Folded under the three gear rows, **Missing for a perfect set** compares your save's virtue gear with a perfect set, slot by slot. The fold itself shows a one-line count, so on a phone you needn't open it, for example "3 of 8 artifacts are not T4 Legendary; 5 stones are below tier 4; 2 stone slots are empty."
+
+- **What "perfect" means:** the gear the maxed instant answer assumes. Every artifact at the best its family comes in (T4 Legendary), with every stone slot filled at tier 4.
+- **What it compares:** only rarity, tier and stones. It doesn't judge which artifacts or which stone types suit each set.
+- **Which sets:** your earnings set, your production set, and what is equipped now. A set that is the same as another (same artifacts and stones) says so and isn't counted twice. Equipped now is counted only when it is a mix of the two sets (or the only set the save has).
+- **Opened**, each set lists three groups: **Artifacts to upgrade** ("Slot 2: T3 Epic Gusset vs T4 Legendary"; an empty slot counts), **Missing stones** (empty slots, including the slot a Legendary would add), and **Stones below tier 4**.
+- With nothing missing it says "Already perfect: every artifact T4 Legendary, every stone slot filled at tier 4."
+
+It reads only the loaded save. Nothing is priced, and it doesn't say how much time an upgrade would save.
 
 **Your eggs · from your save** shows each virtue egg's TE and a bar to its next TE. Only the egg being laid gets a time: "next TE in 9 h at your save's rate". The others say "after a shift", because moving to another egg starts the farm again from one chicken.
 
@@ -187,6 +199,20 @@ Up to four buttons, each opening its screen set up. You press Find there.
 
 Under them, one line can say when one more TE would come, for example "One more TE by Egg Day 2027 (249, on Kindness) would come Jul 15, 2027 at 3:10 am, after the deadline, so it isn't counted." It uses only the egg being laid at the end of the route. Another egg would need a shift first.
 
+## Your routes at a glance
+
+A folded chart between Try next and Your runs (closed by default on a phone). It draws your routes as points, one goal at a time, so you can see how your runs compare.
+
+- **Where the points come from:** what My runs already holds. Your runs on the board (sent from this browser, and the "maybe you" ones), plus the saved runs and By a date answers on this computer. It doesn't read the CSVs, fetch anything new, or price anything. A route saved here that is also on the board for the same goal is one point. Copies of one result show once.
+- **Goal:** a menu of the goals that have points, Egg Day first, then other dates (soonest first), then races by target. It opens on the goal with the most points. Goals are never mixed, because a 12-day race to 490 and a 3-day race to 300 don't belong on one picture.
+- **Across:** Ascensions, or Finish date (a race's finish; a date answer's last ascension).
+- **Up:** for a race, days to finish (lower is sooner). For a date, TE reached or hours to spare.
+- **Colour** is the search level, one blue from lightest (Light) to darkest (Exhaustive); grey is "Level not recorded". **Shape** is where the run is from: sent from this browser, looks like yours, or saved here. The goal's best is ringed.
+- **Hover, tap, or the arrow keys** show one route: the stops, the ascensions, the days or TE and spare, the finish, the level and where it is from. On a phone the card sits under the chart, and a tap picks the nearest point.
+- A sentence above the chart says what it shows, and **The same routes as a list** gives the same data without the picture.
+
+Notes under the chart say what was left out: at most 600 points are drawn (the best kept), runs saved here have no finish date so they drop out of the Finish date view, and By a date runs that miss their date aren't shown.
+
 ## Your runs
 
 One section with three buttons:
@@ -218,6 +244,8 @@ Light is not a search (it prices the instant answer's own routes), so it does no
 - **Not sent yet.** Finished results this browser kept because they never reached the board, each with **Send it now**.
 
 Each part is open when it has something in it and folded when it is empty.
+
+A run's details (here and on the [[Leaderboard]]) include **What was searched**: the boxes and the range of ascensions the run looked at, as it sent them (a box like `195-197:2` reads "195-197 (every 2)"). Runs sent before release 4 say "not recorded (older run)". The same words are in the run's CSV as `# searched:` and `# ascensions:` lines.
 
 Under the list, folded, are **Next steps** and the **six cards** (Egg Day, Race to 490, the soonest other date still ahead, Saved, Last run, and Your hours). Next steps suggests one thing per item, for example "no Egg Day run yet", a run priced with other hours than your setup has now, or results waiting to be sent. It opens by itself when results are waiting to be sent.
 

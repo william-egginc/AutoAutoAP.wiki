@@ -8,6 +8,12 @@ New here? Start with [[Getting started]].
 
 Nearly. It tries a stop at every TE (not every 5th), for 1 up to 12 ascensions, from fresh ascensions simulated ahead of time at every start TE from 120 to 489 and every hour of the week, each with 1, 2 or 3 sale weeks, with and without tier 13. To stay fast it keeps up to 6 unbeaten arrivals at each TE for each number of ascensions, and no route carries on from a stop above TE 360, since builds there already lay at full rate. It uses gear like yours when one has been built, otherwise maxed gear scaled to your delivery rate. A brute-force check of every route up to 4 ascensions found the same best TE. It doesn't try a fourth sale week. More in [[Instant answer]].
 
+### Why does it say there is no instant answer for my account? What is Get a quick estimate?
+
+The instant answer was simulated ahead of time for start TEs from 120 to 489. Below TE 120 (or when no instant answer exists for your TE yet) there is nothing to look up, so the card says "No instant answer below TE 120." or "No instant answer for your TE yet." Everything else still works.
+
+In its place, Highest TE by a date has a **Get a quick estimate (about 10-15 min)** button. It runs a quick scan of 1 to 5 ascensions, then Nearby routes near the scan's best route, held to about 15 minutes on your machine. Stop keeps the best so far. It's a quick estimate: Widen and run again or Exhaustive look further. On Fastest to 490 TE, an **Open Highest TE by a date** button takes you there. See [[Build-up and low-TE accounts]].
+
 ### Why is there no Go or Find button on Light?
 
 Light has nothing to start. It runs by itself once Check exactly finishes: it prices the instant answer's routes ascending at once, on your hours, then your own earlier routes for the same target. It never looks for new routes. To search for new ones, press **Search with Fast** under the level bar, and Find appears. See [[Search nearby]].
@@ -63,7 +69,7 @@ It's what happens to the ascension you are in now. **Fastest** (the default) tri
 
 **Start time, yes.** Every build is timed to end when the weekly Research Sale ends, so the hour of the week an ascension starts changes how long it takes. That's why the instant answer was simulated for every hour of the week. It starts each ascension on the next whole hour (inside the sale, at once when that ends sooner). Searches start each one the moment the last one ends.
 
-**Waiting on purpose, no.** Apart from waiting for your own hours when you set them, it never holds a prestige back to start on a better day. Whether it should was tested on 3 and 4 Oct 2026, with the simulator on one test account. That is one account and a small sample:
+**Waiting on purpose, only when you ask.** Apart from waiting for your own hours when you set them, the instant answer and the searches never hold a prestige back. **Try waiting before each prestige** (after Check exactly) prices waits on request; see the next question. Whether waiting pays was first tested on 3 and 4 Oct 2026, with the simulator on one test account. That is one account and a small sample:
 
 - Waiting 1, 6 or 24 hours before each prestige gave no gain.
 - Delaying a prestige while the eggs keep accruing saved at most 0.036 days (under an hour). Moving a prestige off a Friday cost 4 to 7 days.
@@ -73,8 +79,24 @@ It's what happens to the ascension you are in now. **Fastest** (the default) tri
 
 So waiting rarely pays, but the first prestige's day can. To look at your own:
 
-- **Science › When should I start?** prices one route from every hour of the next week. It's offered when your save isn't on virtue yet, which is when you pick a start.
+- **Science › When should I start?** prices one route from every hour of the next week. The tab is offered only before your first ascension (when your save isn't on virtue yet), for example when coming back after a break.
 - **Prestige by (experimental)** says how long your next prestige can wait before you lose a TE. See [[Highest TE by a date]].
+- **Try waiting before each prestige** prices a wait of a few hours before each prestige on your own route.
+
+### What does Try waiting before each prestige do, and is it safe?
+
+After Check exactly, the green card has a **Try waiting before each prestige** button. It prices your route with a wait of 1 to 24 hours before each prestige, the old farm laying meanwhile, then the waits together. It takes several minutes or more, so it only runs when you press it. Your stops stay whole TE.
+
+It is built to be safe. It uses the hours in Your setup, and warns if none are set. It suggests a wait only when it gains more than half an hour and being 2 hours off costs less than three times the gain. Otherwise it says "prestige as soon as you reach it" and why. Waits are sharp: on one test save, the best waits gained 44 minutes while a wait 2 hours off cost 17 to 92 hours. Treat a suggestion as a hint. The command line has the same check (`--try-delays`). More on [[Instant answer]].
+
+### What does Prefer fewer ascensions do?
+
+It's a line above the instant answer's rows, **Off** by default. Turned on, the green card leads with the route with the fewest ascensions that is still within your margin of the best:
+
+- **Fastest to 490 TE:** a margin in time (within 12 h, 1 day, 2 days, or custom).
+- **Highest TE by a date:** a margin in TE (**same TE**, within 1 TE, 2 TE, or custom). "Same TE" means fewer ascensions with no TE lost.
+
+A line says what it costs and saves, and **Show the fastest instead ›** (or "Show the highest TE instead ›") switches back for now. It only changes which route the card shows, never what is searched or priced. See [[Instant answer]].
 
 ### Does it include events?
 
@@ -85,15 +107,20 @@ The weekly Research Sale and the Monday 2× earnings boost, yes. Other game even
 ### Why is a run slow?
 
 - **Hidden tab.** A tab in the background runs several times slower, and some browsers freeze background tabs. Keep it in front, or set "When this tab is in the background" in Your setup.
-- **Workers.** More isn't always faster: on one 20-thread PC we measured, 12 workers were as fast as 19.
+- **Workers.** More isn't always faster: on one 20-thread PC that was measured, 12 workers were as fast as 19.
 - **Safari** can't report memory use, so the page can't warn you before it runs short. Use fewer workers for long runs.
 - **Box size.** Exhaustive's time follows how many routes are in your boxes.
+- **Stopping takes a moment.** After Stop, the routes already started finish first (up to about a minute), and the page says so.
 
 See [[Long runs]].
 
+### Why do I get a warning for a big Exhaustive box?
+
+Because it will take hours. Above 300,000 routes, a note under the estimate gives about how many hours it takes on your computer, and points to the command line, which runs the same search without a browser tab open. Starting a box above 100,000 routes asks first ("Start this big box?"), and above 500,000 it asks a second time ("A very big box"). Cancel starts nothing. The command line asks the same way, and `--yes` skips the questions. Suggest a space keeps its own boxes small, so this is mostly for boxes you type or widen. See [[Exhaustive]].
+
 ### Would a graphics card (GPU) make it faster?
 
-Not as things stand. A leg's time is almost all branchy decision logic that needs exact 64-bit numbers, which graphics cards do slowly (and browsers can't use at all). More CPU threads do help. A planned "share the C3 build" speed-up is not built yet. The reasons and the measurements are on [[Would a GPU make it faster]].
+Not as things stand. A leg's time is almost all branchy decision logic that needs exact 64-bit numbers, which graphics cards do slowly (and browsers can't use at all). More CPU threads do help. Since release 4, searches also share each ascension's build (through the C3 research phase) across the last stops tried from the same start, which mostly speeds up Highest TE by a date and Exhaustive, with the same results. The reasons and the measurements are on [[Would a GPU make it faster]].
 
 ### Why does the planner say my save is old?
 

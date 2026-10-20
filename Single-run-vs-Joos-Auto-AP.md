@@ -1,12 +1,12 @@
-# What our Single run adds to Joo's Auto AP
+# What Single run adds to Joo's Auto AP
 
-Single run is Joo's Auto Ascension Planner, running inside our site with a short list of additions around it and a few small, marked edits to his simulator.
+Single run is Joo's Auto Ascension Planner, running inside the AutoAutoAP site with a short list of additions around it and a few small, marked edits to his simulator.
 
 Single run was called Your plan until 15 Oct 2026, and Classic before that. The code still says `classic` everywhere (`src/lib/siteNav.ts`: `NAMES.classic = 'Single run'`, route `#/auto/classic`). Joo wrote the planner, the shift logic (C1, K1, I1, C2, K2, R1, C3, H1, K3, C4 / I2 / R2 / H2), the build variants, the plan library and the JSON export. This page lists only what this fork changed, with the commit for each item, so Joo, Carpet and testers can tell his code from ours.
 
 ## How this was worked out
 
-- Upstream reference: the latest upstream commit in our history is `d06c7e05` (1 Oct 2026). It is the merge-base of HEAD with `upstream/main`, `upstream/ascension-planner` and `carpet/pr717`. Joo's Auto AP code arrived through upstream (`40b7df99` "Add auto AP planner" and his later commits), not through the old `carpet/ascension-planner` branch. That branch's merge-base with us (`f2be719f`) is older than Joo's Auto AP and does not contain `src/auto` at all.
+- Upstream reference: the latest upstream commit in the AutoAutoAP history is `d06c7e05` (1 Oct 2026). It is the merge-base of HEAD with `upstream/main`, `upstream/ascension-planner` and `carpet/pr717`. Joo's Auto AP code arrived through upstream (`40b7df99` "Add auto AP planner" and his later commits), not through the old `carpet/ascension-planner` branch. That branch's merge-base with us (`f2be719f`) is older than Joo's Auto AP and does not contain `src/auto` at all.
 - Each item below comes from `git diff d06c7e05 HEAD` and `git log d06c7e05..HEAD` on `src/auto`, `src/engine`, `src/components/auto/AutomaticPlanner.vue`, `AscensionOverview.vue`, `ShiftSummary.vue` and `src/stores/autoPlanner.ts`. One commit in that range is Joo's own: `fc826760` ("fix ELR/Earnings sets, improve AAP shift summaries", merged in `283ffa8c`). It covers the earnings-set equip at the start of C1, the `eggsLaid` attachment change in `ascension.ts`, `auto/engine/eggs.ts` and most of the `ShiftSummary.vue` diff. Those are his work and are not listed as ours.
 
 ## What it is
@@ -17,14 +17,14 @@ Single run was called Your plan until 15 Oct 2026, and Classic before that. The 
 
 ## What is the same as Joo's
 
-- The simulator and every shift (`src/auto/shifts/*`, `src/auto/ascension.ts`), apart from the marked edits listed under "What we changed in Joo's code".
+- The simulator and every shift (`src/auto/shifts/*`, `src/auto/ascension.ts`), apart from the marked edits listed under "What was changed in Joo's code".
 - The generator (`src/auto/useAscensionGenerator.ts`): build variants by sale count and Tier 13, the variant comparison, end-time overrides, the per-ascension dropdown (Continue Asc. / builds), Generate Plan / Update Plan.
 - The ascension cards and shift summaries (`AscensionOverview.vue`, `ShiftSummary.vue`), including Joo's own September changes from `fc826760`.
 - Save to library, Export (JSON, `src/auto/export.ts` `triggerPlanExport`), import (`AutoPlanImportDialog.vue`), Copy summary.
 - The catch-up of the farm from its last sync to the plan start at its current rate (`computeSnapshot` in `src/engine/compute.ts`, and `runContinueCurrent`). We only capped it (see below).
 - The warnings before you generate (full habs, artifacts don't improve, no downtime, "You never sleep", the below-200-Clothed-TE note) are Joo's. We reworded them (`5d894448`, `2b3adb90`) and added one sentence about time off.
 
-## What we added
+## What was added
 
 - **One shared Your setup.** Single run's own start-time form became the shared Your setup dock (`<YourSetup screen="classic" />` in `AutomaticPlanner.vue`, `src/components/auto/YourSetup.vue`; `c8ca6cbd`, `1b0598b7`). Single run reads its save, the plan start and time zone, and the first ascension from it. Each card says whether Single run uses it. "When you can play" and "This computer" are greyed out on Single run. The hours card says "Single run doesn't plan around awake hours yet. The two searches do." Single run doesn't wait for your hours, but when you open an answer priced with your hours ("Simulate this plan"), it uses that answer's start and first-ascension build, so its first ascension can match the search's.
 - **Plan start: now, never before the save.** On an empty form the start is set to now, or to the save's own time if that is later. A start before the save (a stale form from an earlier visit) is replaced. A later start you typed is kept. Code: `resolvePlanStart` in `src/lib/planStartTime.ts`, `src/composables/useBackupPlanStart.ts`, and `src/composables/usePlanStartForm.ts` (run from `App.vue` so every screen gets it). First the default was the backup's timestamp (`7dbb3e44`, 14 Sep). It became "now" plus catch-up in `c4f48b52` (24 Sep).
@@ -40,7 +40,7 @@ Single run was called Your plan until 15 Oct 2026, and Classic before that. The 
 - **Library and export carry time off.** An exported or saved plan includes its time-off cuts (`timeOffCuts` in `ExportedPlan`, `src/auto/export.ts`). Importing one rebuilds around them rather than only replaying them, and opens Single run, since the Auto Planner now has three screens (`PlanLibrary.vue`; `a7d70e4f`, `1463cc97`).
 - **Low-TE shift names.** A low-TE plan (below) titles its shifts by name with the round, such as "I1 Shift (round 2)" (`AscensionOverview.vue`, `579a3f8a`).
 
-## What we changed in Joo's code
+## What was changed in Joo's code
 
 Every edit is small and keeps the old behaviour when the new input is absent. The low-TE edits are tagged `// LOW-TE GATE (temporary until Joo's PR 717 merges)`. `grep -rn "LOW-TE GATE" src` lists them. [[Contributing and upstream sync]] has the merge procedure.
 

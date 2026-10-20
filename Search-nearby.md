@@ -33,7 +33,7 @@ What it does:
 - **By a date only:** if the instant answer's top route misses the date on your account, Light also tries that route one TE lower (two if needed).
 - **With your hours on, each row's other route too.** That is the route the instant answer ranked second for that number of ascensions, or the instant answer's own pick when the second route won Check exactly. The better of the two leads the row's at-once line. The status counts these extra routes ("Looking at 7 ascensions, next-best route (6 of 10)"). Why: see "With your hours on, the next-best route is checked too" on [[Instant answer]].
 
-If one of these beats the answer, it shows as "Best now". Light does not look for new routes. We haven't measured yet how often it finds something better. Check exactly itself took a median of 45 seconds in 20 recorded checks.
+If one of these beats the answer, it shows as "Best now". Light does not look for new routes. How often it finds something better hasn't been measured yet. Check exactly itself took a median of 45 seconds in 20 recorded checks.
 
 **Sharing Light's result.** Under Light's results there is a **Share this result** box, the same consent box, name, CSV and diagnostics choices as a search's. Its button reads **Send this route (Light)** on Fastest, or **Send 248 TE by this date (Light)** on By a date (with your TE). It sends Light's best route, from the instant answer's routes priced at once, your earlier routes, or (By a date) the route one TE lower, and the board row says it was found by Light and where the route came from. Nothing is sent until you press it.
 
@@ -74,6 +74,7 @@ The reference times in the table come from players' runs up to 13 Oct 2026. The 
 - Speed was about 70 routes a minute on 8 cores (7 workers), about 100 on 12 workers, and 120 to 140 on 16 to 19. Machines vary by about 30% either way.
 - On a 7-ascension route, Fast prices about 606 routes before its other-count pass (each other count adds a few hundred), Exact about 2,274, and Very high about 11,062.
 - **Keep the tab in front.** A hidden tab runs several times slower. On one Edge run it went from about 125 routes a minute to 10-20 while hidden. See [[Long runs]].
+- **Shared builds (since release 4).** Most of an ascension's time is its build, up to and through the C3 research phase, and that part doesn't depend on the TE you stop at. So when a search tries several last stops from the same start, it now builds once and reuses it for each one. The results don't change: on a test save every ascension came out identical with and without it. It helps most on Highest TE by a date, which tries many last stops for each set of early stops, and on [[Exhaustive]]. On one test save, pricing 6 last stops from one start went from 50.6 to 7.1 seconds. The reference times above were measured before this change.
 
 ## What players' runs have shown so far
 
@@ -88,7 +89,7 @@ From the analytics of 13 Oct 2026: 39 real-search rows since 7 Oct, 22 of them p
 
 The search starts from the instant answer's fastest route inside your limits. The instant answer has already looked at every route, so starting there puts the search on the right "hill" far more often than a rough guess. It matters: on one test, the best route reachable from different first stops varied by days, and the penalty was jagged, with nothing to follow downhill.
 
-Under "Start from a different route" you can pick another of the instant answer's routes, one of your earlier routes, or type one (leave the final target off; it is added for you). A route you pick wins over the default. The search moves stops and changes the count only a step at a time, so a route with far too few stops can't reach a much longer answer.
+Under "Start from a different route" you can pick another of the instant answer's routes, one of your earlier routes, or type one (leave the final target off; it is added for you). A route you pick wins over the default. With no instant answer for your TE, Fastest's Nearby routes starts from a route spaced out from your TE (the quick estimate is on Highest TE by a date; see below). The search moves stops and changes the count only a step at a time, so a route with far too few stops can't reach a much longer answer.
 
 Limits, in the search settings:
 
@@ -109,7 +110,7 @@ Limits, in the search settings:
 - At Light there is no Find. A button, "Search with Fast", switches to Fast, and then Find appears.
 - **Find** runs the level you picked. **Find and submit** also sends the result to the [[Leaderboard]] when it finishes (you tick the consent box first).
 - While it runs, the level can't change, and the other search on the screen waits.
-- **Stop & keep best** stops it at any point. You keep the best route priced so far, with what the finished steps found.
+- **Stop & keep best** stops it at any point. You keep the best route priced so far, with what the finished steps found. While it stops, a line says "Stopping: finishing the routes already started (up to about a minute)."
 - **Send best so far** can post the best route to the board as an "in progress" row. The final result replaces it.
 - Every route shown is priced with the full simulator on your save, the same as Check exactly.
 - A finished result says which hours and time off it was priced with, for example "Priced with your hours 9 am to 11 pm on Mon–Fri, no time off" or "Priced with any hour, no time off". It names the run's own settings, not what Your setup says now, since you may have changed those since. The instant answer's Check exactly says the same.
@@ -127,6 +128,8 @@ Limits, in the search settings:
 The same four levels, sized differently. For each number of ascensions the instant answer has, Fast tries every route with each early stop up to 3 TE either side of the answer's route (fewer on long routes). Exact uses 4 TE, Very high 5. Each last stop is found to the exact TE.
 
 Fast is sized to stay under about 25 minutes, Exact about 2 hours, Very high about 8 hours. These are caps, not measurements, and the search narrows if it would take longer. Fast's tag there is "A quick second opinion". More on [[Highest TE by a date]].
+
+**With no instant answer for your TE** (below TE 120, for example), Find on Nearby routes there runs the same quick estimate as the **Get a quick estimate** button: a quick scan of 1 to 5 ascensions places the boxes, Nearby routes checks the routes near its best, and one small widening round follows if the best sits on an edge and time is left. The whole thing is held to about 15 minutes on your machine. The result says, for example, "No instant answer for your TE yet: started from a quick scan and widened automatically." See [[Build-up and low-TE accounts]].
 
 ## See also
 

@@ -20,6 +20,11 @@ At the top is the [[Instant answer]], in a green card headed "Highest TE by" you
 
 Check exactly fills in the exact column by itself. If a route misses the date on your account, it tries the same stops with a lower last stop, so each row ends on a route that really makes it. If the exact answer differs, the card says what the instant answer said.
 
+Two settings and one button sit with the card (all explained on [[Instant answer]]):
+
+- **Prefer fewer ascensions** (off by default): lead with the route with the fewest ascensions within a margin in TE of the highest. The choices are **Off**, **same TE**, **within 1 TE**, **within 2 TE** and **custom…**. "Same TE" means the fewest ascensions that still reach the highest TE, with time to spare. It only changes which route the card shows.
+- **Try waiting before each prestige**, after Check exactly: prices the checked route with a wait of 1 to 24 hours before each prestige, on your Setup hours, and shows the spare at your date. It suggests a wait only when it is worth it and safe.
+
 Under each Simulate this plan button, a small note says when the route it opens is only the instant answer's estimate: "Instant answer's estimate on standard gear; press Check exactly first" before Check exactly has priced it, and "This route misses the date on your account" on a row the exact check found misses it. A checked row has no note. Each row's arrow opens its timeline, every ascension step by step (see "The route timeline" on [[Instant answer]]).
 
 ## The answer card
@@ -61,13 +66,30 @@ The Stronger check box sits under the instant answer. Each level says what it do
 
 Those widths are for routes of up to 3 stops. Longer routes get one or two TE less, because the number of routes grows fast with each stop. If a search would still take too long, it narrows the biggest set first. The instant answer's own route is always tried. The times are caps, not measurements: only one timed Nearby run on this screen exists (7 minutes for 1,184 routes on a 20-thread PC).
 
-Without an instant answer yet, Nearby routes checks suggested routes for 1-5 ascensions instead. When the instant answer arrives, the routes follow it.
+While the instant answer is still being worked out, Find waits for it ("Checking for an instant answer…", at most 10 seconds). With no instant answer for your TE, Find runs the quick estimate (see "No instant answer: Get a quick estimate" below).
 
 More on these levels: [[Search nearby]].
 
+## No instant answer: Get a quick estimate
+
+Below TE 120, or when no instant answer exists for your TE yet, the card says "No instant answer below TE 120." (or "No instant answer for your TE yet.") and offers **Get a quick estimate (about 10-15 min)** in its place. Pick a date first. It does what you would otherwise do by hand:
+
+1. **A quick scan:** a rough first look at 1 to 5 ascensions, on a wide grid, with each last stop found to the exact TE.
+2. **Nearby routes** around the scan's best route for each count, in boxes sized to what is left of about 15 minutes on your machine.
+3. **One small widening round,** only if the best route sits on an edge of its box that can move and the time left allows it.
+
+If an earlier By a date answer exists for the same date, priced from within 3 TE of your TE now, it starts from that instead of a scan. **Stop and keep the best** ends it at any point. The best route then shows in the card with "This is a quick estimate: Widen and run again looks further." (or "Exhaustive looks further, in boxes you set."). Find on Nearby routes runs the same thing. Tested on one save lowered to TE 90, 100 and 115, it took about 12 minutes on 5 workers.
+
 ## Exhaustive here
 
-In Exhaustive you set the early stops yourself, as boxes (ranges of TEs). It tries every set of early stops in the boxes, and for each one finds the highest last stop that still makes the date: step up, step down, then halve the gap. The last stop isn't held to a box. Its winner is the best route in your boxes, and only in them. One 12-hour Exhaustive run on 10 Oct simulated 153,785 routes. See [[Exhaustive]] and [[Long runs]].
+In Exhaustive you set the early stops yourself, as boxes (ranges of TEs). It tries every set of early stops in the boxes, and for each one finds the highest last stop that still makes the date: step up, step down, then halve the gap. The last stop isn't held to a box. Its winner is the best route in your boxes, and only in them. One 12-hour Exhaustive run on 10 Oct simulated 153,785 routes.
+
+- Suggest a space never builds more than 20,000 sets of early stops (about 80,000 routes); with no instant answer it centres on the quick estimate's best route.
+- Boxes above 300,000 routes get a note with the estimated hours, and starting one above 100,000 routes (and again above 500,000) asks first.
+- Searches here now build each ascension once for all the last stops tried from the same start, which makes both Nearby routes and Exhaustive faster with the same results.
+- The edge warning only shows for an edge that Widen and run again can move, not your own TE plus one.
+
+See [[Exhaustive]] and [[Long runs]].
 
 ## What players' runs show so far
 

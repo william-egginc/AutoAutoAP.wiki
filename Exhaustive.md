@@ -50,7 +50,7 @@ Every route that can actually be played: each stop above the one before it (and 
 2. Otherwise, **a box centred on the instant answer's route** for that number of ascensions.
 3. With no instant route for that count, **the measured shape**: where near-best routes landed in this project's earlier runs.
 
-Two sliders size it: **± TE around each stop** (3, 5, 8, 10, 15, 20 or 30) and **every N TE** (1, 2, 3, 5 or 10). The first stop is always tried at every TE. Until you move a slider, Suggest sizes the box to fit up to 75,000 routes. Beside the button it says how many routes it would fill in and about how long that takes here.
+Two sliders size it: **± TE around each stop** (3, 5, 8, 10, 15, 20 or 30) and **every N TE** (1, 2, 3, 5 or 10). The first stop is always tried at every TE. Suggest sizes the box to fit up to 75,000 routes. Moving a slider is still a suggestion, so it is held to the same size: if the width and step you pick would go over, Suggest uses coarser steps and says "Coarse steps so this stays small; narrow them where you want to look closer." Beside the button it says how many routes it would fill in and about how long that takes here. A box you type yourself is never capped.
 
 Suggest also adds a box for one ascension fewer and one more, each at half the size, so a sweep covers three counts for about twice the cost of one. Remove them if you only want one count. When you first open the tab, Box 1 is filled by Suggest for the instant answer's count. A box you typed yourself is never overwritten by a slider.
 
@@ -73,8 +73,16 @@ Exhaustive has no separate cap on the last stop: your last band is the limit. (N
 - **The page's own estimate.** "Est. wall clock" is routes × assumed cost ÷ workers. It errs high on purpose, because routes that share a start cost much less than a full simulation. The assumed cost starts at a typical figure from players' runs and switches to your machine's own rate once the first chunk lands.
 - **Benchmark my PC** measures that rate right away. It prices the first chunk (your workers × 2, at least 32 routes) as a throwaway run.
 - **From players' runs (up to 13 Oct 2026):** about 1 minute per 70 routes on an 8-core computer, and per 120 on 16. So 1,000 routes is about a quarter of an hour, and 10,000 about two and a half hours. Across 58 clean sweeps the median was 22 minutes and the longest 8.5 hours.
-- Nothing is capped, and nothing asks you to confirm. If a box can't finish, the numbers turn red and say so.
+- A box you type is never capped. If a box can't finish, the numbers turn red and say so.
 - A hidden tab runs several times slower. For overnight sweeps, see [[Long runs]].
+
+### Big boxes: the note and the confirm pop-ups
+
+- **Above 300,000 routes,** an amber note under the estimate gives the size, about how many hours it takes on this computer, and where that speed came from, for example: "Big box: 400,000 routes, about 63 hours on this computer (estimated from about 6,300 routes an hour on 8 workers, measured on this computer). The command line runs the same search without keeping a browser tab open: see the README (The command line)." With no estimate yet it says "This will take many hours."
+- **Above 100,000 routes,** pressing Find asks first, in a pop-up headed "Start this big box?" with the same words. **Cancel** has the focus, and Esc or a click outside is Cancel too. Only **Start** starts the box.
+- **Above 500,000 routes,** a second pop-up follows the first yes: "A very big box", "This is a very big box: about N hours. Are you sure?", with **Yes, start it**.
+- The same questions come before **Widen and run again** and before a Science sweep run in place. Carrying on a run you already started (Carry on, Resume) doesn't ask again.
+- **On the command line,** the same note prints before a run, and a box above 100,000 routes asks `Continue? [y/N]` (twice above 500,000). `--yes` skips the questions, `--dry-run` only prints, and a command whose input isn't a terminal needs `--yes` to start a big box. See [[Long runs]].
 
 ## How the work is split
 
@@ -83,7 +91,8 @@ The expensive unit is the **leg** (one ascension), not the route. Two routes tha
 - Routes are sorted so ones with the same start sit together.
 - They are cut into chunks (workers × 2) and each chunk is split across workers by shared start, so each worker gets a family of related routes and its memory of legs pays off.
 - A sweep of 17 values for one stop costs about 70 leg simulations in one worker, against 102 if spread over 17 workers.
-- **Stop** is checked between chunks, so "Stopping…" can take a minute or two. Nothing is lost: everything priced so far stays, and the best of it is your answer.
+- **Shared builds (since release 4).** Most of an ascension's time is its build, up to and through the C3 research phase, and that part doesn't depend on the TE the ascension stops at. A worker now keeps its last few builds, so routes that try different values for a stop from the same start build once and reuse it. Results are unchanged. On one test save, a small command-line By a date sweep went from 171 to 49 seconds. Two long Exhaustive runs on the board, one without shared builds and one with, priced 983 and 1,948 ascensions per worker-hour; they were different boxes, so take that as a rough guide.
+- **Stop** is checked between chunks. While it stops, a line says "Stopping: finishing the routes already started (up to about a minute)." Nothing is lost: everything priced so far stays, and the best of it is your answer.
 
 ## What it proves
 
@@ -93,7 +102,7 @@ Example: on one account a box of 4,913 routes (three stops at 17 values each, 17
 
 After a run:
 
-- If the winner sits on the **edge** of a box, the page says so and offers to widen that box and run again. Routes already priced are reused if your setup hasn't changed.
+- If the winner sits on the **edge** of a box, the page says so and offers to widen that box and run again. Routes already priced are reused if your setup hasn't changed. It only warns about an edge that **Widen and run again** can actually move: not your own TE plus one, not the target, and not the next stop of the same route.
 - If you stopped early, the card says it's the best of what was priced, not the best of the box.
 - If no route in the box reaches the target at all, the page says so. That is usually earnings on a low-TE account, not the box.
 
@@ -101,7 +110,7 @@ After a run:
 
 ## Results, CSV and the leaderboard
 
-- **Download CSV:** every route priced, one row per leg. Safe to download mid-run.
+- **Download CSV:** every route priced, one row per leg. Safe to download mid-run. The comment lines at the top (starting with `#`) describe the run, including `# searched:` (the boxes it looked at), `# ascensions:` (the counts and the minimum gap) and, on By a date, `# workers:` (how many workers it ran on over its life, and the worker-hours). Comment lines contain no commas, so spreadsheet programs don't split them into columns.
 - **Download diagnostics:** a small JSON file of what the run was given (save age, TE, research, gear). No save and no player ID.
 - **Find and submit,** or **Share this result** afterwards, sends the result to the [[Leaderboard]] with the space it covered, the runners-up, the best route at each ascension count and the spread. "Send my CSV too" adds the CSV, compressed. The board keeps each space you prove as its own row.
 - The result card can open the route in Single run (**Build this plan**; on By a date, **Simulate this plan**), and, for a save not on virtue yet, "Check start times for this route" opens Science › When should I start?.
@@ -116,7 +125,9 @@ After a run:
 
 ## On Highest TE by a date
 
-The bands are for the early stops. For each set of early stops, the last stop is found to the exact TE that still makes the date, so it isn't held to a box. One 12-hour run there on 10 Oct simulated 153,785 routes. More on [[Highest TE by a date]].
+The bands are for the early stops. For each set of early stops, the last stop is found to the exact TE that still makes the date, so it isn't held to a box. One 12-hour run there on 10 Oct simulated 153,785 routes.
+
+Suggest a space there (and the default box, and the sliders) never builds more than 20,000 sets of early stops, about 80,000 routes or a few hours on a typical machine. When the width and step you pick would go over, it uses coarser steps and says so. With no instant answer for your TE, the suggested box is centred on the quick estimate's best route. A box you type is never capped, but the big-box note and pop-ups above still apply. More on [[Highest TE by a date]].
 
 ## See also
 

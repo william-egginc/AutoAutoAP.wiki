@@ -1,6 +1,6 @@
 # Build-up and low-TE accounts
 
-This page covers how the planner handles the ascension you're part-way through, and what it does for accounts that start below TE 120.
+This page covers how the planner handles the ascension you're part-way through, and what it does for accounts that start below TE 120, including the quick estimate when there is no instant answer.
 
 ## Your first ascension
 
@@ -80,16 +80,27 @@ The opening comes from a change to Joo's planner that hasn't been merged yet. Th
 
 ### What is different from higher-TE accounts
 
-- **No instant answer below TE 120.** The instant answer starts at TE 120, so it says there's no instant answer yet. The searches still work as always. Nearby routes starts from a suggested route, or one you type. Exhaustive works on the boxes you set. The Prestige by line needs the instant answer, so it doesn't show either.
+- **No instant answer below TE 120.** The instant answer starts at TE 120, so the card says "No instant answer below TE 120." and offers a quick estimate instead (next section). The searches still work. On Fastest to 490 TE, Nearby routes starts from a route spaced out from your TE, or one you type. Exhaustive works on the boxes you set. The Prestige by line needs the instant answer, so it doesn't show either.
 - **A low-TE note.** The instant answer area says your fresh ascension goes round research, vehicles and habs some number of times, and about how long before its habs are maxed. The instant answer's ascensions use the standard opening, so their dates for your low-TE ascensions are rough. Check exactly prices the low-TE opening.
 - **Each ascension decides for itself.** The gate is checked per fresh build, from that build's own start. Once a later ascension starts at TE 120 or above, it goes back to the standard opening.
 - **The Integrity check reads differently.** On the low-TE path, the rounds replace the long wait, so there's usually no stall warning. If all 10 rounds are needed, the last round's wait is what's measured.
+
+### Get a quick estimate
+
+Where the instant answer would be, Highest TE by a date shows a **Get a quick estimate (about 10-15 min)** button. Pick a date, then press it. It runs a quick scan of 1 to 5 ascensions, then Nearby routes near the scan's best route, and widens a box once by itself if the best sits on its edge and time is left. The whole thing is held to about 15 minutes on your machine, and **Stop and keep the best** ends it early with the best route so far. The result is marked "This is a quick estimate", with **Widen and run again** or Exhaustive to look further.
+
+On Fastest to 490 TE the card points to it: "The quick estimate is on Highest TE by a date", with an **Open Highest TE by a date** button.
+
+Why it exists: on one low-TE player's search, every early stop of the best route sat on the low edge of its box, so the real best was outside every box. The quick scan places the boxes around real routes first. Tested on one save lowered to TE 90, 100 and 115 (Egg Day, 5 workers), it took about 12 minutes.
+
+If you then open Exhaustive there, Suggest a space centres the box on the quick estimate's best route and never builds more than 20,000 sets of early stops. Before this, a suggested box on a low-TE account could run to millions of routes without a warning. Big boxes now also ask before they start (see [[Exhaustive]]).
 
 ### What the planner will and won't do
 
 It will:
 
 - plan low-TE ascensions with Joo's low-TE opening, in Single run and every search;
+- give a quick estimate (about 15 minutes) by a date when there is no instant answer;
 - warn you when a fresh ascension stalls on Integrity for over an hour, with its times including that wait;
 - tell you plainly when an account can't be planned yet.
 

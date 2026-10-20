@@ -32,7 +32,7 @@ The tabs at the top are the same everywhere:
   - **My runs.** The same page as the My runs top tab.
 - **Leaderboard.** Egg Day, Race, All runs, By a date, Your latest run (now one line pointing to My runs), and Insights (charts from everybody's shared runs). See [[Leaderboard]].
 - **My runs.** Where you are now (your save's age, a switch between Race to 490, Egg Day and By a date, your plan's next shifts with calendar reminders, Building or Producing, Recalculate, your eggs and gear, your saved answers with How sure), then all your runs: the latest, the ones on the board (hidden ones too), what this browser saved, and results not sent yet. See [[My runs]].
-- **Science.** How it works (how the planner finds routes and how we checked it), What we need to check (runs the board still needs), Submit a sweep (upload a sweep's files), and When should I start? (one route priced from every hour of the next week).
+- **Science.** How it works (how the planner finds routes and how it was checked), What we need to check (runs the board still needs), Submit a sweep (upload a sweep's files), and When should I start? (one route priced from every hour of the next week).
 
 Fastest and Highest TE by a date have the same layout: the [[Instant answer]] first, then two ways to search, one shown at a time: **Nearby routes** (see [[Search nearby]]) and **Exhaustive** (see [[Exhaustive]]).
 

@@ -1,9 +1,11 @@
 **Ascension planner**
 
 - [[Home]]
+- [[Releases]]
 - [[Getting started]]
 - [[Instant answer]]
 - [[Search nearby]]
+- [[Why stops are whole TE]]
 - [[Exhaustive]]
 - [[Highest TE by a date]]
 - [[Build-up and low-TE accounts]]
@@ -14,6 +16,7 @@
 - [[Would a GPU make it faster]]
 - [[Privacy and security]]
 - [[FAQ]]
+- [[Joo fork Find a run]]
 
 **Technical**
 

@@ -98,7 +98,7 @@ Sent data goes to a small service on Cloudflare (a Cloudflare Worker with Cloudf
 | Phone-watch messages | The collector (encrypted) | 7 days after the last update |
 | Your IP address | Not in any record | Used only to slow floods of requests, held for 2 minutes in a temporary key |
 
-Cloudflare, as the host, may keep its own logs. We don't control or see those.
+Cloudflare, as the host, may keep its own logs. Neither the maintainer nor the planner controls or sees those.
 
 ## What the collector does
 

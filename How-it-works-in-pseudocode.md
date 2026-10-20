@@ -8,7 +8,7 @@ Paths are relative to `wasmegg/ascension-planner`. Detail: [[Tables and the rout
 
 ```
 Joo's simulator      src/engine, src/auto      plays ONE ascension shift by shift (C1 K1 I1 C2 K2 R1 C3 H1 K3 C4 I2 R2 H2)
-our layer            src/search                prices routes (chains of stops) with that simulator, searches, tables
+AutoAutoAP layer     src/search                prices routes (chains of stops) with that simulator, searches, tables
 site                 src/components, stores    Vue 3 + Pinia; workers run the simulator in parallel
 command line         scripts/*.ts              the same store and search in Node (fastsearch, precompute)
 collector            collector/worker.js       Cloudflare Worker + KV: the leaderboard, CSVs, instant records
@@ -37,7 +37,7 @@ A fresh ascension = **build** (C1..R1, C3's sale weeks, H1, K3's vehicles) + **t
 - The build depends only on: the **start TE**, the **Pacific hour of the week** (the Research Sale and Monday 2x are at fixed Pacific times), and the **gear/epic research/colleggtibles** (fixed per table).
 - The tail is arithmetic from the build's result (peak delivery rate, eggs delivered so far).
 
-So we precompute the builds once and do the tails on the spot.
+So the builds are precomputed once, and the tails are worked out on the spot.
 
 ## 3. Building a table (scripts/precompute.ts --generate)
 
@@ -94,6 +94,6 @@ My runs:    reads the board rows + this browser's saved answers; nothing is reca
 
 ## 7. What a table needs
 
-Not end dates or routes: **one simulated build per (start TE, Pacific hour of week, C3 variant)**, from a fixed gear state. Per build we store: `sales`, `tier13`, `waitStart` (when the build's last purchase is done and waiting starts), `saleEnd`, `peakELR` (delivery rate at the end of the build), and `delivered[5]` (eggs delivered per egg during the build). Inputs: the account's artifacts/stones inventory, epic research, colleggtibles; start TE; start time.
+Not end dates or routes: **one simulated build per (start TE, Pacific hour of week, C3 variant)**, from a fixed gear state. Per build the table stores: `sales`, `tier13`, `waitStart` (when the build's last purchase is done and waiting starts), `saleEnd`, `peakELR` (delivery rate at the end of the build), and `delivered[5]` (eggs delivered per egg during the build). Inputs: the account's artifacts/stones inventory, epic research, colleggtibles; start TE; start time.
 
-A possible split with the upstream simulator: **upstream exposes `buildAt(gear, startTE, startTime) -> BuildParams[]`** (the C1..K3 build for each C3 variant), and a script that runs it over the grid whenever the simulator changes. Our code only reads the tables plus his tail helpers (`distributeTargetTE`, `timeToEarnTE`, `computeTEEarned`).
+A possible split with the upstream simulator: **upstream exposes `buildAt(gear, startTE, startTime) -> BuildParams[]`** (the C1..K3 build for each C3 variant), and a script that runs it over the grid whenever the simulator changes. AutoAutoAP then only reads the tables, plus the upstream tail helpers (`distributeTargetTE`, `timeToEarnTE`, `computeTEEarned`).

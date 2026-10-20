@@ -13,6 +13,8 @@ The simulator plays a fresh ascension in two parts (`src/search/precomputedLeg.t
 
 So the table stores each start's builds, and the tail to any stop is worked out on the spot. `tailTo` replays it with the simulator's own helpers (`distributeTargetTE`, `timeToEarnTE`, `computeTEEarned`). `sweepTails` does every stop from one build in one pass, the same numbers to the bit (checked in `src/search/precomputedLeg.spec.ts`).
 
+The searches use the same split in another way since release 4: a worker keeps the build to C3 and reuses it for every target tried from the same start (`legBuild` in `src/search/leg.ts`; see [[Architecture]]). That is a search-side cache only. `tableBuild.ts`, `precomputedLeg.ts` and the simulator hash did not change, so no table needed rebuilding.
+
 ## 2. How a cell is built
 
 | Thing | Value | Where |
@@ -105,7 +107,16 @@ Two numbers measure delivery against another table, both from `computeRealisticE
 2. **Gear table** under any of `gearTableNames`, joined to `table.bin` by `compositeTable(low, high, GEAR_TABLE_TO = 340, scale)`. Every row the gear table has is used (`top = max(split − 1, low.to)`). Above that, the maxed table's rows have `peakELR × scale`. The comment cites a collector-analysis finding (B2, 1 Oct) that from 340 the maxed table is exact for any board gear. So a new gear table only needs TE up to 339.
 3. **Maxed table** at the player's scale.
 
-A player above a table's top gets their one fresh ascension simulated live (`src/search/liveCell.ts` `liveFreshBuilds`, the generator's own `buildAt`/`paramsOf`). A player below its `from` gets no instant answer.
+A player above a table's top gets their one fresh ascension simulated live (`src/search/liveCell.ts` `liveFreshBuilds`, the generator's own `buildAt`/`paramsOf`). A player below its `from` gets no instant answer; see "No instant answer: the fallback" below.
+
+### No instant answer: the fallback
+
+When the route finder has nothing for the player's TE, the slot where the answer would be shows `src/components/auto/NoInstantAnswer.vue` (release 4) instead of the old amber note:
+
+- **When it appears:** the instant answer has settled with none. Either the player's TE is below the table's lowest start ("No instant answer below TE 120.", with "Your route starts at TE N." under it), or there is no table at all ("No instant answer for your TE yet.", `noInstantHeading(null)` in `src/search/autoWiden.ts`). The folded section's summary reads "none for your TE".
+- **On Highest TE by a date:** one button, **Get a quick estimate (about 10-15 min)** (`QUICK_ESTIMATE_LABEL`), with a line saying it is a quick scan of 1 to 5 ascensions, then Nearby routes near its best, held to about 15 minutes on this device, and that Stop keeps the best route so far. It runs the same fallback as Find on Nearby routes with no instant answer: the quick scan places a box per count around its best route, Nearby routes searches those boxes, and at most one small widening round follows (`FALLBACK_BUDGET_SECONDS` = 900). While it runs, the card shows its status, **Stop and keep the best**, and "Show its progress"; afterwards "See it under Nearby routes". The button is greyed, with the reason, while Your setup is still loading, another run is going, the save has a problem, or Nearby routes' own Find would refuse (`quickEstimateIssue`). Details: [[Searches in detail]].
+- **On Fastest:** there is no quick estimate of its own, because Fastest's coarse scan was retired on 12 Oct. The card says the quick estimate is on Highest TE by a date, with **Open Highest TE by a date**, and that Nearby routes still runs here from a route spaced out from the TE.
+- The By a date edge warning after such a run adds a line saying the search started from a rough guess (`bandCheck.ts` `noInstantAnswerText`).
 
 **Nearby gear bracket** (`src/search/tableBracket.ts`). Only on the maxed fallback, and not on small devices. Each table is a point (bonus, k). `pickBracket` takes:
 
@@ -121,7 +132,7 @@ Distance is `|Δbonus| / 13.4 + |Δk| / 0.29`, with ties at `EPS_BONUS = 0.01` a
   - `prefetchPlan` picks the files: own table; else gear table plus `table.bin`; else `table.bin` plus the bracket's above and below.
   - `prefetchFiles` fetches each `.gz` one at a time at `priority: 'low'`, reads the bytes and drops them, so they land in the HTTP cache for the workers.
   - `prefetchAllowed` skips this on Save-Data, 2G and small devices. Failures are ignored.
-- **No table on the site** (missing, an HTML page in its place, or cut short): the panel is hidden and every search works without it (`PRECOMPUTE.md`).
+- **No table on the site** (missing, an HTML page in its place, or cut short): every search works without it (`PRECOMPUTE.md`). Since release 4 the instant answer's section shows the No instant answer card (above) in that case too (`InstantRoute.vue`, `data-testid="instant-no-table"`).
 - **Stale simulator.** `tableSimMismatch(header)` compares the header's `simVersion` with `SIM_VERSION`, and the instant answer says so when they differ. A composite keeps a stamp only if both halves agree (`jointSimVersion`).
 
 ## 9. The route finder (`src/search/routeFinder.ts`)

@@ -1,4 +1,4 @@
-How to run a long search (Very high, a big Exhaustive sweep, a long By a date run) so that it finishes: workers, memory, background tabs, crash recovery and watching from your phone.
+How to run a long search (Very high, a big Exhaustive sweep, a long By a date run) so that it finishes: workers, memory, big-box warnings, background tabs, crash recovery, watching from your phone, and the command line.
 
 Every search runs in your own browser, on your own computer's cores. Nothing runs on a server. So a long run needs the tab open, the computer awake, and enough memory.
 
@@ -9,10 +9,34 @@ A **worker** is one copy of the simulator running on one core.
 - **Default: half your computer's logical cores, at least 1 and at most 12.** On an 8-core (8-thread) computer that is 4; on a 20-thread PC, 10.
 - Set it in Your setup › This computer, with the slider "How much of this computer to use" (1 up to every logical core). Once you set it, your count is remembered in this browser, above 12 too.
 - You can move the slider during a run. The change takes effect within about a minute, and no route in progress is lost.
-- More is not always faster. On the one 20-thread PC we measured, 12 workers were as fast as 19 (about 120 to 140 routes a minute either way).
+- More is not always faster. On the one 20-thread PC measured so far, 12 workers were as fast as 19 (about 120 to 140 routes a minute either way).
 - Three presets sit above the slider: **Background** (a quarter of your cores, a small cache), **Balanced** (every core but one), **Overnight** (every core, and per-leg detail kept for far more routes).
 
 **Above 16 workers**, a long run shows a warning beside Find: "More than 16 workers may run out of browser memory on long runs (each tab's workers share about 4 GB). It may work. If the tab crashes, the routes already priced are kept and you can carry on." It is a warning, never a block. It shows for By a date, Exhaustive, Very high, or any run estimated over about 2 hours.
+
+## Faster since release 4: one build, many last stops
+
+Most of an ascension's time goes into simulating its build: the start through the C3 research sale. That part doesn't depend on where the ascension ends. Before release 4, every last stop a search tried from the same start built the farm again. Now each worker keeps its last 8 builds and reuses one when the next route starts from the same point, the same save, hours and settings. The results are identical; only the time changes.
+
+- It helps most where a search tries many last stops from one start: Highest TE by a date (it homes in on the exact last stop) and big Exhaustive sweeps.
+- On one test save, 6 targets from one start went from about 51 seconds to 7. A small command-line By a date run went from 171 seconds to 49.
+- On two long By a date Exhaustive runs on the same 19-worker PC (different boxes, one before and one after), each ascension simulated about twice as fast; whole routes were 23% faster on that box. Two runs, so a rough figure.
+- Exhaustive's time estimate uses this computer's own measured speed when it has one, so after a run (or Benchmark my PC) it reflects the faster builds. The typical times quoted for each level were measured before this change.
+
+## Big boxes ask first
+
+An Exhaustive box can hold far more routes than it looks. Since release 4 the page warns and asks before a very big one starts, on Fastest's Exhaustive and on Highest TE by a date's.
+
+- **Above 300,000 routes**, a note sits under the estimate: "Big box: N routes, about H hours on this computer (estimated from about R routes an hour on W workers, …)". It points to the command line, which runs the same search without a browser tab open. With no estimate yet it says "many hours".
+- **Above 100,000 routes**, pressing Find asks once, with the same words, before anything starts. Cancel is the default; Esc or a click outside also cancels.
+- **Above 500,000 routes**, a second question follows the first yes: "This is a very big box: about H hours. Are you sure?"
+- A no to either starts nothing. Widen and run again asks the same way.
+
+Highest TE by a date's suggested boxes are also kept to 20,000 sets of early stops (about 80,000 routes, a few hours on a typical computer), with coarser steps when needed. A box you type yourself is never cut down.
+
+## Stopping a run
+
+**Stop & keep best** keeps the best route so far, but the routes already handed to the workers finish first. While that happens, a line under the button says "Stopping: finishing the routes already started (up to about a minute)." Mid-run it is usually about 15 seconds; early in a run or on a phone it can be a minute or more.
 
 ## Memory
 
@@ -75,7 +99,16 @@ Carrying on replays every route already priced without simulating it again, then
 - **Run log (for checking):** on Nearby routes, a folded list of every stage and every accepted move, in order. Handy for bug reports.
 - **The black box:** a few KB in this browser that records what the page was doing every beat of a run (phase, progress, workers, tab hidden or not, memory where reported; the last 40 beats). It is how the page can tell you what happened after a crash. "Download the black box" saves it as a file. It isn't sent anywhere by itself.
 - **Download diagnostics** (Exhaustive): a small file of what the run was given. Attach it to a report.
-- **Also send diagnostics** (off unless you tick it, or tick "Tick this by default from now on"): memory readings, how many workers ran, any crash or carry-on, the run's size and time, the app version, and your browser and system. It goes with a result you share or a progress send, privately to Williamthe5thc, never on the board, no player ID and no save. Kept for 180 days. See [[Privacy and security]].
+- **Also send diagnostics** (off unless you tick it, or tick "Tick this by default from now on"): memory readings, how many workers ran (and, since release 4, the worker-hours the whole run had, so a run whose worker count changed can still be compared fairly), any crash or carry-on, the run's size and time, the app version, and your browser and system. It goes with a result you share or a progress send, privately to Williamthe5thc, never on the board, no player ID and no save. Kept for 180 days. See [[Privacy and security]].
+
+## What the CSV says about a long run
+
+A run's CSV starts with comment lines. Since release 4 they also say:
+
+- **`# searched:`** the boxes the run looked at, and **`# ascensions:`** the range of ascension counts (and the minimum gap, if set). The same words show in a run's details on My runs and the Leaderboard as **What was searched**.
+- **`# workers:`** on Highest TE by a date runs: how many workers it had over its life, for example "19 from the start; 5 from …; 19 from …", then the worker-hours and whether the tab was ever hidden.
+
+The fixed words in those lines no longer contain commas, so Numbers and Excel don't split them into columns.
 
 ## Watching from your phone
 
@@ -93,6 +126,19 @@ Tick **Watch this run from your phone** in Stepping away?. When the run starts y
 ## Phones
 
 On a phone, the page says beside Find: "Searches run much faster on a computer. This phone can still run short ones." On phones and small computers the instant answer also keeps to the answer itself and uses less memory. For a long run, use a computer and watch it from your phone.
+
+## The command line
+
+For a box of many hours, the command line (`node dist-search/fastsearch.js`, see the README's "The command line") runs the same search with no browser tab. Release 4 made long runs there safer:
+
+- **Big boxes ask first** there too: above 100,000 routes it asks `Continue? [y/N]`, and again above 500,000. `--yes` skips the question. With no terminal to answer and no `--yes`, it stops and says to add `--yes`. `--dry-run` only prints the size and never asks.
+- **Memory readout.** Every progress line shows this process's heap against Node's limit ("heap 612 of 4,144 MB") and the computer's free memory.
+- **Clean stop before the limit.** At 80% of the heap limit the run stops the way Ctrl+C stops it: the best so far and the checkpoint are kept, and the message says to run the same command again (no `--fresh`) with a larger `NODE_OPTIONS=--max-old-space-size=…` (about twice as high). Without `--out` there is no checkpoint, so it says to use `--out DIR` or split the box.
+- **Each worker has its own memory ceiling** (2 GB by default), so one worker that runs away fails on its own instead of taking the whole run down.
+- **A worker that leaves mid-run is a fault.** Before, a worker that quietly exited could leave the run waiting until Node ended it with no message. Now any exit nobody asked for is reported as a crash, the checkpoint is kept, and the run says how to carry on. If the run ever stops with nothing left running, it prints "the run stopped unexpectedly", the last progress line, and how to carry on, and exits with code 1.
+- **`last-progress.txt`.** With `--out DIR`, the last progress line and when it was written are kept in that folder, so you can see how far a run got after the window closed.
+
+Killed or restarted? Run the same command again: with `--out` it carries on from its checkpoint.
 
 ## Before an overnight run
 
