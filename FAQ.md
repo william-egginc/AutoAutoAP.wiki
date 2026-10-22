@@ -79,7 +79,7 @@ It's what happens to the ascension you are in now. **Fastest** (the default) tri
 
 So waiting rarely pays, but the first prestige's day can. To look at your own:
 
-- **Science › When should I start?** prices one route from every hour of the next week. The tab is offered only before your first ascension (when your save isn't on virtue yet), for example when coming back after a break.
+- **Science › When should I start?** prices one route from every hour of the next week. The tab is offered only before your first ascension (when your save isn't on virtue yet), for example when coming back after a break. Turn the Science tab on in Setup, or use **When should I start? ›** on [[My runs]], which opens it for that visit.
 - **Prestige by (experimental)** says how long your next prestige can wait before you lose a TE. See [[Highest TE by a date]].
 - **Try waiting before each prestige** prices a wait of a few hours before each prestige on your own route.
 
@@ -131,6 +131,25 @@ The plan starts now, and your farm is caught up from the save's time at its curr
 ### Is my data safe? What is sent?
 
 Your save is fetched from the game's server through a relay and kept in your browser. Nothing goes to the leaderboard unless you tick the box and press a send button, and sends never include your player ID. Results are anonymous unless you fill in **Credit me as**. Details: [[Privacy and security]].
+
+### What is the "Help improve the planner" box?
+
+A box under the tabs that asks once in each browser, after a save is loaded. Its four ticks are sharing choices the site already had: share your runs when you press a share button, send your CSV with them (public), send private diagnostics with them, and keep sharing your checks (private, anonymous). They are all ticked when the box opens; untick any you don't want. It also asks whether to credit you by a name or keep you anonymous.
+
+- **Yes, help improve it** turns on what you ticked, for the account on screen only. All the choices start unticked, and Yes stays off until one is ticked. Another account loaded later is asked with a one-line strip.
+- **No thanks** changes nothing, and the box isn't shown again in this browser.
+- Nothing goes until you press a button, except the checks you agreed to keep sharing.
+- Change or withdraw it any time in Setup › Help improve the planner. Withdrawing stops what is sent from then on (for every account in this browser that said yes in the box; an account that agreed under a share button keeps that choice). What was already sent stays.
+
+Your answer is kept in this browser as `aap.study`. It holds scrambled forms (hashes) of the accounts that answered and the ticks, with no player ID and no name. See [[Privacy and security]].
+
+### Where did the Leaderboard and Science tabs go?
+
+They are off until you turn them on: Setup › How the site shows things › **Show the Leaderboard tab** and **Show the Science tab**. Setup is the floating button on the Auto Planner and My runs. A link to either tab still opens it for that visit. Manual Planner, Auto Planner and My runs always show. See [[Getting started]].
+
+### What does the "older simulator" chip on the Leaderboard mean?
+
+Each run says which simulator priced it. Runs priced before the simulator changed show **older simulator**, and their finish times may differ a little from what this site gives now. **Show runs from older simulators** (on to start with) hides them when you turn it off. See [[Leaderboard]].
 
 ### How do I hide or remove my rows?
 

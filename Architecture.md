@@ -13,10 +13,10 @@ What `git log` and `git log --diff-filter=A` show:
 | Layer | Directories | Origin |
 |---|---|---|
 | Engine | `src/engine/` (`compute.ts`, `simulate.ts`, `apply/`, `adapter.ts`, `types.ts`) | Upstream. Came in with the original planner merge on 28 Feb 2026 (`b2366be6`, Joo's PR #477). Since then nearly all commits are Joo's. |
-| Auto Ascension Planner | `src/auto/` (`ascension.ts`, `shifts/*`, `useAscensionGenerator.ts`, `te-thresholds.ts`, `export.ts`, ...) | Joo's. Added 26 May 2026 (`PLAN.md`, `AGENT.md`, `IMPLEMENTATION.md` are his design notes). Joo has 66 commits to `src/auto` and `src/engine`; AutoAutoAP has about 14. |
-| Classic UI | `src/stores/autoPlanner.ts`, `src/components/auto/AutomaticPlanner.vue`, the manual planner | Upstream. The site shows Joo's Classic planner as **Single run** (`NAMES.classic`; called Your plan until 15 Oct 2026). |
+| Auto Ascension Planner | `src/auto/` (`ascension.ts`, `shifts/*`, `useAscensionGenerator.ts`, `te-thresholds.ts`, `export.ts`, `loadout/`, ...) | Joo's. Added 26 May 2026 (`PLAN.md`, `AGENT.md`, `IMPLEMENTATION.md` are his design notes). Joo has 78 non-merge commits to `src/auto` and `src/engine`; AutoAutoAP has about 12, plus the conflict resolutions in its merge commits. His planner is merged up to upstream `39261255` (merge `905333b2`, 21 Oct 2026). |
+| Classic UI | `src/stores/autoPlanner.ts`, `src/components/auto/AutomaticPlanner.vue`, `AutoLoadoutEditor.vue`, the manual planner | Upstream. The site shows Joo's Classic planner as **Single run** (`NAMES.classic`; called Your plan until 15 Oct 2026). Since the 21 Oct merge it includes Joo's artifacts-and-stones editor (`AutoLoadoutEditor.vue`, `src/auto/loadout/`, `SimulationContext.loadoutInputs`). The search layer does not set `loadoutInputs`, so searches read the gear from the save. |
 | AutoAutoAP's hooks into the simulator | `src/auto/hold.ts`, `src/auto/buildUp.ts`, `src/auto/lowTeOpening.ts`, plus small edits (below) | AutoAutoAP, Oct 2026. |
-| Search layer | `src/search/`, `src/stores/chainSearch.ts`, `src/stores/stronger.ts`, `src/workers/chainSearch.*`, `src/workers/routeFinder.*` | AutoAutoAP. The first commit is `0527db42` (10 Sep 2026, "chain search over prestige checkpoints"). |
+| Search layer | `src/search/`, `src/stores/chainSearch.ts`, `src/stores/stronger.ts`, `src/workers/chainSearch.*`, `src/workers/routeFinder.*` | AutoAutoAP. The first commit is `0527db42` (10 Sep 2026, "chain search over prestige checkpoints"). Upstream's own route tools (Joo's Chain Finder and Table Builder tabs) were left out of the 21 Oct merge, so this build has neither. |
 | Table generator and CLI | `scripts/precompute.ts`, `scripts/fastsearch.ts`, `scripts/siteRun.ts`, `scripts/node-*.ts`, `vite.search.config.ts` | AutoAutoAP. |
 | Collector | `collector/` (Cloudflare Worker: `worker.js`, `watch.js`, `wrangler.toml`, `migrations/`) | AutoAutoAP. First commit `f0dc5392` (13 Sep 2026). |
 
@@ -70,7 +70,7 @@ Since commit `e76cd462` (16 Oct 2026), a worker keeps the fresh build it just ma
  +----------------------------+---------------------------------------------------+
  |  AUTOAUTOAP HOOKS (in src/auto, inside the simulator hash):                    |
  |   hold.ts (Let me pick my hours)   buildUp.ts (Continue my build-up)           |
- |   lowTeOpening.ts (low-TE gate, Joo's PR 717 rounds)   C3Params.stayOnCuriosity|
+ |   lowTeOpening.ts (opening switch: PR 717 rounds/v2)  C3Params.stayOnCuriosity|
  +--------------------------------------------------------------------------------+
  |  JOO'S SIMULATOR  src/auto/* (ascension.ts, shifts/c1..h1, te-wait,            |
  |                   useAscensionGenerator.ts)  +  src/engine/* (compute, apply)  |
@@ -98,7 +98,8 @@ All of these live in `src/auto` or `src/engine`, so all of them are covered by t
 - The hook is an optional field on Joo's context: `SimulationContext.holdUntil?: (unixSeconds) => number` (`src/engine/types.ts`).
 - Only the search sets it: `src/search/leg.ts` `legContext()` adds `holdUntil: t => nextAvailable(t, hours)` when the player has picked hours (`inputs.availability` with `deferShifts`, and `isConstrained()`). The manual planner, Classic, the precomputed tables and every run without hours never reach the code (`hold.ts` header).
 - `holdForPlayer(state, context, startTime, elapsedSeconds, toEgg)` runs before each egg shift. If the player is not around, the shift waits and the farm keeps laying the egg it is on: eggs, TE and the bank's offline earnings are all credited. It records the wait as a `wait_for_te` action marked `heldForPlayer: true`.
-- Called from `ascension.ts` (`runUntilShift`, `runAscensionFromC3Variant`, the TE-wait loop), `buildUp.ts` and `lowTeOpening.ts`. `heldSecondsOf()` adds the waits up.
+- Called from `ascension.ts` (each visit of the opening in `continueOpening`, `runUntilShift`, `runAscension`, which `runAscensionFromC3Variant` goes through, and `runContinueCurrent`), from `buildUp.ts`, and from `search/leg.ts` before C3's shift. A hold before a shift that is then dropped (it bought nothing) is dropped with it. `heldSecondsOf()` adds the waits up.
+- The 21 Oct 2026 merge took Joo's restructured `ascension.ts` and put these calls back into it. Before that they sat in the older `ascension.ts` and in `lowTeOpening.ts`.
 - The design comment states the limit: inside the build phase the farm is credited at its rate at that moment and does not grow while held, so a hold there is "if anything, slightly under-credited".
 - The schedule model itself (sleep is one preset of a weekly calendar) is `src/search/availability.ts` and `availabilitySchedule.ts`. The instant answer's "Works inside my hours" filter is done by the route finder (`routeFinder.ts` `FindOptions.hours`).
 
@@ -118,20 +119,28 @@ This is different from time off. Time off ends the ascension when it starts and 
 - Where: `C3Params.stayOnCuriosity?: boolean` in `src/auto/shifts/c3.ts`, added by the same commit as `buildUp.ts` (`0059d471`). `runC3Variants(..., base)` passes it to every `runC3` call.
 - What it does: C3's step 1 normally shifts to Curiosity. With `stayOnCuriosity` and a farm already on Curiosity, C3 skips the shift and only syncs the research sale (`syncResearchSale`). The reason, from the comment: "a shift resets the farm's chickens and cash, and a player already on Curiosity has no reason to shift". A farm on any other egg shifts as usual.
 - Who sets it: only `src/search/leg.ts` `buildUpBuild()`, from `BuildUpPre.stayOnCuriosity` (true when the build-up ends on Curiosity). When it is false, leg.ts first holds for the player before C3's shift.
-- Status: AutoAutoAP's, not upstream. The default is `false`, so every fresh build (Classic, the tables, the search) still shifts exactly as before. Nothing in the code refers to an upstream PR for it, unlike the low-TE gate.
+- Status: AutoAutoAP's, not upstream. The default is `false`, so every fresh build (Classic, the tables, the search) still shifts exactly as before. Nothing in the code refers to an upstream PR for it, unlike the opening rounds (PR 717, below).
 
-### The low-TE gate: `src/auto/lowTeOpening.ts`
+### The opening switch: `src/auto/lowTeOpening.ts`
 
-Every touched line is marked `// LOW-TE GATE (temporary until Joo's PR 717 merges)`. Those lines are in `ascension.ts`, `buildUp.ts`, `lowTeOpening.ts`, `shifts/c1.ts`, `shifts/c3.ts`, `engine/types.ts`, and on the search side in `leg.ts`, `pool.ts`, `instantIntegrity.ts`, `chainSearch.ts` and the chainSearch worker and protocol.
+Since the 21 Oct 2026 merge of Joo's planner (upstream `39261255`, merge `905333b2`), every fresh build opens the same way, at any TE:
 
-- Source: Joo's low-TE opening from `wasmegg-carpet/egg` PR 717, commits `c6a8e406` ("cki cki start") and `85dd6af2` ("unlock T12 on C3"). Those commits are on the `carpet/pr717` ref and are not in this branch. The gate is a port of them, added 13 Oct 2026 (`7fb46bb9`, `44cc7f03`).
-- The gate is decided per fresh build, from that build's own start state:
-  1. the build starts below `LOW_TE_TABLE_FLOOR` (TE 120, the lowest start any deployed table covers), and
-  2. the current opening's I1 takes longer than `LOW_TE_STALL_SECONDS` (4 h, Joo's own I1 cap `I1_TIME_LIMIT_SECONDS`) to max the habs.
-- When both hold, the current opening is thrown away and the build runs Joo's rounds (`runLowTeRounds`): C1 (30 min), K1 (30 min, dropped when it buys nothing), I1 (capped at 4 h), repeated until the habs are all Chicken Universe. `MAX_OPENING_ROUNDS` = 10 is a backstop, and the last round's I1 is uncapped. After the opening, on this path only, C2 and K2 are dropped when they would buy nothing (`SKIP_WHEN_NO_PURCHASES`), and C3 unlocks Tier 12 if C1/C2 never did (`lowTeTier12Step`).
-- The path is marked on the state (`EngineState.lowTeOpening`, the number of rounds). Tests and probes can force it with `SimulationContext.lowTeOpening: 'force' | 'never'`.
-- Why below 120 only: every build at or above TE 120 runs exactly as before, so "no table cell can change (bitcheck-head.sh, 195/195)", and the instant answer and Check exactly still agree on every leg the tables price (`lowTeOpening.ts` header).
-- When PR 717 lands upstream, the plan in the comments is to take Joo's version and remove the gate. That is a simulator change, so it needs a SIM_VERSION decision (see [[Contributing and upstream sync]]).
+1. **One capped first pass** (Joo's): C1 (research, 30 min), K1 (vehicles), I1 (habs, capped at `I1_TIME_LIMIT_SECONDS` = 4 h, `shifts/i1.ts`). This is `runC1K1I1Segment` in `ascension.ts`. If the habs are maxed after it, that pass is the opening.
+2. **If not, the opening switch decides** (`openingFallback(context)`, default `DEFAULT_OPENING_FALLBACK`):
+   - `'rounds'` (the default): PR 717's rounds (`c6a8e406`, "cki cki start") continue from the first pass. More C1, K1, I1 rounds, each I1 capped at 4 h, until an I1 ends with every hab a Chicken Universe (`continueOpeningRounds`). `MAX_OPENING_ROUNDS` = 10 is a backstop, and that round's I1 is uncapped, so the opening always ends with maxed habs.
+   - `'v2'`: Joo's own fallback (`1571a70a`). The first pass is thrown away and eight two-round openings (CKI or CIK, twice, with a 30-minute or 4-hour second C1, final I1 capped at 2 days) are simulated from the empty farm. The best by hab capacity, then shipping capacity, then the earliest end of C2 wins (`compareOpenings`).
+3. Inside the opening, a visit that buys nothing is dropped (apart from the first C1). After it, C2, K2 and R1 are dropped when they would buy nothing (`SKIP_WHEN_NO_PURCHASES`, Joo's `5b7c01b2`), and a shift to the egg the farm is already on is skipped (`applyShiftIfNeeded`). This applies to every build.
+
+Other details:
+
+- Why `'rounds'` is the default, from the file's header: on one maxed-gear cell at TE 75, v2 picked an opening that reached C2 sooner but skipped C2's research, and TE 75 to 120 took 95.1 days with v2 against 83.3 with rounds. Measurements with the merged code on one test account's gear found the two close almost everywhere, neither faster in every cell (see [[Analytics and open questions]]).
+- `SimulationContext.openingFallback` overrides the default per run. Only specs and the `precompute.ts` probes (`--lowte-probe`, `--lowte-route`, `--mode rounds|v2`) set it.
+- A build whose opening needed more than one round is marked on the state: `EngineState.lowTeOpening` holds the round count (2 for a v2 opening).
+- Continue my build-up always uses the rounds when its I1 can't max the habs, whichever opening fresh builds take, because v2 restarts from an empty farm and a build-up has a farm (`buildUp.ts` header).
+- C3 unlocks Tier 12 if C1 and C2 never did, for every build (Joo's `85dd6af2`, in `shifts/c3.ts` step 1b).
+- The search side still names the opening with `// LOW-TE OPENING (auto/lowTeOpening.ts)` comments, in `leg.ts` (`integrityCheck`, `LowTeOpeningInfo`), `pool.ts`, `instantIntegrity.ts` (`lowTeOpeningNote`), `stores/chainSearch.ts` (`integrityLowTe`), `InstantRoute.vue` and the chainSearch worker and protocol.
+
+**Before 21 Oct 2026** the same file held the low-TE gate (`7fb46bb9`, `44cc7f03`, 13 Oct 2026), a port of PR 717 made before Joo merged it. It used the rounds only when a fresh build started below `LOW_TE_TABLE_FLOOR` (TE 120) and the old opening's I1, which was uncapped then, would take over 4 hours. The old opening was C1, then I1 before K1 when I1 took under an hour. C2/K2 were dropped and the Tier 12 step ran only on that path. Every build at or above TE 120 ran exactly as before, which is why the tables then were bit-identical (195 of 195). Joo's code now runs the capped first pass for every build, so the gate, its TE floor and its own Tier 12 step are gone. This changed results at every TE, so `SIM_VERSION` moved (below).
 
 Player-facing explanation: [[Build-up and low-TE accounts]].
 
@@ -194,7 +203,7 @@ What it holds, grouped by area (function names are from the store):
 
 ## The precomputed table
 
-- Built offline by `scripts/precompute.ts --generate`. Every start TE (default 100 to 489) at each of the 168 Pacific hours of the week, simulated once in `REFERENCE_WEEK` (Monday 11 Jan 2027, 00:00 Pacific; `src/search/tableBuild.ts`). The build code is shared with the page through `tableBuild.ts`.
+- Built offline by `scripts/precompute.ts --generate`. Every start TE (default 100 to 489) at each of the 168 Pacific hours of the week, simulated once in `REFERENCE_WEEK` (Monday 11 Jan 2027, midnight Pacific; `src/search/tableBuild.ts`). The build code is shared with the page through `tableBuild.ts`.
 - Why one build covers every stop: after the build (C1 to R1 plus the C3 sale variants), the rest of an ascension is waiting at the build's peak delivery rate, which is arithmetic (`precomputedLeg.ts`, "THE SPLIT").
 - File format (`precomputedTable.ts`): a uint32 header length, a JSON header, then float64 cells. Each cell holds 9 numbers: `[sales + 8 if tier 13, waitStart, saleEnd, peakELR, delivered x 5]`.
 - Served gzipped (`tableFetch.ts`). Per-account tables are named by PBKDF2-SHA256 of the id (`tableGear.ts`), so the file name does not reveal the id. `tableBracket.ts` uses the nearest tables above and below. `tablePrefetch.ts` fetches in the background.
@@ -207,7 +216,7 @@ More: [[Tables and the route finder]], [[Instant answer]].
 
 `src/search/simVersion.ts`:
 
-- `SIM_VERSION` (currently `'2026-10-13-lowte-gate'`) is **set by hand**. It names the simulator a table's cells came from. "The rule: never deploy cells built with a different engine than the page."
+- `SIM_VERSION` (currently `'2026-10-21-egg-beta2'`; `'2026-10-13-lowte-gate'` before 21 Oct 2026) is **set by hand**. It names the simulator a table's cells came from. "The rule: never deploy cells built with a different engine than the page." The 21 Oct merge of Joo's planner changed results, so it was bumped. Every deployed table carries `2026-10-13-lowte-gate`, and until it is rebuilt the instant answer shows "This instant answer comes from a table built with simulator 2026-10-13-lowte-gate, not the simulator this page runs, so its routes and dates may be a little off. Check exactly to confirm." (`InstantRoute.vue`, `data-testid="instant-sim-version"`).
 - `SIM_SOURCES = ['src/engine', 'src/auto', 'src/search/tableBuild.ts', 'src/search/precomputedLeg.ts']`. Directories are taken whole: every `.ts` file except `*.spec.ts`.
 - `SIM_SOURCE_HASH`: sha256 over each file's repo-relative path and bytes, sorted by path, computed in `src/search/simVersion.spec.ts` (`simSourceHash()`).
 - The spec fails whenever that code changes. Someone then has to decide which case it is:
@@ -216,6 +225,7 @@ More: [[Tables and the route finder]], [[Instant answer]].
 - Why not a pure content hash: "a comment or a refactor would then disown every table although no cell moved". The bitcheck script (`~/code/aaap-tools/bitcheck-head.sh`, outside the repo) is what proves cells unchanged.
 - Coverage limit: `lib/` and `src/calculations/` are not hashed. A change there that moves results "still needs a bump by hand".
 - Where the stamp goes: `precompute.ts` writes it into `meta.json` (`--generate`) and the table header (`--pack`), and `--manifest` copies it into `tables.json`. `--generate` refuses to add cells to a directory stamped with a different simulator unless `--allow-sim-change` is passed. The page compares at load (`tableSimMismatch()`) and says so on the instant answer. The stamp also goes in the CSV header and the instant record. A joined table keeps a stamp only if both parts agree (`jointSimVersion()`).
+- Board runs carry the stamp of the code that priced them (`simVersion`, sent since 13 Oct 2026). The Leaderboard labels each run with a simulator chip (`src/lib/simLabel.ts` `KNOWN_SIMS`, `SimChip.vue`), and **Show runs from older simulators** (`src/composables/useShowOlderSims.ts`, on by default, kept per browser) hides older runs when turned off. My runs always shows them. A new stamp needs one line in `KNOWN_SIMS`.
 
 ## Data flow of one Fastest request
 
@@ -259,13 +269,13 @@ Details: [[Collector]], [[Privacy and security]].
 | `src/engine/apply.ts` (`apply/`) | Upstream: applying one action to the state. |
 | `src/engine/simulate.ts` | Upstream: stepping actions and passive egg delivery through time. |
 | `src/engine/adapter.ts` | Upstream: builds `SimulationContext` and the base state from Pinia (main thread only). |
-| `src/engine/types.ts` | `EngineState`, `SimulationContext`; AutoAutoAP's `holdUntil` and `lowTeOpening` fields. |
-| `src/auto/ascension.ts` | Joo: `runUntilShift`, `runAscensionFromC3Variant`, `runContinueCurrent`, `deriveNextStartState`. |
+| `src/engine/types.ts` | `EngineState`, `SimulationContext`; AutoAutoAP's `holdUntil`, `openingFallback` and `lowTeOpening` fields; Joo's `loadoutInputs`. |
+| `src/auto/ascension.ts` | Joo: `runUntilShift`, `runAscensionFromC3Variant`, `runContinueCurrent`, `deriveNextStartState`, the opening (`runC1K1I1Segment`, `compareOpenings`); AutoAutoAP's `continueOpeningRounds` and hold calls. |
 | `src/auto/shifts/c3.ts` | Joo: C3 and its sale variants (`runC3Variants`); AutoAutoAP's `stayOnCuriosity`. |
 | `src/auto/useAscensionGenerator.ts` | Joo: Classic's plan generator (Single run). |
 | `src/auto/hold.ts` | AutoAutoAP: waits for the player's hours before an egg shift, crediting what the farm lays. |
 | `src/auto/buildUp.ts` | AutoAutoAP: Continue my build-up, the standard build from the farm in the save. |
-| `src/auto/lowTeOpening.ts` | AutoAutoAP: the low-TE gate, Joo's PR 717 rounds for builds below TE 120 that stall on I1. |
+| `src/auto/lowTeOpening.ts` | AutoAutoAP: the opening switch (`DEFAULT_OPENING_FALLBACK`: `'rounds'`, PR 717's rounds, or `'v2'`, Joo's openings) for any build whose first capped pass can't max the habs. Held the low-TE gate before 21 Oct 2026. |
 | `src/search/leg.ts` | One ascension via Joo's code path, plus the continue rule, build-up caching and the shared build to C3 (`legBuild`, `LEG_BUILD_CACHE`). |
 | `src/search/chain.ts` | Route evaluator: prefix memo, handoff, time off, milestones. |
 | `src/search/driver.ts` | Staged search (Nearby routes): resolveLast, descent, slices, count probe, other counts. |
@@ -312,6 +322,10 @@ Details: [[Collector]], [[Privacy and security]].
 | `src/lib/perfectSet.ts` | My runs' "Missing for a perfect set": the save's sets against T4 Legendary with tier-4 stones (pure). |
 | `src/lib/follow.ts`, `src/lib/followPrice.ts`, `src/stores/follow.ts` | Follow this route: the route My runs follows per goal, and its times from what is saved. |
 | `src/lib/planGoals.ts`, `src/lib/recalc.ts`, `src/lib/nowPhase.ts`, `src/lib/nowStart.ts`, `src/lib/gearMatch.ts` | My runs' Right now: the plan switch, Recalculate, Building or Producing, not on virtue yet, which set is equipped. |
+| `src/lib/planPace.ts` (`src/components/myruns/PaceBadge.vue`) | Hours ahead of or behind a plan: when the plan reaches the progress the latest save shows. One module for My runs' pills and Right now's chip, so they agree. "On schedule (within an hour)" inside `ON_SCHEDULE_HOURS` = 1. |
+| `src/lib/simLabel.ts` (`src/components/auto/SimChip.vue`), `src/composables/useShowOlderSims.ts` | The Leaderboard's simulator chip and the Show runs from older simulators toggle. |
+| `src/composables/useTabPrefs.ts` (`src/components/auto/TabsToggle.vue`) | Leaderboard and Science are optional tabs, off by default, turned on per browser in Setup (`aap.tabs`). A build with no collector never shows them. Manual Planner, Auto Planner and My runs always show. |
+| `src/lib/study.ts`, `src/composables/useStudy.ts` (`src/components/StudyBox.vue`) | "Help improve the planner": one question per browser that ticks the site's existing sharing choices for the account on screen. Nothing new is sent. The browser record (`aap.study`) holds partition hashes and ticks, no player ID or name. Shown only when a collector is set. |
 | `src/workers/chainSearch.worker.ts` | Stateful worker that prices batches of routes. |
 | `src/workers/routeFinder.worker.ts` | Worker holding a decoded table for the route finder. |
 | `src/stores/chainSearch.ts` | The run store: pool, inputs, persistence, sends. |

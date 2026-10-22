@@ -16,10 +16,11 @@ The planner runs in your browser. It keeps these in the browser's own storage on
 
 - **Your save and player ID.** The latest save is kept so the page opens quickly. Saves that a saved run or saved answer needs are kept with it (at most 30 saves or 40 MB; the oldest go first).
 - **Your plans**, the plan library and the plan you are working on.
-- **Settings**: search choices, filters, workers, the Stronger check level, which sections are folded, date style.
+- **Settings**: search choices, filters, workers, the Stronger check level, which sections are folded, date style, which of the Leaderboard and Science tabs show (`aap.tabs`), and the Leaderboard's "Show runs from older simulators" switch.
 - **Your setup, per account**: your hours, hold shifts, time off and first ascension, kept for each account under a key made from a SHA-256 hash of its player ID (`aap-setup:` and the hash), never the ID itself. Your setup says "Remembered for this account" with a **Reset to defaults** link. The plan start is never remembered, and workers and the Stronger check level stay one per browser, since they describe the computer, not the account.
 - **Saved runs and saved answers**, unfinished runs, check history, and up to 3 unsent results with their CSVs.
 - **Sharing choices, per account**: your yes to the acknowledgement, "Send my CSV too", diagnostics, "Keep sharing my checks", the Stepping away? options, a science sweep's "I understand", and your "Credit me as" name. The choices are kept under `aap-consent:` and the same kind of hash, never the player ID. Choices this browser used to keep for every account were moved once to the first account that loaded, then deleted, so a second account never inherits them.
+- **Your answer to Help improve the planner** (`aap.study`, one per browser; see below). It holds Yes, No thanks or withdrawn, when you answered, the four ticks, whether you chose a name or anonymous, and, for each account that answered, the same kind of SHA-256 hash as above with that account's yes, no, or a withdraw still to apply. No player ID and no name. The name itself is your **Credit me as** name, kept with the sharing choices above.
 - **The owner code**: a random code per account (see below).
 - **What My runs remembers**: up to 12 timezone and gear combinations seen for each account, so your own runs are still recognised after your gear changes. Filed under a scrambled form of the account, never sent. See [[My runs]].
 
@@ -37,7 +38,7 @@ This removes your saves, plans, settings, saved runs and the owner code. After t
 
 ## What is sent, and only when you press a button
 
-Nothing goes to the leaderboard until you tick the box that says you understand what is sent, then press **Share this result**, **Find and submit** or **Send it now**. Light's result has its own **Share this result** box too ([[Search nearby]]). See [[Leaderboard]] for the buttons.
+Nothing goes to the leaderboard until you tick the box that says you understand what is sent, then press **Share this result**, **Find and submit** or **Send it now**. Light's result has its own **Share this result** box too ([[Search nearby]]). See [[Leaderboard]] for the buttons. A Yes in **Help improve the planner** (below) ticks that box for you, for the account on screen, but you still press a button to send a run.
 
 Every consent box works the same way:
 
@@ -58,16 +59,38 @@ Every consent box works the same way:
 
 Sends are anonymous unless you type a name into the **Credit me as** box.
 
+### Help improve the planner
+
+Once a save is loaded, a box under the tabs, **Help improve the planner**, asks once in each browser. It only shows on a copy of the site with a leaderboard behind it. It adds nothing new to what can be sent. Its four ticks are the sharing choices above, all ticked when the box opens:
+
+- Share my runs on the leaderboard when I press a share button
+- Send my CSV with them (public)
+- Send private diagnostics with them
+- Keep sharing my checks (private, anonymous)
+
+It also asks **Credit me as** (a name) or **Stay anonymous**.
+
+- Every choice starts unticked. **Yes, help improve it** stays off until you tick at least one (the box says "Tick at least one to say yes, or press No thanks."). Yes turns on the choices you ticked, and your credit, for the account on screen only. Anything you leave unticked stays off, and you can turn it on later in Setup.
+- After Yes, the box doesn't come back in this browser, also after a reload or in a new tab. Another account loaded later gets a one-line strip instead: "Use the same choices for this account?", with **Yes, for this account** and **Not this account**. Nothing is set for that account until you press one.
+- **No thanks** changes nothing and is not asked again in this browser.
+- Nothing goes until you press a button, except the checks you agreed to keep sharing.
+- Change or withdraw it in Setup › Help improve the planner. Withdrawing stops what is sent from then on. It turns off sharing for every account in this browser that said yes in the box (the account on screen at once, the others the next time they load). An account that agreed under a share button keeps that choice. What was already sent stays. The CSV choice is left as it is (with sharing off, no CSV can go).
+
+The answer is kept in `aap.study` (see "What stays in your browser" above).
+
 ### What a leaderboard row contains
 
 - **The plan:** the route and its times, the days each leg takes, your starting TE and target (or deadline).
 - **When:** your start and end times and your time zone.
+- **Your hours and time off:** the hours window the run was planned around (or "any time"), whether shifts were held, and the time-off dates it was priced with.
 - **What it was simulated with:** your artifacts, stones and research that the plan uses.
 - **The search:** its settings, how long it ran, and on what kind of computer (cores, workers, minutes).
 - **How it was found:** the level that found it (Light, Fast, Exact, Very high or Exhaustive). A Light row also says whether it was priced ascending at once and where its route came from (the instant answer, your earlier routes, or one TE lower).
 - **Who:** the name you chose to be credited as, if any, and the scrambled owner code (never shown).
 
-Names and notes you type are public, so keep them free of anything personal. The time zone, start time and inventory can also point to one account if someone knows that account well.
+The Leaderboard shows most of this. Some fields, such as the time-off dates and each egg's TE, are not listed on the page, but they are in the public row data anyone can download, and time off is also in the CSV. See "What a public row shows" on [[Leaderboard]].
+
+Names and notes you type are public, so keep them free of anything personal. The time zone, start time, hours, time off and inventory can also point to one account if someone knows that account well.
 
 ### Calendar reminders
 

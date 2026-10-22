@@ -2,7 +2,23 @@
 
 What changed on the planner at <https://egg.williamstest.fyi/>, newest first, with the tab names as they were at the time.
 
-Dates and times are Mountain time (MDT). Each heading is when the update went live on the site. The four numbered releases are the bigger updates from 15 Oct 2026 on. Smaller updates before them are listed by date.
+Dates and times are Mountain time (MDT). Each dated heading is when the update went live on the site. The numbered releases are the bigger updates from 15 Oct 2026 on. Smaller updates before them are listed by date.
+
+## Release 5
+
+Status: live on egg-beta, coming to the main site.
+
+Tabs: Manual Planner, Auto Planner (Single run, Fastest to 490 TE, Highest TE by a date, My runs), My runs, and Leaderboard/Science if turned on.
+
+> New: Joo's latest planner (artifacts and stones per ascension, fewer empty shifts); hours ahead or behind on My runs; simulator labels on the Leaderboard; turn on Leaderboard and Science in Setup
+
+- **Joo's latest planner.** The simulator behind the Auto Planner now runs Joo's newest Auto Planner code. Shifts that would buy nothing are dropped. When a build's first pass can't fill its habs, it takes more opening rounds at any TE (the old rule that only did this below TE 120 is gone). Finish times can change, most for builds that can't fill their habs early, so runs are now stamped with the new simulator.
+- **Artifacts and stones per ascension.** Single run has an **Artifacts & Stones** section (Joo's editor): pick the earnings set, the delivery set and the stones to plan with instead of what your save holds, and change them for one ascension or for later ones too.
+- **Hours ahead or behind.** My runs says how your latest save compares with your plan: "On schedule (within an hour)" or "5 hours behind, as of 3:42 pm", marked "(estimate)" for an unchecked instant answer, and rougher (leg by leg) when the plan didn't keep each shift's TE. It is on Right now and on every saved run and saved answer. See [[My runs]].
+- **Simulator labels.** Each finish on the Leaderboard, and in Insights' runs table and top plans, carries a chip saying which simulator priced it ("sim: current", "older simulator", "sim: unknown (before Oct 13)"). **Show runs from older simulators** is on to start with; turn it off to see only runs from this simulator. See [[Leaderboard]].
+- **Leaderboard and Science are optional.** Both tabs are off until you tick them in Setup › How the site shows things. Links to them still open them for that visit. My runs always shows.
+- **Help improve the planner.** A box under the tabs asks once in each browser whether to turn on the site's sharing choices for the account on screen, with a name or anonymous. Change or withdraw it in Setup. See [[Privacy and security]].
+- **Wait for TE fixes.** On the Manual Planner, the TE count is held between 1 and 98 minus the egg's current TE, and a wait that would take over a year at the farm's current rate is refused. Bulk Wait for TE says why Apply is greyed out.
 
 ## Release 4: 19 Oct 2026, 6:37 pm
 

@@ -20,8 +20,8 @@ The searches use the same split in another way since release 4: a worker keeps t
 | Thing | Value | Where |
 |---|---|---|
 | Key 1: start TE | one row per whole TE. Generator default `TABLE_FROM = 100` to `TABLE_TO = 489`. Deployed tables start at 120 (or at the account's TE for own tables). | `scripts/precompute.ts` |
-| Key 2: start hour | `WEEK_HOURS = 168` Pacific hours, hour 0 = Monday 00:00 Pacific | `precomputedLeg.ts` `pacificHourOfWeek` |
-| Reference week | `REFERENCE_WEEK` = Monday 11 January 2027, 00:00 Pacific. Clear of daylight-saving changes for the three weeks a 3-sale build can take from its last hour. `--generate` refuses to run if hour 0 of it is not Monday 00:00 Pacific. | `src/search/tableBuild.ts` |
+| Key 2: start hour | `WEEK_HOURS = 168` Pacific hours, hour 0 = Monday 12:00 am (midnight) Pacific | `precomputedLeg.ts` `pacificHourOfWeek` |
+| Reference week | `REFERENCE_WEEK` = Monday 11 January 2027, 12:00 am (midnight) Pacific. Clear of daylight-saving changes for the three weeks a 3-sale build can take from its last hour. `--generate` refuses to run if hour 0 of it is not Monday midnight Pacific. | `src/search/tableBuild.ts` |
 | Builds per cell | every C3 variant that is not impossible: 1 to 3 sale weeks (`runC3Variants(..., 3, skipTier13)`), tier-13 attempts skipped below `TIER_13_MIN_STARTING_TE = 190` | `tableBuild.ts` `buildAt`, `src/search/leg.ts` |
 | Stored per build | `BuildParams`: `sales`, `tier13`, `waitStart`, `saleEnd`, `peakELR`, `delivered[5]` (in `EGG_ORDER`: curiosity, kindness, integrity, resilience, humility) | `precomputedLeg.ts` |
 
@@ -193,7 +193,9 @@ The finder can prune a route that a later, better-aligned start would have made 
 | over `INTEGRITY_WARN_SECONDS` (3600 s) | routes shown, amber note. On the maxed or gear table it adds that the instant answer's dates may leave the wait out. |
 | over `INTEGRITY_BLOCK_SECONDS` (7 days) | no routes, Clothed TE advice against `CTE_CLEARS = 225` |
 
-`lowTeOpeningNote` covers the low-TE gate, which is temporary until Joo's PR 717 merges. The tables were built with the standard opening only. Every build at or above TE 120 runs exactly as before (`src/auto/lowTeOpening.ts`, citing a 195/195 bit-check). An account whose fresh build takes the low-TE opening is told its low-TE dates are rough.
+`lowTeOpeningNote` covers the opening rounds. Since 21 Oct 2026 every fresh build starts with one C1, K1, I1 pass (I1 capped at 4 h), and a build whose pass can't max the habs takes more rounds, at any TE (`src/auto/lowTeOpening.ts`, the opening switch; see [[Architecture]]). The store measures this with the same integrity check (`integrityCheck` in `src/search/leg.ts`, `LowTeOpeningInfo`: rounds and how long until the habs are maxed). When the account's fresh build needs more than one round, the note says so and that the instant answer's dates for those ascensions are rough; Check exactly prices the rounds. With the rounds, the first Integrity shift is not a stall, so the wait measured is 0 unless the opening ran into its backstop (round `MAX_OPENING_ROUNDS` = 10, whose I1 is uncapped).
+
+Tables stamped `2026-10-13-lowte-gate` come from the simulator before 21 Oct 2026. Its low-TE gate used the rounds only below TE 120, the lowest start those tables cover, so none of their cells take the rounds. A table rebuilt with the current simulator can: a weak-gear cell whose first pass can't max the habs now takes the rounds.
 
 ## 11. The generator CLI (`scripts/precompute.ts`)
 
@@ -229,12 +231,12 @@ Gotcha from the maintainer's notes: `meta.json` keeps the last run's `from`/`to`
 
 **The guard.** `src/search/simVersion.spec.ts` hashes `SIM_SOURCES` (`src/engine`, `src/auto`, `tableBuild.ts`, `precomputedLeg.ts`; every `.ts` except specs) and compares the hash with `SIM_SOURCE_HASH`. When it fails, someone decides which case it is (`simVersion.ts`):
 
-- **Results changed:** bump `SIM_VERSION` (now `2026-10-13-lowte-gate`). Then regenerate the tables, or restamp them after a bit-check shows they are identical, and update the hash.
+- **Results changed:** bump `SIM_VERSION` (now `2026-10-21-egg-beta2`; `2026-10-13-lowte-gate` from 13 to 21 Oct 2026). Then regenerate the tables, or restamp them after a bit-check shows they are identical, and update the hash.
 - **Results unchanged** (bit-check all identical): update `SIM_SOURCE_HASH` only.
 
 Not everything a cell touches (`lib/`, `calculations/`) is hashed, so a change there needs a manual bump.
 
-**When it runs.** By hand, after a simulator change or a merge. Cells made on another machine are also checked before packing. The maintainer's `bitcheck-head.sh` (outside the repo) runs `--verify-cells --hours 0,40,128` at five TEs on each deployed table with a CLI build of the commit under test, at `nice 15`. Measured in the maintainer's notes: about 6 s a cell on a Mac (11 Oct). The last full bit-check was on 13 Oct 2026 at 6:44 pm, on the merged low-TE build: 13 tables × 15 cells, 195 of 195 identical. (An earlier one on 11 Oct also came out 195 of 195.)
+**When it runs.** By hand, after a simulator change or a merge. Cells made on another machine are also checked before packing. The maintainer's `bitcheck-head.sh` (outside the repo) runs `--verify-cells --hours 0,40,128` at five TEs on each deployed table with a CLI build of the commit under test, at `nice 15`. Measured in the maintainer's notes: about 6 s a cell on a Mac (11 Oct). The last full bit-check was on 13 Oct 2026 at 6:44 pm, on the merged low-TE build: 13 tables × 15 cells, 195 of 195 identical. (An earlier one on 11 Oct also came out 195 of 195.) That check covers `2026-10-13-lowte-gate`. The 21 Oct merge of Joo's planner changed results, so `SIM_VERSION` was bumped to `2026-10-21-egg-beta2` without a bit-check. Every deployed table still carries the old stamp, and the instant answer says it was "built with simulator 2026-10-13-lowte-gate" until the tables are rebuilt.
 
 ## 13. Cost model
 

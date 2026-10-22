@@ -2,10 +2,11 @@ My runs shows where you are now, from your save and the answers already worked o
 
 ## Where it is
 
-- **My runs** is a top tab, between [[Leaderboard]] and Science. Its address is `#/myruns`.
+- **My runs** is a top tab, and it always shows. It comes after Manual Planner and Auto Planner (and after [[Leaderboard]], when that tab is turned on in Setup). Its address is `#/myruns`.
 - The same page is also the fourth button in the Auto Planner's row, after Single run, Fastest to 490 TE and Highest TE by a date.
 - Old links to the Leaderboard's "My plans" view land here. My plans only listed one target's runs, so a tester who sent an Egg Day answer found nothing there.
-- A copy of the planner with no leaderboard behind it has no My runs tab.
+- A copy of the planner with no leaderboard behind it still has My runs. It says "This build of the site has no leaderboard, so your runs stay on this computer and nothing is sent anywhere."
+- The floating **Setup** button is on this page too, as on the Auto Planner.
 
 **Nothing is calculated on this page.** It runs no instant answer, no Check exactly and no search. It reads your save and the answers this browser (or the board) already holds. The buttons open the screen that does the work, set up, and you press Find there. **Recalculate** and **Price it ›** open the screen and run Check exactly there for you. Your setup is the floating button in the corner.
 
@@ -43,7 +44,7 @@ The card shows:
 
 - **The egg** you are on, with its picture, which ascension of the plan you are in, and your TE so far.
 - **Building or Producing**, a badge on the egg's line, with your laying rate under it (see below).
-- **On track or not.** When the plan came from an older save, a chip compares your save with where the plan expected you: "On plan" (within half an hour), "5 h ahead of plan", or "Behind by 5 h" with **Check again ›**. On the save it was made from, it says "Made from this save". If it can't tell (for example the plan was kept without its timeline), it says why.
+- **Hours ahead or behind.** A chip compares your loaded save with where the plan expected you to be (see "Hours ahead or behind" below). For example "On schedule (within an hour)" or "5 hours behind, as of 3:42 pm". When you are behind, Next step adds the same words with **Check again ›**.
 - **Next step**, for example "Shift to Humility today at 4:00 pm (in 1 h 20 m), then Kindness tomorrow at 9:15 am", with **Add to calendar**.
 - **Recalculate** (see below).
 - **Gear** (see below).
@@ -63,9 +64,29 @@ It reads that from the plan's timeline. A plan kept without its timeline goes by
 
 Under the badge is your laying rate per hour. When you wear the set for that phase, it is your save's own rate ("· from your save"). When you are Producing without the production set on, or wear a mix, it is the plan's top rate for this ascension ("· projected"). The badge only shows on a virtue farm.
 
+### Hours ahead or behind
+
+Right now's chip and the pill on each saved run and saved answer (under Your runs) use the same words, so they never disagree.
+
+**How it is worked out.** Your progress is the TE on each egg (pending TE counted), plus how far the egg you are laying has got to its next TE. The planner finds when the plan reaches that progress and compares it with your save's time. The plan's line goes shift by shift when the plan kept each shift's TE. Otherwise it goes leg by leg, which is rougher.
+
+**What it says:**
+
+- **On schedule (within an hour)**, or **5 hours ahead** / **5 hours behind**. From 48 hours on it counts in days ("3 days behind").
+- **, as of 3:42 pm**: the time of your save (with the date, such as "as of Oct 20 at 3:42 pm", when it isn't today).
+- **(estimate)** after the words when the plan is the instant answer and Check exactly hasn't priced it.
+- **Made from your latest save** when the plan came from the save you have loaded (within 10 minutes), so there is nothing to compare yet.
+- **Your loaded save is older than this plan**: load your latest save to compare.
+- **Done: you reached 490** (or your target) when the save is already there.
+- **Can't tell: saved without its timeline**, or **Can't tell: saved without each egg's TE**, for plans kept without them.
+
+Tap the pill for one line of detail, for example "Plan expected 245.3 TE by 3:42 pm; you had 244.1. Plan: ascension 3 of 5 by now · you: stop 2 of 5 reached." A leg-by-leg comparison adds "Rough: compared leg by leg." Every detail line ends: "A plan is a forecast: an hour or two either way is normal. Most accurate right after a shift."
+
+A saved run or answer that isn't the route you follow for its goal shows its pill greyed, marked "not the route you follow". The pills on saved runs and answers are worked out only while that part of the list is open.
+
 ### Recalculate
 
-**Recalculate** opens the goal's screen (Fastest, or By a date on Egg Day or your date) with your save and runs Check exactly there. If your save is 6 hours old or more, it loads a fresh one first. My runs itself still works nothing out. The check doesn't run while a search is going.
+**Recalculate** opens the goal's screen (Fastest to 490 TE, or Highest TE by a date on Egg Day or your date) with your save and runs Check exactly there. If your save is 6 hours old or more, it loads a fresh one first. My runs itself still works nothing out. The check doesn't run while a search is going.
 
 ### Following a route of your own
 
@@ -96,7 +117,7 @@ Your pick is kept in this browser, per account and per goal. It is filed under a
 
 ### Not on virtue yet
 
-When your save has no virtue farm yet, there is nothing to do on a farm, so the card shows no Next step, events, calendar or Recalculate. It says **Not on virtue yet** and leads with **When should I start? ›**, which opens Science › When should I start? for this save (on the plan's route when there is one). It prices a route from every hour of the next week.
+When your save has no virtue farm yet, there is nothing to do on a farm, so the card shows no Next step, events, calendar or Recalculate. It says **Not on virtue yet** and leads with **When should I start? ›**, which opens Science › When should I start? for this save (on the plan's route when there is one). It prices a route from every hour of the next week. The button opens the Science tab for this visit even when that tab is turned off in Setup.
 
 Above the button, each goal's saved plan gives one line, for example "If you start Oct 30 at 6:00 pm: 490 on Nov 20 at 3:00 am (Race to 490, Check exactly)", or "Egg Day 2027: no start time is priced yet". The route line reads "If you start then: Following …". With nothing priced at all, it says so.
 
@@ -239,8 +260,8 @@ Light is not a search (it prices the instant answer's own routes), so it does no
 
 ### All my runs
 
-- **Your runs on the board.** Every run of yours on the [[Leaderboard]], of every kind and target.
-- **Saved on this computer.** The saved runs from Fastest and the saved answers from Highest TE by a date. **Open** puts one back on its screen.
+- **Your runs on the board.** Every run of yours on the [[Leaderboard]], of every kind and target. The Leaderboard's "Show runs from older simulators" switch doesn't apply here: My runs always lists them all.
+- **Saved on this computer.** The saved runs from Fastest and the saved answers from Highest TE by a date. **Open** puts one back on its screen. Each has an hours ahead or behind pill (see "Hours ahead or behind" above).
 - **Not sent yet.** Finished results this browser kept because they never reached the board, each with **Send it now**.
 
 Each part is open when it has something in it and folded when it is empty.

@@ -89,7 +89,7 @@ What the repo itself shows (`README.md`, `git branch`, merge history):
 - The site is built from the **`ascension-chain-search`** branch (`README.md`: "this README covers the site on the `ascension-chain-search` branch").
 - The **`precompute`** branch held the instant answer and `PRECOMPUTE.md`. It has since been merged into `ascension-chain-search`.
 - Work happens on short-lived topic branches (`lowte-gate`, `buildup`, `prestige-by`, `spec-words`, `spec-ui`, ...) that are merged back with `Merge branch '<topic>' into ascension-chain-search`. Several of these are checked out as git worktrees under `.claude/worktrees/` in the maintainer's clone.
-- Upstream syncs come in as merge commits, for example `283ffa8c` (upstream's `ascension-planner` branch, to take Joo's ELR/earnings-set fix) and `2be051c8` "Merge upstream's automatic data updates ... up to d06c7e05; not Joo's d29a440a lookahead".
+- Upstream syncs come in as merge commits, for example `283ffa8c` (upstream's `ascension-planner` branch, to take Joo's ELR/earnings-set fix), `2be051c8` "Merge upstream's automatic data updates ... up to d06c7e05; not Joo's d29a440a lookahead", and `905333b2` (21 Oct 2026) "Merge upstream/ascension-planner (Joo, 39261255) into egg-beta2: planner and engine, not the Chain Finder or Table Builder". Release candidates are put together on an integration branch (`egg-beta2-int`) that merges the topic branches before they go to `ascension-chain-search`.
 
 There is no written branch policy beyond this.
 
@@ -104,7 +104,7 @@ There is no written branch policy beyond this.
 | `src/stores/autoPlanner.ts`, `src/stores/initialState.ts`, `src/calculations/`, `src/lib/`, most of `src/components/` | Joo / upstream | Classic, the manual planner, the game formulas. |
 | `lib/`, `ui/`, other `wasmegg/*` tools, generated game data | Carpet's tree | Upstream's GitHub Actions commit data updates (events, contracts, loot). |
 
-Ours alone: `src/search/`, `src/stores/chainSearch.ts`, `src/stores/stronger.ts`, `src/workers/chainSearch.*`, `src/workers/routeFinder.*`, `src/explorer/`, `src/watch/`, `collector/`, `scripts/precompute.ts`, `scripts/fastsearch.ts`, `scripts/siteRun.ts`, `scripts/node-*.ts`, `vite.search.config.ts`, `release.ts`.
+AutoAutoAP's alone: `src/search/`, `src/stores/chainSearch.ts`, `src/stores/stronger.ts`, `src/workers/chainSearch.*`, `src/workers/routeFinder.*`, `src/explorer/`, `src/watch/`, `collector/`, `scripts/precompute.ts`, `scripts/fastsearch.ts`, `scripts/siteRun.ts`, `scripts/node-*.ts`, `vite.search.config.ts`, `release.ts`.
 
 ### AutoAutoAP's commits to `src/auto` and `src/engine`
 
@@ -112,8 +112,9 @@ From `git log --stat -- src/auto src/engine`, excluding Joo's and Carpet's own c
 
 | Commit | Date | Files | Change |
 |---|---|---|---|
+| `905333b2` (merge) | 21 Oct 2026 | 41 files in `src/auto` and `engine/types.ts` (Joo's side plus the conflict resolutions; AutoAutoAP's edits are in `ascension.ts`, `buildUp.ts`, `lowTeOpening.ts`, `useAscensionGenerator.ts` and the specs) | Joo's planner up to `39261255`. Conflicts resolved in favour of his structure, with AutoAutoAP's holds, silo cap and continue ELR set put back on top. The low-TE gate became the opening switch (`DEFAULT_OPENING_FALLBACK = 'rounds'`, `continueOpeningRounds`). `SIM_VERSION` bumped to `2026-10-21-egg-beta2`. |
 | `44cc7f03` | 13 Oct 2026 | `lowTeOpening.save.spec.ts`, `lowTeOpening.spec.ts` | Specs only: the low-TE gate on a real save, and its integrity measurement. |
-| `7fb46bb9` | 13 Oct 2026 | `ascension.ts`, `buildUp.ts`, `lowTeOpening.ts` (new), `shifts/c1.ts`, `shifts/c3.ts`, `engine/types.ts`, `buildUp.lowTe.spec.ts` | The low-TE gate: Joo's PR 717 C1/K1/I1 rounds, only for builds below TE 120 whose I1 stalls past 4 h. |
+| `7fb46bb9` | 13 Oct 2026 | `ascension.ts`, `buildUp.ts`, `lowTeOpening.ts` (new), `shifts/c1.ts`, `shifts/c3.ts`, `engine/types.ts`, `buildUp.lowTe.spec.ts` | The low-TE gate: Joo's PR 717 C1/K1/I1 rounds, only for builds below TE 120 whose I1 stalls past 4 h. Replaced by the opening switch in `905333b2`. |
 | `0059d471` | 10 Oct 2026 | `buildUp.ts` (new), `shifts/c3.ts`, `shifts/helpers/actionHelpers.ts`, `buildUp.spec.ts` | Continue my build-up, and `C3Params.stayOnCuriosity`. |
 | `d36cdbe5` | 9 Oct 2026 | `useAscensionGenerator.ts` | First ascension follows Classic: `auto` / `continue` / `fresh` replaces `forceContinue`; Classic keeps the pick when regenerating. |
 | `cf5aca19` | 5 Oct 2026 | `hold.ts` (new), `ascension.ts`, `engine/types.ts`, `hold.spec.ts` | Optional hold for the player's hours before each egg shift (`SimulationContext.holdUntil`), crediting what the farm lays. |
@@ -126,17 +127,15 @@ From `git log --stat -- src/auto src/engine`, excluding Joo's and Carpet's own c
 | `0527db42` | 10 Sep 2026 | `useAscensionGenerator.ts` | Classic's continue variant is scored on `getOptimalELRSet`, not the equipped set. The README calls this a "do not skip" change. |
 | `5e931fad` | 16 Jun 2026 | `engine/types.ts` | Carpet: a type import fix after a lib update (upstream, listed for completeness). |
 
-The upstream files AutoAutoAP touches are `ascension.ts`, `shifts/c1.ts`, `shifts/c3.ts`, `shifts/helpers/actionHelpers.ts`, `useAscensionGenerator.ts`, `export.ts`, `engine/compute.ts` and `engine/types.ts`. Expect merge conflicts there. Every low-TE edit is marked `// LOW-TE GATE (temporary until Joo's PR 717 merges)`, so `grep -rn "LOW-TE GATE" src` lists them all.
+The upstream files AutoAutoAP touches are `ascension.ts`, `shifts/c1.ts`, `shifts/c3.ts`, `shifts/helpers/actionHelpers.ts`, `useAscensionGenerator.ts`, `export.ts`, `engine/compute.ts` and `engine/types.ts`. Expect merge conflicts there; the 21 Oct merge had 20. Outside `src/auto`, `src/lib/artifacts/virtue.ts` carries AutoAutoAP's ELR structure cache (`2bc85621`, and `64f09e7d` for Joo's loadout-input pools), which is not covered by the simulator hash. The search side marks its use of the opening with `// LOW-TE OPENING (auto/lowTeOpening.ts)`, so `grep -rn "LOW-TE OPENING" src` lists those lines. The old `// LOW-TE GATE` markers are gone.
 
-### Upstream work not in the AutoAutoAP branch (as of the local refs)
+### Upstream work and the AutoAutoAP branch (as of the local refs)
 
-Based on the last fetched refs, not a live check:
+Based on the last fetched refs (21 Oct 2026), not a live check:
 
-- `carpet/pr717`: `c6a8e406` "test out the cki cki start for AAP", `892e5f63`, `85dd6af2` "unlock T12 on C3". We carry a gated port of these (`lowTeOpening.ts`).
-- `upstream/main` (last commit 13 Oct 2026) has ascension-planner commits not yet merged:
-  - `d29a440a` "add AAP code to do lookaheads for earnings optimizations on c2 and c3". Explicitly left out in `2be051c8` and `4c8c3e48` ("not Joo's d29a440a lookahead"). It is left out on purpose: it changes results for every account below TE 340, and so every table built from the simulator. It waits for Joo's PR 717 to merge, then one full merge and a full table rebuild.
-  - `44195ebc`, `957f9d99` "remove casts" (touch `ascension.ts`, `c3.ts`, `advanceTime.ts`, `ShiftSummary.vue`).
-  - `dd3f0f97`, which looks like a rebased copy of `fc826760` (the ELR/earnings fix already merged).
+- `upstream/ascension-planner` at `39261255` is merged (`905333b2`). That brought in Joo's own merge of PR 717 (`c6a8e406` "test out the cki cki start for AAP", `892e5f63`, `85dd6af2` "unlock T12 on C3"), his v2 low-TE opening (`1571a70a`), the C2 and C3 earnings lookaheads (`d29a440a`, left out of earlier syncs until then), empty-shift dropping (`5b7c01b2`), the artifacts-and-stones editor (`2da01de4`), the wasted-H2 fix (`78ec357a`) and the "remove casts" commits (`44195ebc`, `957f9d99`).
+- `upstream/main` at `934d0dc2` (data updates: loot, events, donors) is merged in `8fd474e0`. It touched no file in this app.
+- Left out on purpose: Joo's Chain Finder and Table Builder tabs, with their workers, stores and `scripts/buildTable.ts`, and his `980d31e1` wait after the last TE, which only the Chain Finder used. "Delay this prestige" covers the same idea on this site. `src/auto/startingTE.ts` and `src/buildTable/cell.ts` and `maxedAccount.ts` came in unused; the last two are kept because one of Joo's `ascension.spec.ts` tests builds its state with them.
 
 ## Merging upstream safely
 
@@ -144,16 +143,23 @@ The guard and the specs below are in the repo. The order is a **suggestion** bui
 
 1. **Fetch and look first.** For example, run `git log --stat HEAD..upstream/main -- wasmegg/ascension-planner/src/auto wasmegg/ascension-planner/src/engine`. Data-only commits (events, contracts, loot) have been merged on their own before (`2be051c8`).
 2. **Merge into a topic branch**, not `ascension-chain-search` directly (this matches the history).
-3. **Resolve conflicts against AutoAutoAP's hooks.** Keep the `holdForPlayer` calls (`ascension.ts`), the `stayOnCuriosity` branch in C3's step 1, and the LOW-TE GATE blocks. If upstream now contains PR 717, the gate's own comment says it is "temporary until Joo's PR 717 merges": take Joo's version and remove `lowTeOpening.ts` and the marked blocks. That is a results change (step 5).
+3. **Resolve conflicts against AutoAutoAP's hooks.** The 21 Oct merge kept these on top of Joo's code, and a later merge should check each survives:
+   - the `holdForPlayer` calls in `ascension.ts` (`continueOpening`, `runUntilShift`, `runAscension`, `runContinueCurrent`), with the hold dropped when its shift is dropped;
+   - the opening switch: the `openingFallback(context) === 'rounds'` line in `runC1K1I1Segment` and `continueOpeningRounds`, which `buildUp.ts` also calls;
+   - the `stayOnCuriosity` branch in C3's step 1;
+   - the catch-up capped at the silos (`c4f48b52`);
+   - Continue scored on the best ELR set, applied after Joo's `makeContinueState` in `useAscensionGenerator.ts`;
+   - the ELR structure cache in `src/lib/artifacts/virtue.ts`.
    - Check for both copies surviving. In `283ffa8c` git auto-merged `c1.ts` "without a conflict and kept BOTH implementations".
 4. **Run the full suite:** `pnpm test`, `pnpm lint`, `pnpm build` (type check included).
 5. **The SIM hash guard** (`src/search/simVersion.spec.ts`) will fail if anything in `src/engine`, `src/auto`, `src/search/tableBuild.ts` or `src/search/precomputedLeg.ts` changed. Decide which case it is (`src/search/simVersion.ts`):
-   - **Results changed** (any table cell can move): bump `SIM_VERSION` (a date and a word, like `2026-10-13-lowte-gate`) and update `SIM_SOURCE_HASH`. The tables need regenerating, or restamping after a bitcheck shows them identical.
+   - **Results changed** (any table cell can move): bump `SIM_VERSION` (a date and a word, like `2026-10-21-egg-beta2`) and update `SIM_SOURCE_HASH`. The tables need regenerating, or restamping after a bitcheck shows them identical.
    - **Refactor or comment only**, with the bitcheck identical: paste the new hash into `SIM_SOURCE_HASH` only.
    - Not covered by the hash: `lib/` and `src/calculations/`. An upstream change there that moves results "still needs a bump by hand".
 6. **Consistency checks that exist:**
-   - `src/auto/lowTeOpening.save.spec.ts`: the full simulator on a real save. At TE 200, 300 and 400 it pins the numbers the code gave before the gate (from build `c97f2423`), so any drift above the cutoff fails. It reads a private save (`LOWTE_SAVE` env var) and is **skipped when the save is absent**, so a plain `pnpm test` on a fresh clone does not run it.
-   - `src/auto/buildUp.lowTe.spec.ts`, `buildUp.spec.ts`, `hold.spec.ts`, `lowTeOpening.spec.ts`: AutoAutoAP's hooks.
+   - `src/auto/lowTeOpening.save.spec.ts`: the opening switch on a real save, the full simulator end to end. From TE 75, 93 and 105 it checks that both `rounds` and `v2` reach the goal, that the rounds keep the player's hours, and that the integrity check measures the rounds. At TE 200, 300 and 400, where the first pass maxes the habs, it pins the merged simulator's numbers (`PINNED`), with what the code before the merge gave kept beside them (`BEFORE_EGG_BETA2`). It reads a private save (`LOWTE_SAVE` env var) and runs only with `AAP_SLOW_SPECS=1`, so a plain `pnpm test` does not run it. It is the only spec that exercises Joo's v2 openings on a real account.
+   - `src/auto/buildUp.lowTe.spec.ts` (the rounds at any TE), `buildUp.spec.ts`, `hold.spec.ts`, `lowTeOpening.spec.ts` (the switch's default and override): AutoAutoAP's hooks.
+   - Other slow specs behind `AAP_SLOW_SPECS=1`: `leg.shareBuild.save.spec.ts`, `workerBackup.spec.ts`, and one of Joo's `shifts/c2.spec.ts` tests (it timed out on slower machines).
    - `src/auto/shifts/c1.spec.ts`, `k3.spec.ts`, `te-wait.spec.ts`: Joo's shift specs.
    - `src/search/precomputedLeg.spec.ts`: `sweepTails` against `tailTo` on random builds. `src/search/chain*.spec.ts`: the evaluator (handoff, holds, hours, time off, first leg).
    - `scripts/precompute.ts --verify`, `--verify-continue`, `--verify-table`, `--verify-cells` and `--route ... --check --brute`: table against simulator. These are heavy; run them on a machine set aside for it.

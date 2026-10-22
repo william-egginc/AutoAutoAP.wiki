@@ -4,6 +4,10 @@ The Leaderboard tab is the route leaderboard: who reaches a TE first, who gets h
 
 The tab was called Compare until mid-October 2026. Its address is still `#/compare`, and `#/leaderboard` works too. Your own runs now have a tab of their own, [[My runs]].
 
+## Turning the tab on
+
+The Leaderboard tab is off to start with. Turn it on in Setup › How the site shows things › **Show the Leaderboard tab** (Setup is the floating button on the Auto Planner and My runs). The choice is kept in this browser. A link to the Leaderboard still opens it, for that visit only, without changing the setting. A copy of the site with no leaderboard behind it never shows the tab.
+
 Nothing reaches the board unless you tick the acknowledgement and press a send button. For what is sent and kept, see [[Privacy and security]].
 
 ## The views
@@ -29,6 +33,33 @@ In the race your own line carries a green **you** tag. That comes from a private
 
 If your best plan was sent anonymously, the race shows a line only you can see: where you would place if you added a name.
 
+## Which simulator priced a run
+
+Every run carries a stamp of the simulator that priced it (runs sent before Oct 13, 2026 carry none). Finish times from two simulators don't compare exactly, so each finish and TE on the board, and the runs table and top plans in Insights, have a small chip:
+
+- **sim: current**: priced by the simulator this site runs.
+- **older simulator** (or **newer simulator**): another stamp, placed by its date.
+- **sim: unknown (before Oct 13)**: no stamp.
+- **other simulator**: a stamp with no date the page can read.
+
+Hover the chip, or tap it on a phone, to see the stamp itself.
+
+**Show runs from older simulators**, above the views, is on to start with. Turn it off to keep only runs priced by this site's own simulator, on every view including Insights. A line then says how many were hidden, for example "12 runs from older simulators are hidden". The choice is kept in this browser. [[My runs]] always lists all of your own runs, whatever this switch says.
+
+## What a public row shows
+
+Each column and detail below comes from what the run sent:
+
+- **On the board:** the name (or anonymous), the route, when it finishes (or the TE by the date and the time to spare), the starting TE, the simulator chip, and **Schedule**: the hours window the run was planned around (days and hours; hover for the full text with its timezone), or "any time".
+- **In the run's details:** the plan start and length, starting and target TE, the artifacts (earnings and delivery sets) and stones, whether shifts were held, what the first ascension did, the level that found it, what was searched, routes priced, runners-up, re-checks, the note, and the CSV link.
+
+Some fields are sent with the run but not listed on the page:
+
+- **Time-off dates.** The board doesn't list them. It only uses whether a run had time off: Egg Day and By a date have a **Time off** filter (with or without time off), Insights leaves runs with time off out unless you include them, and a run with time off never replaces one without.
+- Others, such as each egg's TE, the epic research and colleggtibles summary, the save's age, and the computer's cores and workers, feed Insights' charts or aren't displayed at all.
+
+All of these are still in the public row data the board downloads (anyone can read every public row), and time off is also written in the CSV's header. So treat everything in a row as public.
+
 ## Compare finish dates, not total days
 
 A plan's length counts from its own start. Run the same plan a day later and it is a day shorter. A board sorted by length rewards whoever sent most recently, so the race ranks by **finish date**.
@@ -50,7 +81,9 @@ Every search screen has the same send box.
 
 A result says which hours and time off it was priced with, for example "Priced with your hours 9 am to 11 pm on Mon–Fri, time off Oct 20–22" or "Priced with any hour, no time off". It names the run's own settings, not Your setup as it is now, which may have changed since.
 
-1. **Tick the acknowledgement.** It lists what goes: the route, its dates and target (or deadline), your artifact inventory, timezone, local plan start, and the random code this browser keeps for the account. Not your player ID. On Fastest it also sends your best three plans already on the board, re-priced from this save.
+1. **Tick the acknowledgement.** It lists what goes: the route, its dates and target (or deadline), your artifact inventory, timezone, local plan start, and the random code this browser keeps for the account. Not your player ID. On Fastest it also sends your best three plans already on the board, re-priced from this save. The row also carries the hours window and time-off dates the run was priced with (see "What a public row shows").
+
+If you said yes in the **Help improve the planner** box (see [[Getting started]]), its ticks are these same choices, already set for the account. You still press a button to send a run.
 2. **Press a button.**
    - **Share this result**, under a finished answer.
    - **Find and submit**, which runs the search and sends the result when it finishes. Stop it early and it sends the best it found so far.
