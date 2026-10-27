@@ -3,8 +3,8 @@ My runs shows where you are now, from your save and the answers already worked o
 ## Where it is
 
 - **My runs** is a top tab, after Manual Planner and Auto Planner (and after [[Leaderboard]], when that tab is turned on in Setup). Its address is `#/myruns`.
-- The tab shows once the account has something there: a route you follow, an instant answer or saved answer kept for it, a kept Fast, Exact or Custom result, a saved run, or a run of yours seen on the Leaderboard. It also shows while a search runs. (Until Oct 24, 2026 it always showed.)
-- Until Oct 25, 2026 the same page was also a fourth button in the Auto Planner's row. It is a top tab only now.
+- The tab shows once the account has something there: a route you follow, an instant answer or saved answer kept for it, a kept Fast, Exact or Custom result, a saved run, or a run of yours seen on the Leaderboard. It also shows while a search runs. (Until Release 6 it always showed.)
+- Until Release 6 the same page was also a fourth button in the Auto Planner's row. It is a top tab only now.
 - Old links to the Leaderboard's "My plans" view land here.
 - A copy of the planner with no leaderboard behind it still has My runs. It says "This build of the site has no leaderboard, so your runs stay on this computer and nothing is sent anywhere."
 
@@ -32,7 +32,7 @@ Every time on the page comes from your save, so the first line says how old it i
 - **Amber**, 6 to 24 hours old: "Times below may have drifted." with **Load a fresh save ›**.
 - **Red**, over 24 hours old: the times "are from that save and probably wrong now: some of them have already passed", with **Load a fresh save before you rely on them ›**.
 
-The link fetches your save again and stays on My runs. With no save loaded, the page asks you to load one. (Until Oct 26, 2026 the first tone was green.)
+The link fetches your save again and stays on My runs. With no save loaded, the page asks you to load one. (Until Release 6 the first tone was green.)
 
 ### Is there a newer save on the server?
 
@@ -161,7 +161,7 @@ A saved run or answer that isn't the route you follow for its goal shows its pil
 
 ### No Run Fast button on the card
 
-Since Oct 25, 2026 the card has no Run Fast button of its own: **Try next** (below) has the runs. The only Run Fast on the card is the one beside "hours behind". (Before that the card had **Run Fast**, and until Oct 23, 2026 it was **Recalculate**, which ran Check exactly.)
+Since Release 6 the card has no Run Fast button of its own: **Try next** (below) has the runs. The only Run Fast on the card is the one beside "hours behind". (Until Release 6 the card had **Recalculate**, which ran Check exactly.)
 
 ### Following a route
 
@@ -183,19 +183,19 @@ While you follow a route, the card names where it came from: **Following your pi
 3. Prices kept by the retired Check exactly on this account's saves, and then its history: a finish date only, "checked …: lands …, no timeline kept".
 4. Otherwise the route is priced on the instant answer's data in the background, the same way the instant answer prices its own routes, with your Awake hours and No prestige days. Next step says "Working out your route's times from the instant answer's data…" and then shows the steps "estimated from the instant answer's data (times rounded to the hour)". When the ascension you are in has been simulated, the line says so: "the ascension you are in simulated on your save, the rest estimated from the instant answer's data".
 
-**When the instant answer's pricing is missing.** Step 4 needs the instant answer's pricing for your save and Setup. Until Oct 26, 2026 that existed only once the goal's screen had worked the instant answer out, so after a Setup change, or in a fresh browser, the route said it was not priced. Now My runs works that pricing out itself when it is missing: "Working out the instant answer for your setup…", or during a search "The instant answer for your setup is worked out once the search running now ends." It finds no routes, it only prices, and the newest Setup wins. The pricing is kept in this browser (`aap-follow-pricing`), per account, save, Setup and target, so a reload reads it at once.
+**When the instant answer's pricing is missing.** Step 4 needs the instant answer's pricing for your save and Setup. Until Release 6 that existed only once the goal's screen had worked the instant answer out, so after a Setup change, or in a fresh browser, the route said it was not priced. Now My runs works that pricing out itself when it is missing: "Working out the instant answer for your setup…", or during a search "The instant answer for your setup is worked out once the search running now ends." It finds no routes, it only prices, and the newest Setup wins. The pricing is kept in this browser (`aap-follow-pricing`), per account, save, Setup and target, so a reload reads it at once.
 
 If it fails, the card says "No timeline for your route yet: the instant answer for your setup couldn't be worked out here (…)." with a button, **Open Highest TE by a date once so the instant answer can price it ›** (or the Fastest screen). The same button shows when there is nothing to estimate from at all. For a route past what the instant answer covers, or one it can't price, the card says so and points to a run from Try next. Even then, the ascension you are in is still simulated, so Next step and Next shifts still show.
 
 On a date it marks a route that misses it ("after Egg Day starts", or "after your date").
 
-**Stop following.** The only way back to the planner's pick is the quiet line **Stop following: use the planner's route**, under Earlier versions. (Until Oct 25, 2026 the follow line also had **Run Fast ›**, **Simulate it ›** and **Use the planner's route ›**.)
+**Stop following.** The only way back to the planner's pick is the quiet line **Stop following: use the planner's route**, under Earlier versions. (Until Release 6 the follow line also had **Price it ›**, **Simulate it ›** and **Use the checked route ›**.)
 
 If a newer search result for the goal is better than the route you follow, Right now never swaps it in. It asks: "This is a better route than the one you're following (this one: …; yours: …). Do you want to follow it?", with **Follow it** and **Keep mine**. When the route you follow is the instant answer's estimate, a Fast, Exact or Custom result asks without comparing, because the two weren't priced the same way. An instant answer never asks about a route that a search priced. **Keep mine** hides the question for that result, in this browser.
 
 ### A run sent from another browser
 
-Until Oct 26, 2026, a route you followed from your own Fast, Exact or Custom run showed only the instant estimate (no exact times, no Add buttons) when that run had been sent from another browser, such as a private window.
+Until Release 6, a route you followed from your own Fast, Exact or Custom run showed only the instant estimate (no exact times, no Add buttons) when that run had been sent from another browser, such as a private window.
 
 Now, if the run is on the Leaderboard under your account and its CSV is on the planner's server, the page reads that CSV once per page load, by the run's own id (never your player ID), and prices the route from it like a kept result. The pill says "from your Fast run (sent from another browser), on your account", with exact times and Add to calendar. A run from the save you have loaded (within 10 minutes) counts as this save's. One from an older save counts as an older save's ("priced on your save of …, may have drifted").
 
@@ -285,7 +285,7 @@ When the plan has only the instant answer's shifts, the total counts the shifts 
 
 ## The saved-answer tile
 
-One tile, for the goal picked on Right now's switch (Fastest to 490 TE, Egg Day with the year, or another date). Picking another goal on the switch changes the tile. (Until Oct 24, 2026 there were two tiles, Fastest and Egg Day, side by side.) It shows the best answer already worked out for your save: the date (or the TE and time to spare), the number of ascensions, the route, when it was calculated, from which save, and how it was priced: instant answer, Fast, Exact or Custom. Older answers may also show "simulator check" (the retired Check exactly) or "Exact (wider)" (the retired Very high level).
+One tile, for the goal picked on Right now's switch (Fastest to 490 TE, Egg Day with the year, or another date). Picking another goal on the switch changes the tile. (Until Release 6 there were two tiles, Fastest and Egg Day, side by side.) It shows the best answer already worked out for your save: the date (or the TE and time to spare), the number of ascensions, the route, when it was calculated, from which save, and how it was priced: instant answer, Fast, Exact or Custom. Older answers may also show "simulator check" (the retired Check exactly) or "Exact (wider)" (the retired Very high level).
 
 The answers come from the instant answer and search results kept for your saves, older answers checked by the retired Check exactly, your runs on the Leaderboard, and Highest TE by a date answers saved here. Which one leads:
 
@@ -333,13 +333,13 @@ Up to four buttons, each opening its screen set up. You press Run there.
 - **Exact on my 490 route**, when Fastest to 490 TE has no Exact or stronger search yet.
 - **Custom (around n ascensions)**, when Fastest to 490 TE has no Custom run yet. You set the boxes on the screen.
 
-(The Check exactly (Egg Day) and Check exactly (490) buttons went with Check exactly on Oct 23, 2026.)
+(The Check exactly (Egg Day) and Check exactly (490) buttons went with Check exactly in Release 6.)
 
 Under them, one line can say when one more TE would come, for example "One more TE by Egg Day 2027 (249, on Kindness) would come Jul 15, 2027 at 3:10 am, after Egg Day starts, so it isn't counted." It uses only the egg being laid at the end of the route. Another egg would need a shift first.
 
 ## Your routes at a glance
 
-A folded heat map between Try next and Your runs (open on a wide screen, closed on a phone). It counts your routes into cells, one goal at a time, so you can see where your runs fall. (Until Oct 26, 2026 it was a chart of points.)
+A folded heat map between Try next and Your runs (open on a wide screen, closed on a phone). It counts your routes into cells, one goal at a time, so you can see where your runs fall. (Until Release 6 it was a chart of points.)
 
 - **Where the routes come from:** what My runs already holds. Your runs on the Leaderboard (sent from this browser, and the "maybe you" ones), plus the saved runs and Highest TE by a date answers on this computer. It doesn't read the CSVs, fetch anything new, or price anything.
 - **Goal:** a menu of the goals that have routes, with their counts. It opens on the goal with the most routes. Goals are never mixed.
@@ -393,7 +393,7 @@ Under the list, folded, is **Next steps**. It lists only what changes what to do
 - a save more than about 3 days old (**Load a fresh one**);
 - results not sent yet (**Show me**).
 
-It opens by itself when results are waiting to be sent or a result beats your route. (The six summary cards that used to sit beside it went on Oct 24, 2026.)
+It opens by itself when results are waiting to be sent or a result beats your route. (The six summary cards that used to sit beside it went in Release 6.)
 
 At the top of Your runs, **Share my instant answer with my runs** is a consent of its own (only on a copy of the site with a leaderboard), because the Leaderboard is public: each run you send then carries your instant answer for it (the route, the finish date, the TE and when it was worked out), so others can see how much a search gained. Never your player ID, never your save. **Yes to all** in Help improve the planner turns it on too.
 
@@ -428,7 +428,7 @@ A run counts as yours in one of two ways.
 
 Without a loaded save, only proved runs are listed. The remembered combinations are kept in this browser, filed under a scrambled form of your account, and never sent.
 
-To have runs from your other computer or browser show here, set the same **Credit me as** name in both. Since Oct 26, 2026 your Credit me as choice is one setting, saved online with your sharing choices, so a new browser or a private window starts with the same name (see [[Privacy and security]]).
+To have runs from your other computer or browser show here, set the same **Credit me as** name in both. Since Release 6 your Credit me as choice is one setting, saved online with your sharing choices, so a new browser or a private window starts with the same name (see [[Privacy and security]]).
 
 A "maybe you" run may be someone else's. The cards show it, labelled, but Next steps never raises a step because of one.
 

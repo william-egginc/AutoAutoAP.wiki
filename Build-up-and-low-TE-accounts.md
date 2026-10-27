@@ -82,7 +82,7 @@ These rounds come from a change Joo made to his planner (PR 717). Joo also wrote
 
 For every build, at any TE, the fleet research, vehicle and silo steps after the opening are skipped when they would buy nothing. Tier 12 research is unlocked during the sale-timed buying if it wasn't already.
 
-This applies wherever the simulator runs on this site: Single run, Fast, Exact and Custom searches (and Check exactly while it existed, until Oct 23, 2026), and Continue my build-up (when its hab step can't max the habs in 4 hours, it carries on with the same rounds).
+This applies wherever the simulator runs on this site: Single run, Fast, Exact and Custom searches (and Check exactly while it existed, until Release 6), and Continue my build-up (when its hab step can't max the habs in 4 hours, it carries on with the same rounds).
 
 **Before Oct 21, 2026** the rounds were used only for a fresh build below TE 120 whose hab step would take more than 4 hours. Builds at TE 120 or above, and builds that didn't stall, ran the older opening with an uncapped hab step, so a weak-gear build above TE 120 could still sit on Integrity for a long time.
 

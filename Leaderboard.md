@@ -135,7 +135,7 @@ At the bottom of the Search card, once a Fast, Exact or Custom search has a resu
 - **Share this result** (anonymous) sends that result and the instant answer for the same goal to the planner's maintainer.
 - **Share my search results** does that for every result from now on. The same setting is in Setup › Sharing.
 
-These help make the instant answer more accurate. They never include your player ID, are never shown on the Leaderboard, and go at most once an hour per save. Both start off. Until Oct 23, 2026 these were **Share this check** and **Keep sharing my checks**, beside the retired Check exactly button. See [[Instant answer]].
+These help make the instant answer more accurate. They never include your player ID, are never shown on the Leaderboard, and go at most once an hour per save. Both start off. Until Release 6 these were **Share this check** and **Keep sharing my checks**, beside the retired Check exactly button. See [[Instant answer]].
 
 ### Share my instant answer with my runs
 

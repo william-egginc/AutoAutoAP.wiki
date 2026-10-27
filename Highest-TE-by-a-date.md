@@ -19,7 +19,7 @@ At the top is the [[Instant answer]], in a folding section titled "Instant answe
 - **Simulate this plan** and **Follow this route**;
 - under it, **Every number of ascensions**: one row for each count near the best, each with the instant answer's TE and spare, when it is reached, the route, and the same two buttons.
 
-These are the instant answer's own numbers, and they never change by themselves. For a TE priced on your account, run a search below (see "The search: Fast, Exact or Custom"). Once one has a finished result for the same date on this save, one line at the top of the section points to it, for example "Fast found 312 TE on your account. See it ↓". Until Oct 23, 2026 a Check exactly button priced the rows on your account; it is gone.
+These are the instant answer's own numbers, and they never change by themselves. For a TE priced on your account, run a search below (see "The search: Fast, Exact or Custom"). Once one has a finished result for the same date on this save, one line at the top of the section points to it, for example "Fast found 312 TE on your account. See it ↓". Until Release 6 a Check exactly button priced the rows on your account; it is gone.
 
 With Awake hours set, the instant answer waits for them at each prestige ("Works inside my awake hours", ticked by default). Your No prestige days are always kept: a prestige that would land on one waits for the next allowed time. Time off is not in it. More on [[Instant answer]].
 
@@ -36,7 +36,7 @@ When a search (Fast, Exact or Custom) finishes, its best route shows in a green 
 - **The next-TE line** shows only when that next TE would come after your date: "Laying on after the last stop, your next TE (…) would come about …, after the deadline, so it isn't counted." It counts only the egg being laid. If laying on would reach the next TE before the date, the search should have found that route (it prices the last stop one TE higher), so the card shows no line and notes it in the black box instead.
 - **One more TE (n):** under the card, how much later one more TE would come, from the run's own pricing or, failing that, by laying on the same egg at the final rate.
 - **Simulate this plan** opens the route in Single run (Joo's Classic planner) and simulates every shift on your save. Share, CSV and Save answer sit beside it (the CSV is the full file: where this browser can keep detail on this computer's disk, it ends with a section listing every priced route's ascensions), and **Follow this route** makes it the route [[My runs]] follows.
-- **Try waiting before each prestige** prices this route with a wait of 1 to 24 hours before each prestige, on your Awake hours from Setup, and shows the spare at your date. It suggests a wait only when it is worth it and safe. It runs only when you press it (it sat on the instant answer's card until Oct 23, 2026). See [[Instant answer]].
+- **Try waiting before each prestige** prices this route with a wait of 1 to 24 hours before each prestige, on your Awake hours from Setup, and shows the spare at your date. It suggests a wait only when it is worth it and safe. It runs only when you press it (it sat on the instant answer's card until Release 6). See [[Instant answer]].
 - **The ascension table** has an arrow on each ascension that opens its steps in order (C1, I1, K1, C2 and so on, each with its egg, start, length and TE), then each egg's first and last time. H1 usually shows 0 seconds: it is the artifact swap. See "What the shift codes mean" on [[Instant answer]].
 - **Dig deeper into your plan ›** under the card opens [[My runs]] at Your runs. Press **Latest Egg Day run** (or **Latest Highest TE by a date run**) there if it opens on Fastest; it shows the timeline of each of the run's top routes.
 
@@ -66,7 +66,7 @@ While the instant answer is still being worked out, Run waits for it ("Checking 
 
 The search prices your Awake hours, No prestige days and Time off in full: each prestige and egg shift waits for your Awake hours, and the farm keeps laying while it waits; a prestige also waits past No prestige days; and Time off ends the ascension in progress, with a complete rebuild when you come back.
 
-Until Oct 22, 2026 this was the Stronger check, with four levels (Light, Fast, Exact, Very high), beside the Nearby routes and Exhaustive tabs. Light, which ran by itself, is gone since Oct 23, 2026, and Very high is switched off; an older run that used it is labelled Exact (wider) and says "This run used Exact (wider)." More on [[Fast and Exact|Search nearby]].
+Until Oct 22, 2026 this was the Stronger check, with four levels (Light, Fast, Exact, Very high), beside the Nearby routes and Exhaustive tabs. Light, which ran by itself, is gone since Release 6, and Very high is switched off; an older run that used it is labelled Exact (wider) and says "This run used Exact (wider)." More on [[Fast and Exact|Search nearby]].
 
 ## No instant answer: Get a quick estimate
 

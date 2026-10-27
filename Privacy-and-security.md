@@ -33,7 +33,7 @@ Nothing expires them. They stay until you clear them.
 
 ### Search detail on disk
 
-A search keeps each route's per-ascension detail (start, build end, end, strategy, peak, shifts, time off) in a file on your computer's disk as the run goes, so the downloaded CSV can have every route's detail without holding it all in memory. (Before Oct 26, 2026 only the fastest N routes kept their detail.)
+A search keeps each route's per-ascension detail (start, build end, end, strategy, peak, shifts, time off) in a file on your computer's disk as the run goes, so the downloaded CSV can have every route's detail without holding it all in memory. (Until Release 6 only the fastest N routes kept their detail.)
 
 - **Where:** the browser's private file storage for this site (OPFS), in a folder `aaap-legs`, one file per account and screen: `legs-fastest-<hash>.spill` or `legs-deadline-<hash>.spill`. The hash is made from the player ID; the file name never holds the ID itself.
 - **What is in it:** the per-ascension detail of each route the run priced, one line per route.
@@ -55,7 +55,7 @@ This removes your saves, plans, settings, saved runs and the owner code. After t
 
 ## What is sent, and only when you press a button
 
-Nothing goes to the leaderboard until you tick the box that says you understand what is sent, then press **Share this result**, **Run Fast**, **Run Exact** or **Run Custom** with "Send the result to the Leaderboard when it finishes" ticked, or **Send it now**. See [[Leaderboard]] for the buttons. (Until Oct 25, 2026 the Run button with the tick was a button of its own, **Find and submit**.) A Yes in **Help improve the planner** (below) ticks that box for you, for the account on screen, but you still press a button to send a run.
+Nothing goes to the leaderboard until you tick the box that says you understand what is sent, then press **Share this result**, **Run Fast**, **Run Exact** or **Run Custom** with "Send the result to the Leaderboard when it finishes" ticked, or **Send it now**. See [[Leaderboard]] for the buttons. (Until Release 6 the Run button with the tick was a button of its own, **Find and submit**.) A Yes in **Help improve the planner** (below) ticks that box for you, for the account on screen, but you still press a button to send a run.
 
 The Leaderboard tick under Run starts ticked when sharing is on for the account and unticked when it is off. Your own tick or untick is remembered in this browser. It never sends with sharing off: ticking it, or pressing Run with it ticked, opens "Before you send" instead of starting the run.
 
@@ -72,7 +72,7 @@ Every consent box works the same way:
 | A leaderboard row | You press a send button | Public |
 | The CSV of the run | With a row, if "Send my CSV too" is ticked (starts ticked once you agree); always on the Science sweep page. It has every route the run priced, with per-ascension detail for the top 20,000 routes (see below) | Public |
 | Private diagnostics | Only if you tick "Also send diagnostics" | Never shown publicly |
-| Search results shared with the maintainer (with the instant answer for the same goal) | Only if you tick "Share this result" or turn on "Share my search results" (until Oct 23, 2026: "Share this check" and "Keep sharing my checks") | Never shown publicly |
+| Search results shared with the maintainer (with the instant answer for the same goal) | Only if you tick "Share this result" or turn on "Share my search results" (until Release 6: "Share this check" and "Keep sharing my checks") | Never shown publicly |
 | Your instant answer beside each run you send | Only if you turn on "Share my instant answer with my runs" | Public, with the run |
 | The route you follow | When you press Follow this route, Follow it or Restore, and once for the first answer of Fastest to 490 TE and Egg Day 2027 (see below) | Anyone who knows your player ID |
 | Your sharing choices and Setup | When you change them (see below) | Anyone who knows your player ID |
@@ -80,12 +80,12 @@ Every consent box works the same way:
 | Progress sends | Only if you press "Send best so far" or turn on "Send my progress every N" | Public, marked in progress, replaced by the final |
 | Phone watch status | Only if you turn on the phone watch ([[Long runs]]) | Encrypted; only your phone link can read it |
 
-Sends are anonymous unless you type a name into the **Credit me as** box. Since Oct 26, 2026 "Submit anonymously" or "Credit me as" with the name is one setting, used by the Help box, "Before you send" and the send itself, so a new browser or a private window no longer shows and sends "anonymous" for a player who picked a name.
+Sends are anonymous unless you type a name into the **Credit me as** box. Since Release 6 "Submit anonymously" or "Credit me as" with the name is one setting, used by the Help box, "Before you send" and the send itself, so a new browser or a private window no longer shows and sends "anonymous" for a player who picked a name.
 
 ### The CSV that is sent, and the one you download
 
 - **Download CSV** (under a search's result, or in Highest TE by a date's result row) is the full file. With the detail on disk (above) it has every route's per-ascension detail. Highest TE by a date's full file adds a third section with every priced route's legs, on rows tagged `pricedleg`. It is a download: nothing is sent.
-- **The CSV a send uploads** has every route the run priced, with per-ascension detail for the top 20,000 routes, the same rule Highest TE by a date already used. Since Oct 26, 2026 this holds for Fastest to 490 TE too, from the detail on disk. It is compressed, and anything shaped like a player ID is taken out first. If it is over the upload limit (64 MB compressed), the planner tries 5,000 routes' detail, then none. Progress sends are unchanged.
+- **The CSV a send uploads** has every route the run priced, with per-ascension detail for the top 20,000 routes, the same rule Highest TE by a date already used. Since Release 6 this holds for Fastest to 490 TE too, from the detail on disk. It is compressed, and anything shaped like a player ID is taken out first. If it is over the upload limit (64 MB compressed), the planner tries 5,000 routes' detail, then none. Progress sends are unchanged.
 - The command line writes the same two: `run.csv.gz` is what a send uploads, and `run-full.csv.gz` has every route's detail. `--no-submit-csv` leaves the CSV out of the send. See [[Long runs]].
 
 ### Your run's CSV, read back
@@ -104,7 +104,7 @@ Once a save is loaded, a box under the tabs, **Help improve the planner**, asks 
 It also asks **Credit me as** (a name) or **Stay anonymous**.
 
 - Every choice starts unticked. **Yes, help improve it** stays off until you tick at least one (the box says "Tick at least one to say yes, or press No thanks."); **Yes to all** ticks all four and says yes in one press. Yes turns on the choices you ticked, and your credit, for the account on screen only. Anything you leave unticked stays off, and you can turn it on later in Setup.
-- **Yes to all** also turns on "Share my instant answer with my runs" and the Leaderboard tick under Run, and remembers them. It is the same in the box and in Setup. Since Oct 26, 2026 a saved value that arrives late from the planner's server can no longer undo it: this browser's newer choice wins.
+- **Yes to all** also turns on "Share my instant answer with my runs" and the Leaderboard tick under Run, and remembers them. It is the same in the box and in Setup. Since Release 6 a saved value that arrives late from the planner's server can no longer undo it: this browser's newer choice wins.
 - After Yes, the box doesn't come back in this browser, also after a reload or in a new tab. Another account loaded later gets a one-line strip instead: "Use the same choices for this account?", with **Yes, for this account** and **Not this account**. Nothing is set for that account until you press one.
 - **No thanks** changes nothing and is not asked again in this browser. Afterwards, Setup › Help improve the planner lists only what is really on, for example "You said no thanks to the box; sharing you turned on by hand: runs shared · CSV only with a share · anonymous", or "You said no thanks. Nothing is shared from this account."
 - An answer saved online for the account (see "Your choices and Setup, saved online") counts as answered, so the box isn't asked again in a new browser or a private window.
@@ -148,7 +148,7 @@ On a copy of the site with the planner's server behind it, the route you follow 
 
 ## Your choices and Setup, saved online
 
-On a copy of the site with the planner's server behind it, each account's sharing choices and Setup are saved online too (since Oct 26, 2026), so another device or a private window where you enter the same player ID starts with the same answers instead of asking again.
+On a copy of the site with the planner's server behind it, each account's sharing choices and Setup are saved online too (since Release 6), so another device or a private window where you enter the same player ID starts with the same answers instead of asking again.
 
 - **What is saved.** Two values per account:
   - **Your choices:** your Help improve the planner answer (yes, no thanks or later) and when you gave it; the sharing ticks (the Leaderboard, the CSV, diagnostics by default, "Share my search results", and "Share my instant answer with my runs"); and your credit (a name or anonymous), with the name only if you chose to be credited by name (up to 40 characters).
@@ -158,8 +158,8 @@ On a copy of the site with the planner's server behind it, each account's sharin
 - **Anyone who knows your player ID** can work out the same key, so they could read these choices and change them. There is no switch to turn this off. Setup › Sharing says so ("Your choices and Setup are saved online"), and so does the About page.
 - **When.** They are read once when you load an account; the newer of the saved ones and this browser's wins. They are written only when you change something, about 2 seconds after your last edit, never on a load.
 - **Checked on the way back.** A Setup read back online is checked before it is used: an unknown time zone, an hour out of range or a bad day is left out. It then goes in all at once and is remembered in this browser.
-- **Failures are quiet.** If the planner's server can't be reached, your choices still work on that device. A server without this feature answers "not found", and nothing is shown.
-- **Versions and limits.** The last 5 versions of each are kept. At most 30 changes an hour are saved per account, and 4 KB a value. A value equal to the last one is not stored again.
+- **Failures are quiet.** If the planner's server can't be reached, your choices still work on that device, and nothing is shown.
+- **Versions and limits.** No time limit; the last 5 versions are kept, for each of the two values. At most 30 changes an hour are saved per account, and 4 KB a value. A value equal to the last one is not stored again.
 
 ## The owner code
 
@@ -179,7 +179,7 @@ Sent data goes to a small service on Cloudflare (a Cloudflare Worker with Cloudf
 | Private diagnostics | The collector, never served | 180 days |
 | Search results shared with the maintainer (and older instant-answer checks) | The collector, never served | 180 days |
 | The routes you follow | The collector, under the key made from your player ID | No time limit. The last 5 versions of each goal, for up to 8 goals. |
-| Your choices and Setup | The collector, under the same key | No time limit. The last 5 versions of each. |
+| Your choices and Setup | The collector, under the same key | No time limit; the last 5 versions are kept, for each of the two values. |
 | Version counts | The collector | 30 days |
 | Refused results and their CSVs | The collector, never served | 180 days |
 | Phone-watch messages | The collector (encrypted) | 7 days after the last update |

@@ -55,13 +55,13 @@ What to do:
 - Then open the result in Single run with **Simulate this plan** on the result card.
 - Single run still doesn't plan around Awake hours or No prestige days, so with those set its dates can differ from the search's.
 
-Until Oct 23, 2026, a **Check exactly** button priced the instant answer's rows first and a note under Simulate this plan said when a route was only an estimate. Both are gone. See [[Instant answer]].
+Until Release 6, a **Check exactly** button priced the instant answer's rows first and a note under Simulate this plan said when a route was only an estimate. Both are gone. See [[Instant answer]].
 
 ## Limits and targets
 
 ### What are the default limits, and can they be removed?
 
-- The instant answer's **Ascensions from … to …** filter starts blank on both ends, which means any number. Clear a box to remove that end. Your choice is remembered in this browser. (It was "At most N ascensions" until Oct 24, 2026.)
+- The instant answer's **Ascensions from … to …** filter starts blank on both ends, which means any number. Clear a box to remove that end. Your choice is remembered in this browser. (It was "At most N ascensions" until Release 6.)
 - Fast and Exact's **Fewest ascensions** and **Most ascensions** (in the Search card's Settings on Fastest) are counted including your final target. Until you set them, they run from 3 to one more than the instant answer's count; with no instant answer, 5 and 8. On Fastest you can set Fewest down to 2 and Most up to 12, but there is no "no limit" choice. Highest TE by a date's Fast and Exact have the same kind of range, with **Use the instant answer's range** to follow it again.
 - Custom has a minimum gap between stops. It starts at 0, which means no limit.
 
@@ -101,7 +101,7 @@ So waiting rarely pays, but the first prestige's day can. To look at your own:
 
 ### What does Try waiting before each prestige do, and is it safe?
 
-A search's result card has a **Try waiting before each prestige** button (on Fastest, under a Fast or Exact result). Until Oct 23, 2026 it sat on the instant answer's card. It prices your route with a wait of 1 to 24 hours before each prestige, the old farm laying meanwhile, then the waits together. It takes several minutes or more, so it only runs when you press it. Your stops stay whole TE.
+A search's result card has a **Try waiting before each prestige** button (on Fastest, under a Fast or Exact result). Until Release 6 it sat on the instant answer's card. It prices your route with a wait of 1 to 24 hours before each prestige, the old farm laying meanwhile, then the waits together. It takes several minutes or more, so it only runs when you press it. Your stops stay whole TE.
 
 It is built to be safe. It uses the Awake hours in Setup, and warns if none are set. It suggests a wait only when it gains more than half an hour and being 2 hours off costs less than three times the gain. Otherwise it says "prestige as soon as you reach it" and why. Waits are sharp: on one test save, the best waits gained 44 minutes while a wait 2 hours off cost 17 to 92 hours. Treat a suggestion as a hint. The command line has the same check (`--try-delays`). More on [[Instant answer]].
 
@@ -179,7 +179,7 @@ Yes, when the planner's server can be reached, and there is no switch to turn it
 - **Setup:** Awake hours (the window, the days, and whether they are on), Time off, No prestige days, the target TE and the time zone.
 - **Your sharing choices:** the Help improve the planner answer, the sharing ticks (share runs, send the CSV, the diagnostics default, Share my search results, Share my instant answer with my runs), and Credit me as, with the name only if you chose one.
 
-They are saved a couple of seconds after you change something, never on a page load, and read when the account loads; the newer copy wins. The last 5 versions of each are kept, and at most 30 changes an hour are saved. Anyone who knows your player ID can make the same code, so they could read and change these values. Not saved online: This computer (workers, memory, the detail setting), the Stepping away? options and Prefer fewer ascensions. If the server can't be reached, your choices still work on that device. See [[Getting started]] and [[Privacy and security]].
+They are saved a couple of seconds after you change something, never on a page load, and read when the account loads; the newer copy wins. There is no time limit; the last 5 versions are kept, for each of the two, and at most 30 changes an hour are saved. Anyone who knows your player ID can make the same code, so they could read and change these values. Not saved online: This computer (workers, memory, the detail setting), the Stepping away? options and Prefer fewer ascensions. If the server can't be reached, your choices still work on that device. See [[Getting started]] and [[Privacy and security]].
 
 ### Does Download CSV have every route's ascensions?
 

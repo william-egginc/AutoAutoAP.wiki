@@ -64,7 +64,7 @@ The instant answer sits in a folding section titled **Instant answer**, at the t
 - **When each step happens,** a folded line in the green card: for each ascension, when you prestige and when its stop is reached, to the hour. A prestige that waits says so: it waits for your Awake hours, or past your No prestige days. Each egg shift is in Simulate this plan.
 - **One line under the card:** "These are instant answers, worked out ahead of time. For an answer priced on your account (your awake hours, your current ascension, your gear), run Fast, Exact or Custom below."
 - **Every number of ascensions,** a table under the card. On Fastest each row has the count, when it reaches the target, how far behind the fastest it is, and the route. On Highest TE by a date each row has the count, the TE and time to spare, when it is reached, and the route. Rows show up to one count past the best. "Show more ascension counts" opens the rest. A row can say "about the same: one more prestige for no gain".
-- **Filters:** "Ascensions from … to …" (blank is any number; it was "At most N ascensions" until Oct 24, 2026), and "Works inside my awake hours" when you have set Awake hours. Both are remembered in this browser.
+- **Filters:** "Ascensions from … to …" (blank is any number; it was "At most N ascensions" until Release 6), and "Works inside my awake hours" when you have set Awake hours. Both are remembered in this browser.
 - **Prefer fewer ascensions,** a line above the rows (see below).
 - **Follow this route**, on the green card and on each row, makes [[My runs]]' Right now follow that route for this goal. It shows "Following ✓" on the route you follow. With the planner's server reachable, the route you follow is also saved online, so your other devices see it, and My runs keeps its earlier versions with **Restore**. See [[My runs]].
 - **Simulate this plan**, on the green card and on each row, opens the route in Single run (Joo's Classic planner, which was called Your plan) and simulates every shift on your save, from the plan start the answer was worked out from and with your time off. The route is only the instant answer's estimate, so Single run can finish it later than the card says; see [[FAQ]]. For a route priced on your account, run a search and use its result.
@@ -148,7 +148,7 @@ Search results (Fast, Exact and Custom) have their own health box: a red "This r
 
 The instant answer is an estimate. To price routes with the full simulator on your own save, run a search in the **Search** card under it (see "The search under it" below). Fast, Exact and Custom run each route they try through the full simulator, ascending at once, on your Awake hours. That takes about 10 to 40 seconds of one processor core a route.
 
-Until Oct 23, 2026 a **Check exactly** button priced the instant answer's own rows on your save and filled in an "Exact, your account" column. It is gone, and the instant answer's numbers no longer change. Older saved results may still show "simulator check" for it.
+Until Release 6 a **Check exactly** button priced the instant answer's own rows on your save and filled in an "Exact, your account" column. It is gone, and the instant answer's numbers no longer change. Older saved results may still show "simulator check" for it.
 
 A search's result says which Awake hours and Time off it priced with, for example "Priced with any hour, no time off". Under the result, a **One more TE (n)** line says how much later the next TE would come: from what the run itself priced, or else "if you keep laying the same egg at the final rate". Another egg would need a shift, which starts the farm again from one chicken, so it only counts the egg being laid.
 
@@ -164,7 +164,7 @@ A search's result says which Awake hours and Time off it priced with, for exampl
 
 ## Try waiting before each prestige
 
-A search's result card has a **Try waiting before each prestige** button, on Fastest to 490 TE (under a Fast or Exact result) and on Highest TE by a date. Until Oct 23, 2026 it sat on the instant answer's card. It runs only when you press it, because it prices the route a few hundred times on the full simulator (several minutes or more). Stops stay whole TE; this only asks whether to prestige a few hours after you reach a stop, with the old farm laying meanwhile.
+A search's result card has a **Try waiting before each prestige** button, on Fastest to 490 TE (under a Fast or Exact result) and on Highest TE by a date. Until Release 6 it sat on the instant answer's card. It runs only when you press it, because it prices the route a few hundred times on the full simulator (several minutes or more). Stops stay whole TE; this only asks whether to prestige a few hours after you reach a stop, with the old farm laying meanwhile.
 
 - It prices the route with a wait of 1 to 24 hours before each prestige, one prestige at a time, then the waits together.
 - It uses the Awake hours in Setup. With none set (or with egg shifts that don't wait for them) it warns: "These waits assume you can shift eggs at any hour. Set your awake hours in Setup first: with real awake hours, long waits usually lose."
@@ -195,7 +195,7 @@ Setup has three kinds of "not now", one name each:
 
 With Awake hours that limit when you can prestige, a line under the card says: "With awake hours on, a prestige even a few minutes off the time shown can move your finish by days, so prestige at the time shown."
 
-Until Oct 23, 2026, with Awake hours on, Check exactly also priced each row's next-best route, because held shifts could swap two nearly tied routes. On one tester's save (Egg Day, 7:00 am to 11:00 pm), held shifts moved routes by 4 to 7 hours, and the route the instant answer ranked second had 16.8 hours to spare on the account against its pick's 10.4. That is one example, not a measured rate. A search prices your Awake hours in full, so run one when routes are close.
+Until Release 6, with Awake hours on, Check exactly also priced each row's next-best route, because held shifts could swap two nearly tied routes. On one tester's save (Egg Day, 7:00 am to 11:00 pm), held shifts moved routes by 4 to 7 hours, and the route the instant answer ranked second had 16.8 hours to spare on the account against its pick's 10.4. That is one example, not a measured rate. A search prices your Awake hours in full, so run one when routes are close.
 
 ## The search under it
 

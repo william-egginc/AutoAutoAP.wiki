@@ -21,6 +21,7 @@ Tabs: Manual Planner, Auto Planner (Fastest to 490 TE, Highest TE by a date, Sin
 - One **Run** button (Run Fast, Run Exact or Run Custom) replaces the two buttons Find and Find and submit. Tick **Send the result to the Leaderboard when it finishes** to share. See [[Fast and Exact|Search nearby]].
 - **Prefer fewer ascensions** now starts at "within 12 h" on Fastest to 490 TE and "same TE" on Highest TE by a date. Every earlier pick was reset once, Off included. See [[Instant answer]].
 - **Saved online:** Setup (Awake hours, Time off, No prestige days, the target TE and the time zone) and your sharing choices, under a code made from your player ID, never the ID itself. There is no switch to turn it off. See [[Privacy and security]].
+- **Follow this route, saved online:** the route you follow is saved online under a code made from your player ID, so another device shows it. The first answer for Fastest to 490 TE and Egg Day 2027 is followed on its own, unless you already follow one. A better result asks you to follow it or keep yours. **Earlier versions** keeps the last 5, and **Restore** brings one back. See [[My runs]] and [[Privacy and security]].
 - **No prestige days:** searches and the instant answer keep prestiges off those days. The "Prestige by" line says it doesn't know them.
 - **Awake hours, Time off and No prestige days** are defined side by side in Setup. "Let me pick my hours" is now **Awake hours**.
 - **My runs, Right now:** **Next step** comes from a simulation of the ascension you are in, on your loaded save, and **Next shifts** lists the next 3 to 5 shifts. If your time off starts during that ascension, the ascension ends there (going to your home farm is a prestige), and Next step says so. See [[My runs]].
@@ -32,13 +33,13 @@ Tabs: Manual Planner, Auto Planner (Fastest to 490 TE, Highest TE by a date, Sin
 - **Help improve the planner:** Yes to all, a quiet Hide, and a shorter version on phones. "Credit me as" is now one setting for the box, Before you send and the send.
 - **New instant answers:** they come from new files, and answers saved earlier are worked out again once, so some numbers will move.
 - **Full CSVs:** Download CSV now has every route's per-ascension detail, kept on this computer's disk as the run goes. A send uploads the detail for the top 20,000 routes. The command line writes `run-full.csv.gz` with every route's detail. See [[Custom|Exhaustive]].
-- **Type:** route chains and numbers use the page's own font with same-width figures, every table lines up its figures, and text fields are 16 px on phones, so iPhones no longer zoom in on them.
+- **Type:** one set of five text sizes across the site (12, 14, 18, 24 and 32 px). Buttons are in sentence case, and capitals are kept for small labels (section labels, column heads, tabs and badges). Route chains and numbers use the page's own font with same-width figures, every table lines up its figures, and text fields are 16 px on phones, so iPhones no longer zoom in on them.
 - **The update banner** lists up to 5 new notes, then "+N more".
 - **Words:** Fast, Exact and Custom are the only search strengths. Nearby routes, Exhaustive and Check exactly are retired, Race to N is now Fastest to N TE, and the old short name for the Leaderboard is gone.
 
-## Release 5
+## Release 5: Oct 22, 2026, 6:30 pm
 
-Status: live on egg-beta, coming to the main site.
+Status: live on the main site.
 
 Tabs: Manual Planner, Auto Planner (Single run, Fastest to 490 TE, Highest TE by a date, My runs), My runs, and Leaderboard/Science if turned on.
 
