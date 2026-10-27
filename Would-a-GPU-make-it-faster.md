@@ -1,6 +1,6 @@
-A graphics card would not make the planner faster in any useful way; more CPU cores help now, and a change to how searches reuse work (not built yet) should help much more.
+A graphics card would not make the planner faster in any useful way; more CPU cores help, and so does a change to how searches reuse work, which the note proposed and which was built in release 4.
 
-A volunteer with a gaming PC (an RTX 3090 graphics card and an i9-14900K processor) asked whether the card could speed up long searches. This page explains the answer. It comes from a research note written on 16 Oct 2026. The note read the code and profiled the simulator; nothing in the planner was changed.
+A volunteer with a gaming PC (an RTX 3090 graphics card and an i9-14900K processor) asked whether the card could speed up long searches. This page explains the answer. It comes from a research note written on Oct 16, 2026. The note read the code and profiled the simulator; nothing in the planner was changed.
 
 ## The short answer
 
@@ -11,17 +11,17 @@ No, not as things stand.
 - In the browser it could not match the game's numbers anyway, because the browser's graphics interface (WebGPU) has no 64-bit numbers.
 - The volunteer's processor does help, as more cores: about 1.7x the PC used for the longest test runs (an estimate from public benchmarks, not measured here).
 
-## Where a leg's time goes
+## Where an ascension's time goes
 
-A **leg** is one ascension in a route: the build from C1 up to C3, then the sale-week variants, then the waits to the target TE.
+Simulating one ascension in a route means the build from C1 up to C3, then the sale-week variants, then the waits to the target TE.
 
-**How it was measured.** One full leg was simulated on one thread of a 4-core, 8-thread Intel laptop, from a test account's save, with a CPU profiler sampling every 200 microseconds. Five legs were timed, starting from TE 161 to TE 400. It is a small sample from one save on one machine.
+**How it was measured.** One full ascension was simulated on one thread of a 4-core, 8-thread Intel laptop, from a test account's save, with a CPU profiler sampling every 200 microseconds. Five ascensions were timed, starting from TE 161 to TE 400. It is a small sample from one save on one machine.
 
-- A whole leg took from 3.5 seconds (start TE 400) to 13.2 seconds (start TE 161). Low TEs are the slow ones.
-- **99.5% to 99.8% of each leg was the build up to C3.** The rest (the waits to the target, 5 to 10 ms per variant) is almost free.
-- The build to C3 is 3,000 to 5,000 actions in a row, and each one depends on the one before. So a single leg can't be split up and run in parallel.
+- A whole ascension took from 3.5 seconds (start TE 400) to 13.2 seconds (start TE 161). Low TEs are the slow ones.
+- **99.5% to 99.8% of each ascension was the build up to C3.** The rest (the waits to the target, 5 to 10 ms per variant) is almost free.
+- The build to C3 is 3,000 to 5,000 actions in a row, and each one depends on the one before. So a single ascension can't be split up and run in parallel.
 
-What the time is spent on, across the five legs (42.3 seconds sampled):
+What the time is spent on, across the five ascensions (42.3 seconds sampled):
 
 | Share | What it is |
 |---|---|
@@ -32,17 +32,17 @@ What the time is spent on, across the five legs (42.3 seconds sampled):
 | 4.0% | memory clean-up (garbage collection) |
 | 0.5% | the growth maths itself |
 
-So the note's reading is that **roughly 80% of a leg is branchy decision logic**, and **well under 15% is the plain number crunching a graphics card is good at.**
+So the note's reading is that **roughly 80% of an ascension is branchy decision logic**, and **well under 15% is the plain number crunching a graphics card is good at.**
 
 ## Why graphics cards don't fit
 
-- **The planner needs exact 64-bit numbers.** The simulator uses ordinary 64-bit floating point, the same kind the game's numbers need. Egg counts are compared against TE thresholds that start at 5e7 and go far above what 32-bit numbers hold exactly. A count rounded to just under its threshold would lose a whole TE. The precomputed table behind the instant answer is checked bit for bit against the simulator (195 of 195 cells identical on 11 Oct).
+- **The planner needs exact 64-bit numbers.** The simulator uses ordinary 64-bit floating point, the same kind the game's numbers need. Egg counts are compared against TE thresholds that start at 5e7 and go far above what 32-bit numbers hold exactly. A count rounded to just under its threshold would lose a whole TE. The precomputed table behind the instant answer is checked bit for bit against the simulator (195 of 195 cells identical on Oct 11).
 - **Consumer cards are slow at 64-bit maths.** A 3090 runs 64-bit maths at 1/64 of its 32-bit rate: about 0.56 TFLOPS against about 35. The 14900K's own 64-bit peak is about 1 TFLOPS (an estimate from core counts and clock speeds, not measured). For this kind of maths the card has no headroom over the processor.
 - **The browser can't do it at all.** WebGPU has 32-bit and 16-bit numbers only. Anything that must match the planner's results can't run on the graphics card inside the page. It would have to be a separate program for volunteers' machines.
-- **Branches.** A graphics card runs its lanes in groups of 32 that move in lockstep. Legs split apart at once: different TEs buy different research in a different order, and leg lengths vary. When lanes in a group take different branches, they wait for each other, losing up to 32x.
-- **Memory.** Each leg carries a few KB of state plus scratch space. That doesn't fit in the card's fast on-chip memory, so lanes wait on memory rather than doing maths. The card's 24 GB is plenty of room; the delay is the problem.
+- **Branches.** A graphics card runs its lanes in groups of 32 that move in lockstep. Ascensions split apart at once: different TEs buy different research in a different order, and their lengths vary. When lanes in a group take different branches, they wait for each other, losing up to 32x.
+- **Memory.** Each ascension carries a few KB of state plus scratch space. That doesn't fit in the card's fast on-chip memory, so lanes wait on memory rather than doing maths. The card's 24 GB is plenty of room; the delay is the problem.
 - **ROPs and TMUs** (two numbers often quoted for graphics cards) are graphics units. They draw pixels and textures and do no simulation work.
-- Even if the arithmetic part became free, a leg would be at most about 1.15x faster, because that part is under 15% of the time.
+- Even if the arithmetic part became free, an ascension would be at most about 1.15x faster, because that part is under 15% of the time.
 
 ## What a port would cost
 
@@ -50,8 +50,8 @@ So the note's reading is that **roughly 80% of a leg is branchy decision logic**
 |---|---|---|---|
 | Simulator on the graphics card (CUDA) | 0.3x to 2x of the 14900K alone (a guess) | low | months, plus a second copy of the simulator to keep exact; impossible in the browser |
 | Only the instant answer's sweeps on the card | sweeps 3x to 10x faster, saving under about 3 seconds per answer | medium | weeks, separate program only, impossible in the browser |
-| Share the C3 build across targets (not built yet) | about 6x measured on one leg with 6 targets; about 8-9x estimated for a long Highest TE by a date run | high on exactness, medium on the factor | days, in the search code, no simulator change |
-| Speed up the simulator's slow spots | 1.2x to 1.4x per leg (a guess) | medium | days, in Joo's code, needs re-checking |
+| Share the C3 build across targets (built in release 4) | about 6x measured on one ascension with 6 targets; about 8-9x estimated for a long Highest TE by a date run | high on exactness, medium on the factor | days, in the search code, no simulator change |
+| Speed up the simulator's slow spots | 1.2x to 1.4x per ascension (a guess) | medium | days, in Joo's code, needs re-checking |
 | Use the 14900K's 32 threads | about 1.7x the current test PC (estimate) | medium | none; just run it |
 | Rewrite the simulator for WebAssembly | 1.5x to 3x (a guess) | low | close to a full rewrite |
 
@@ -61,7 +61,7 @@ A full port means rewriting about 17,700 lines of the simulator and the code it 
 
 ### More CPU threads
 
-Every search runs in your browser on your computer's cores, one **worker** per core you give it. Set the count with the slider "How much of this computer to use" in Your setup › This computer. See [[Long runs]] for the default, presets and memory limits.
+Every search runs in your browser on your computer's cores, one **worker** per core you give it. Set the count with the slider "How much of this computer to use" in Setup › This computer. See [[Long runs]] for the default, presets and memory limits.
 
 More is not always faster. On the one 20-thread PC measured, 12 workers were as fast as 19 (about 120 to 140 routes a minute either way). Each tab's workers share one memory budget, so very high counts can crash a long run.
 
@@ -73,15 +73,15 @@ For the volunteer's 14900K (32 threads), the note estimates:
 
 These are estimates, not measurements on that machine.
 
-### Share the C3 build (NOT BUILT YET)
+### Share the C3 build (built in release 4)
 
-The build up to C3 depends on where and when a leg starts, never on its target TE. Yet searches redo it for every target they try from the same start. The code says so itself: in Highest TE by a date, "trying many last stops costs one extra leg each".
+The build up to C3 depends on where and when an ascension starts, never on its target TE. When the note was written, searches redid it for every target they tried from the same start. The code said so itself: in Highest TE by a date, "trying many last stops costs one extra leg each".
 
-- **Measured once:** a test account at TE 250, 6 targets from 265 to 290. Six separate legs took 26.5 seconds. One shared build plus six short finishes took 4.4 seconds. The results were byte for byte the same: 6.1x faster.
+- **Measured once:** a test account at TE 250, 6 targets from 265 to 290. Six separate ascensions took 26.5 seconds. One shared build plus six short finishes took 4.4 seconds. The results were byte for byte the same: 6.1x faster.
 - **Estimated** for the 42-hour Highest TE by a date run: about 95 worker-hours instead of about 840, roughly 8-9x less work. The real gain depends on how often work is reused.
 - Together with the 14900K, that 42-hour run might take about 3 hours (estimate).
 
-What exists today: only **Continue my build-up** reuses its build to C3 across the targets it prices, for a couple of start times per run. Fresh ascensions in searches still rebuild it for every target. The shared version for those has not been written. The open problem is memory: one build with its actions is about 22 MB, so it can't simply be kept for every start.
+When the note was written (Oct 16, 2026), only **Continue my build-up** reused its build to C3 across the targets it priced, and the open problem was memory: one build with its actions is about 22 MB, so it couldn't simply be kept for every start. Since release 4, each worker keeps its last 8 builds in a trimmed form (only what the rest of the ascension reads, not every action) and reuses one when the next route starts from the same point, with identical results. What that changed in practice is measured on [[Long runs]] ("Faster since release 4").
 
 ## See also
 

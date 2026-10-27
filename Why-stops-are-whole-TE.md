@@ -4,7 +4,7 @@ Every stop the planner tries is a whole number of Truth Eggs, because stopping s
 
 ## What a stop is
 
-A **stop** is the TE at which you ascend. The planner only tries whole numbers: 250, 251, 252, never 250.6. When a route reaches a stop, the planner prestiges at once (or on the next whole hour, for Check exactly on the [[Instant answer]]).
+A **stop** is the TE at which you ascend. The planner only tries whole numbers: 250, 251, 252, never 250.6. When a route reaches a stop, the searches prestige at once. The [[Instant answer]] starts each fresh ascension on the next whole hour (with Awake hours set, the first whole hour from which its opening fits inside them).
 
 Players often ask about two other ideas:
 
@@ -29,8 +29,8 @@ A build that starts at 250.99 TE earns like a 250 build: about 10% less money, a
 
 ## How it was tested
 
-- **When:** 18 Oct 2026.
-- **What:** a test account's 1 Oct save, on a five-ascension route to Egg Day 2027. Prestiging at once, the route ended with 28.14 hours to spare.
+- **When:** Oct 18, 2026.
+- **What:** a test account's Oct 1 save, on a five-ascension route to Egg Day 2027. Prestiging at once, the route ended with 28.14 hours to spare.
 - **How:** the planner's own simulator. One prestige was moved at a time, and every later ascension was simulated again and picked its own builds.
 - **Waiting past a stop:** from half an hour up to 48 hours, at each of the four prestiges.
 - **Stopping short:** 1 to 24 hours before each stop, keeping the partial eggs.
@@ -61,16 +61,16 @@ This is one route on one account, so treat the sizes as examples, not rules.
 
 ## What the planner does
 
-- **It searches whole-TE stops only.** Stopping short lost in every case tested, so a part-TE stop would only make every search bigger for nothing. This is true of the instant answer, Nearby routes, Exhaustive and [[Highest TE by a date]]. See [[Searches in detail]].
-- **It credits waits your hours force.** If your hours make you wait to prestige, the eggs the farm lays meanwhile count toward your next ascension.
-- **Since release 4, it can try waiting on purpose, when asked.** After Check exactly is done on Fastest to 490 TE or Highest TE by a date, a button **Try waiting before each prestige** prices that route with a wait of 1 to 24 hours before each prestige. It takes several minutes or more, because it runs the full simulator a few hundred times.
+- **It searches whole-TE stops only.** Stopping short lost in every case tested, so a part-TE stop would only make every search bigger for nothing. This is true of the instant answer, Fast, Exact, Custom and [[Highest TE by a date]]. See [[Searches in detail]].
+- **It credits waits your Awake hours force.** If your Awake hours, or a No prestige day set in Setup, make you wait to prestige, the eggs the farm lays meanwhile count toward your next ascension. On a no-prestige day they count only up to the farm's silo time; a wait for Awake hours alone counts in full.
+- **Since release 4, it can try waiting on purpose, when asked.** Under a search's result (a Fast or Exact result on Fastest to 490 TE, any result on Highest TE by a date), a button **Try waiting before each prestige** prices that route with a wait of 1 to 24 hours before each prestige. Until Oct 23, 2026 the button sat under Check exactly, which is retired. It takes several minutes or more, because it runs the full simulator a few hundred times.
 - **It suggests a wait only when it is safe.** A wait must gain more than half an hour, and being 2 hours off either way must cost less than three times the gain. Otherwise it says to prestige as soon as you reach the stop.
-- **Set your hours first.** Without them, the waits assume you can shift eggs at any hour. Waits are not added to the bigger searches: trying them at every prestige of every route would multiply the cost many times over.
+- **Set your Awake hours first.** Without them, the waits assume you can shift eggs at any hour. Waits are not added to the bigger searches: trying them at every prestige of every route would multiply the cost many times over.
 
-**Later checks with hours (18 Oct 2026, the same test account).** These come from the first runs of the wait button's search:
+**Later checks with Awake hours (Oct 18, 2026, the same test account).** These come from the first runs of the wait button's search:
 
 - Priced at any hour, the best waits together gained about 9 hours.
-- With the player's hours on, the same idea gained only 44 minutes.
+- With the player's Awake hours on, the same idea gained only 44 minutes.
 - A wait 2 hours off the best cost 17 to 92 hours.
 
 So, for most players, the advice is:
@@ -81,7 +81,7 @@ So, for most players, the advice is:
 
 ## A related idea: ending a build early
 
-A second test, also 18 Oct 2026, asked whether a build should sometimes end before its last sale and start producing.
+A second test, also Oct 18, 2026, asked whether a build should sometimes end before its last sale and start producing.
 
 - **From about TE 350 (somewhere between 300 and 350 on both test accounts), it can help.** By then every delivery research is bought within 3 to 7 hours. The farm then waits on Curiosity, at about 38% of its peak laying rate, until Friday's sale. Ending the build at that point saved 1 to 3.6 days per ascension in those tests.
 - **Below that, it lost.** On the tested Egg Day routes, the build was not finished before the sale. The days on Curiosity were waiting for the discount on research that still raised peak laying. Ending early cost 80 to 570 hours there.
@@ -91,7 +91,7 @@ These figures are from two test accounts and a grid of start TEs and hours, so t
 
 ## See also
 
-- [[Instant answer]]: how routes are priced, and Check exactly
+- [[Instant answer]]: how routes are priced
 - [[Searches in detail]]: how each search walks the stops
 - [[Highest TE by a date]]: Egg Day and other deadlines
 - [[FAQ]]

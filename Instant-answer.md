@@ -1,6 +1,6 @@
 # Instant answer
 
-The instant answer prices every route from your TE to your goal in a second or two, using ascensions that were simulated ahead of time, then checks its routes against the full simulator on your own save.
+The instant answer prices every route from your TE to your goal in a second or two, using ascensions that were simulated ahead of time. Its numbers never change by themselves. To price routes with the full simulator on your own save, run a search under it: Fast, Exact or Custom.
 
 AutoAutoAP is an unofficial fan tool built on Joo's Auto Ascension Planner and the wasmegg tools. It is not affiliated with Auxbrain. Every number comes from Joo's simulator; the planner's job is choosing which TEs to ascend at.
 
@@ -10,10 +10,10 @@ A fresh ascension depends on two things: the TE you start from and the hour of t
 
 Only the build is simulated. The waiting after it is the simulator's own arithmetic, replayed exactly, so one start gives the time to every TE above it.
 
-A route is a chain of stops (the TEs you ascend at). The instant answer prices a route by chaining these lookups:
+A route is a list of stops (the TEs you ascend at). The instant answer prices a route by joining these lookups, one ascension after another:
 
 - Your first ascension comes from your save (see [[Build-up and low-TE accounts]]).
-- Each later ascension starts at the next whole hour and is looked up for its start TE and hour of the week. Inside the weekly sale it can also start at once, when that ends sooner.
+- Each later ascension starts at the next whole hour and is looked up for its start TE and hour of the week. Inside the weekly sale it can also start at once, when that ends sooner. With Awake hours set, a fresh ascension starts on the first whole hour from which its opening shifts fit inside your hours, and the card says so. (Measured on one account's own instant answer, hours 7 am to 11 pm, ascensions started at 7 pm or later: 31 of 56 were within an hour of the simulator before this rule, 52 after.)
 - Your real egg counts are carried from one ascension to the next, so where each egg stands is kept exact.
 - At each stop it takes the fastest of the build options for that stop, the way the simulator does.
 
@@ -26,7 +26,7 @@ Not literally every one, but a very wide range. Here is exactly what it covers a
 - **Every stop at every whole TE.** From each arrival it tries every TE above it, one TE at a time, up to the goal.
 - **Up to 12 ascensions.** The finder works out the best route for each number of ascensions from 1 to 12 in the same pass.
 - **Every build option** it has: 1, 2 or 3 sale weeks, with or without tier 13, picked per stop.
-- **Your own first ascension**, in whichever of the four ways Your setup says.
+- **Your own first ascension**, in whichever of the four ways Setup says.
 - **Start TEs from 120 to 489.** Above 489 there is no row, so your one ascension to the goal is simulated live instead.
 
 **How it keeps the work small**
@@ -36,57 +36,58 @@ The finder walks up through the TEs once. At each TE, for each number of ascensi
 **What it leaves out**
 
 - **Stops above about 360 TE that aren't the end.** A route never continues from a stop above 360. Past about TE 340 a build already lays at its full rate, so an extra stop only adds a prestige. In 650 tested routes no fastest route had a stop above 338. A route can still end above 360, and By a date routes can end there.
-- **Waiting to prestige.** Every fresh ascension starts on the next whole hour, never hours later on purpose. **Try waiting before each prestige** (see below) prices waits on request, and Prestige by (experimental) looks at later starts; see [[Highest TE by a date]].
-- **Starting at once, outside the sale.** Light prices that (see below).
+- **Waiting to prestige.** Every fresh ascension starts on the next whole hour, never hours later on purpose (apart from waiting for your Awake hours or your No prestige days, see below). **Try waiting before each prestige** (see below) prices waits on request, and Prestige by (experimental) looks at later starts; see [[Highest TE by a date]].
+- **Starting at once, outside the sale.** Fast, Exact and Custom start each ascension at once (see "On the hour or at once" below).
 - **A fourth sale week** in one build. Neither the instant answer nor the searches try it.
 - **Start TEs below 120.** There is no instant answer there. Highest TE by a date offers **Get a quick estimate** instead (see "No instant answer for your TE" below).
-- **Your hours, time off and dates to hit** (see below).
+- **Time off and dates to hit** (see "Awake hours, No prestige days, Time off and dates to hit" below).
 
-**How well it finds the best:** in a brute-force check of every route up to 4 ascensions (2.5 million ascensions priced), the finder had the same best TE for every number of ascensions. At that TE it landed 1 to 3 hours behind the best route before its polish. In a 6 Oct benchmark it was more than an hour behind brute force in 0.8% of cases.
+**How well it finds the best:** in a brute-force check of every route up to 4 ascensions (2.5 million ascensions priced), the finder had the same best TE for every number of ascensions. At that TE it landed 1 to 3 hours behind the best route before its polish. In a Oct 6 benchmark it was more than an hour behind brute force in 0.8% of cases.
 
 ## Whose gear
 
 There are three kinds of instant answer:
 
-- **Your own gear,** when one has been built for gear exactly like yours: the same artifacts and stones, epic research and colleggtibles. The page checks this every time. If your gear has changed since, it says so and uses the fully maxed one. Some are built for a gear combination seen on the board, used below TE 340, with the maxed one above that.
-- **Fully maxed gear,** for everyone else. Its waits run at your own peak delivery rate (the best delivery set your inventory can wear at full research). It assumes maxed epic research and colleggtibles, and says so if yours aren't.
+- **Your own gear,** when one has been built for gear exactly like yours: the same artifacts and stones, epic research and colleggtibles. The page checks this every time. If your gear has changed since, it says so and uses the fully maxed one. Some are built for a gear combination seen on the Leaderboard, used below TE 340, with the maxed one above that.
+- **Fully maxed gear, adjusted to yours,** for everyone else. The page moves the maxed instant answer to your gear: weaker earnings gear counts as starting a few TE lower, and delivery is scaled to your own rate. One amber note says so: "Your gear isn't one the instant answers were built for, so this answer is the fully maxed one adjusted to your gear's rate (about 1–2% off per ascension). Over a whole route that adds up: in checks on one account, the route it picked finished up to about 5 days later than shown. Fast gives your real date."
 - **Nearby gear,** used as a bracket on maxed gear: the page also prices your route on the nearest stronger and the nearest weaker gear set it has, and says your date likely falls between them. Not on phones or small machines.
 
 The files are named by a scrambled code made in your browser, so nobody can tell whose gear a file was built from, and fetching one sends no player ID. (Your player ID does go to the game's server, through a relay, to load your save.) See [[Privacy and security]].
 
-**Where the delivery-rate shortcut stops working.** From about TE 340 every build reaches full research, so only your delivery rate matters and scaling by it is exact. Below 340 your earnings set changes how much research a build gets through, which a delivery rate can't capture. The page warns you when your gear differs. Measured on a test account with slightly weaker gear, priced on maxed gear: ascensions were off by a median 0.48% from TE 200-299 (worst 10.8%) and 0.97% from TE 120-199 (1 in 10 over 6%).
+**Where the adjustment is weakest.** From about TE 340 every build reaches full research, so only your delivery rate matters. Below that, your earnings set changes how much research a build gets through, so the adjusted answer is rougher there. Run a Fast search for your own times.
 
 ## What you see
 
-- **The green card.** On Fastest to 490 TE it shows the fastest route, when it reaches your goal, and how many ascensions. On Highest TE by a date it shows the highest TE by your date and the time to spare.
-- **One row per number of ascensions,** inside the card. Each row has the instant answer's date, how far behind the fastest it is, the exact date on your account once Check exactly has run, the route, and a Simulate this plan button. Rows show up to one count past the best. "Show more ascension counts" opens the rest. A row can say "about the same: one more prestige for no gain".
-- **Filters:** "At most N ascensions" (any number, or 1 to 12), and "Works inside my hours" when you use Let me pick my hours. Both are remembered in this browser.
+The instant answer sits in a folding section titled **Instant answer**, at the top of Fastest to 490 TE and Highest TE by a date. Everything on it is the instant answer's own estimate: nothing on the card prices a route on your account.
+
+- **The green card.** On Fastest to 490 TE it shows when the fastest route reaches your goal, how many days and ascensions it takes, and the route. On Highest TE by a date it shows the highest TE by your date, the time to spare (marked **tight** under a day), the route and when it gets there. Both are labelled "instant answer".
+- **When each step happens,** a folded line in the green card: for each ascension, when you prestige and when its stop is reached, to the hour. A prestige that waits says so: it waits for your Awake hours, or past your No prestige days. Each egg shift is in Simulate this plan.
+- **One line under the card:** "These are instant answers, worked out ahead of time. For an answer priced on your account (your awake hours, your current ascension, your gear), run Fast, Exact or Custom below."
+- **Every number of ascensions,** a table under the card. On Fastest each row has the count, when it reaches the target, how far behind the fastest it is, and the route. On Highest TE by a date each row has the count, the TE and time to spare, when it is reached, and the route. Rows show up to one count past the best. "Show more ascension counts" opens the rest. A row can say "about the same: one more prestige for no gain".
+- **Filters:** "Ascensions from … to …" (blank is any number; it was "At most N ascensions" until Oct 24, 2026), and "Works inside my awake hours" when you have set Awake hours. Both are remembered in this browser.
 - **Prefer fewer ascensions,** a line above the rows (see below).
-- **The arrow (›) on a row,** once Check exactly has priced it: it opens that route's timeline (see "The route timeline" below). The "Check exactly: each ascension on the hour" timeline comes first, then Light's "each ascension at once" when Light has priced the route.
-- **Follow this route**, on the green card and on each row, makes [[My runs]]' Right now follow that route for this goal instead of the checked one. It shows "Following ✓" on the route you follow.
-- **Simulate this plan** opens the route in Single run (Joo's Classic planner, which was called Your plan) and simulates every shift on your save. After Check exactly it opens the checked route (By a date, the one that really makes the date on your account) and passes along the checked legs, for your time off and the first ascension's build. Before Check exactly the route is only the estimate, and Single run can finish it days later; see [[FAQ]]. So the button says when that is the case, in a small note under it:
-  - "Instant answer's estimate on standard gear; press Check exactly first", until Check exactly has priced that route (on a phone, until you press it);
-  - "This route couldn't be priced on your account", when Check exactly tried and failed;
-  - on Highest TE by a date, "This route misses the date on your account", on a row the exact check found misses the date.
-  Once the route is priced, the note goes away.
-- **What if you had maxed gear? (all legendary + T4 stones)**, a folded line under the rows. Open it and the page finds your route again on the maxed instant answer, from your own start and first ascension, and says it in one line: on Fastest, for example, "With maxed gear: 490 on [date], [n] d sooner than your gear"; By a date, the TE you'd reach by then instead of yours. Once Check exactly has run, it also gives the exact figure on your account. It's a ballpark: it assumes you have the gear from your next prestige and uses the maxed instant answer, with maxed epic research and colleggtibles. If your gear is already maxed, it says so.
+- **Follow this route**, on the green card and on each row, makes [[My runs]]' Right now follow that route for this goal. It shows "Following ✓" on the route you follow. With the planner's server reachable, the route you follow is also saved online, so your other devices see it, and My runs keeps its earlier versions with **Restore**. See [[My runs]].
+- **Simulate this plan**, on the green card and on each row, opens the route in Single run (Joo's Classic planner, which was called Your plan) and simulates every shift on your save, from the plan start the answer was worked out from and with your time off. The route is only the instant answer's estimate, so Single run can finish it later than the card says; see [[FAQ]]. For a route priced on your account, run a search and use its result.
+- **What if you had maxed gear? (all legendary + T4 stones)**, a folded line under the rows. Open it and the page finds your route again on the maxed instant answer, from your own start and first ascension, and says it in one line: on Fastest, for example, "With maxed gear: 490 on [date], [n] d sooner than your gear"; on Highest TE by a date, the TE you'd reach by then instead of yours. It's a ballpark: it assumes you have the gear from your next prestige and uses the maxed instant answer, with maxed epic research and colleggtibles. If your gear is already maxed, it says so.
+- **A pointer to a search's result.** Once a Fast, Exact or Custom search has a finished result for the same goal on this save, one line at the top of the section says so, for example "Fast found 312 TE on your account. See it ↓". It is the only thing on the card a search changes.
+- **The last instant answer** for the same save, setup and filters shows at once on your next visit ("Saved from …"), with **Work it out again**.
 
 ## Prefer fewer ascensions
 
-Some players would rather do one or two fewer prestiges for a small cost. **Prefer fewer ascensions** lets the green card lead with the route with the fewest ascensions that is still within a margin of the best. It is **Off** by default, and your choice is remembered in this browser, one for each screen.
+Some players would rather do one or two fewer prestiges for a small cost. **Prefer fewer ascensions** lets the green card lead with the route with the fewest ascensions that is still within a margin of the best. It is on by default: **within 12 h** on Fastest to 490 TE (any target) and **same TE** on Highest TE by a date (Egg Day too). Your own pick, Off included, is remembered in this browser, one for each screen. With Release 6 the defaults changed from Off, and every earlier pick was reset once, Off included.
 
 - **Fastest to 490 TE:** a margin in time: **Off**, **within 12 h**, **within 1 day**, **within 2 days**, or **custom…** (hours or days).
 - **Highest TE by a date:** a margin in TE: **Off**, **same TE**, **within 1 TE**, **within 2 TE**, or **custom…**. "Same TE" means the fewest ascensions that still reach the highest TE, with some time to spare.
 
-The help line under it says: "Picks the route with the fewest ascensions that is still within that margin of the fastest. It only changes which route the green box shows." (By a date it says "highest TE".) A tie on the count goes to the better route.
+The help line under it says: "Picks the route with the fewest ascensions that is still within that margin of the fastest. It only changes which route the green box shows." (On Highest TE by a date it says "highest TE".) A tie on the count goes to the better route.
 
-When the card leads with a shorter route, a line says what it costs and saves, for example "~3 h slower than the fastest ([date]), and 1 fewer ascension: 1 fewer prestige." By a date it reads like "1 TE below the highest (248, 6 ascensions), and 1 fewer ascension." Shifts saved are counted only when Check exactly has kept both routes' shifts. **Show the fastest instead ›** (By a date, "Show the highest TE instead ›") switches back for now without changing the setting. When nothing with fewer ascensions fits, a muted line says so, for example "No route with fewer ascensions is within 1 day."
+When the card leads with a shorter route, a sentence says so, for example "The box shows the route with the fewest ascensions that finishes within 12 h of the fastest." Then a line says what it costs and saves, for example "~3 h slower than the fastest ([date]), and 1 fewer ascension: 1 fewer prestige." On Highest TE by a date it reads like "1 TE below the highest (248, 6 ascensions), and 1 fewer ascension." **Show the fastest instead ›** (on Highest TE by a date, "Show the highest TE instead ›") switches back for now without changing the setting ("Showing the fastest for now; Prefer fewer ascensions is still on.", with **Show the fewest-ascensions route ›** to go back). When nothing with fewer ascensions fits, the card shows the best route and says nothing about it.
 
-It only changes which route the card shows. What is searched and priced stays the same, and Nearby routes, Exhaustive and Check exactly keep their own best. [[My runs]]' Right now changes only if you press **Follow this route** on the card.
+It only changes which route the card shows. Fast, Exact and Custom keep their own best. A few things follow the card's route: until you set them yourself, the search's ascension limits run from 3 to one more than the count the card leads with; the "Prestige by" line is worked out on it; and [[My runs]]' Right now, while it shows the instant answer, uses it too, as does the instant answer shared with your runs.
 
 ## The route timeline
 
-The arrow on a route opens its timeline. It is the same on the instant answer's rows, Highest TE by a date, Fastest's leg table, [[My runs]] (Right now and the latest run) and the search results. Nothing is worked out for it: it reads the legs the simulator kept.
+The arrow on a priced route opens its timeline. It is the same on a search's results (Fastest's ascension table, Highest TE by a date's result card) and on [[My runs]] (Right now and the latest run). The instant answer's own rows have no timeline, because nothing on them was simulated; its green card has "When each step happens" instead. Nothing is worked out for the timeline: it reads the ascensions the simulator kept.
 
 Each ascension is one line: "A2 → 230 TE · reached Nov 5 at 4:00 pm". Open it and it lists every step of that ascension in order, the way Single run labels them:
 
@@ -94,9 +95,9 @@ Each ascension is one line: "A2 → 230 TE · reached Nov 5 at 4:00 pm". Open it
 
 That is the step's code, the egg, when the farm moves onto it, how long it is laid, and the egg's TE when the farm moves off it. A typical ascension reads C1, I1, K1 (or K1, I1), C2, K2, R1, C3, H1, K3, C4, I2, R2, H2. Under the list, one small line gives each egg's first and last time in that ascension, with its TE.
 
-A step with nothing laid says "(no laying: artifact swap / build step)". The usual one is **H1, 0 seconds**: the plan shifts to Humility only to swap to the production artifact set, and shifts straight on to Kindness (K3) in the same instant. Shifting and swapping artifacts take no time in the simulator. Both shifts are real and both are paid for. With your hours set, K3 can wait for your window, and then H1 lasts that wait instead.
+A step with nothing laid says "(no laying: artifact swap / build step)". The usual one is **H1, 0 seconds**: the plan shifts to Humility only to swap to the production artifact set, and shifts straight on to Kindness (K3) in the same instant. Shifting and swapping artifacts take no time in the simulator. Both shifts are real and both are paid for. With Awake hours set, K3 can wait for your window, and then H1 lasts that wait instead.
 
-If the legs were priced before the planner kept each egg's TE, the timeline shows the times without the TE. If the route's legs weren't kept at all, it says so, and on My runs a **Work them out** button prices that one route (about half a minute).
+If the ascensions were priced before the planner kept each egg's TE, the timeline shows the times without the TE. If the route's ascensions weren't kept at all, it says so, and on My runs a **Work them out** button prices that one route (about half a minute).
 
 ### What the shift codes mean
 
@@ -129,117 +130,118 @@ The TE for a stop is shared out one TE at a time to whichever egg needs the fewe
 
 ## Notes under the answer
 
-The instant answer tells you when something may make it less accurate:
+The instant answer shows one line under the answer for the most important caveat in effect, with **Why? ›** listing them all. Notes it can give:
 
 - **This account stalls.** The page measures how long a fresh ascension on your save sits on its first Integrity shift, the same check every search runs before it starts. Over an hour, the routes show with a note that their times include that wait. Over a week, no routes are shown, because every date would be that wait and not a plan. It shows your Clothed TE against the roughly 225 that accounts get through at.
 - **Gear differs:** your earnings set or delivery is not the gear it was built on, and the route starts below about TE 340.
 - **Epic research or colleggtibles not maxed** (on the maxed instant answer).
-- **Not in the instant answer's routes:** your playing hours, time off or dates to hit, when you have set any.
+- **Not in the instant answer's routes:** your time off or dates to hit, when you have set any ("Fast, Exact and Custom include them"). Your Awake hours and No prestige days are in it (see below).
 - **Low-TE opening,** for accounts below TE 120 (see [[Build-up and low-TE accounts]]).
-- **No instant answer,** below TE 120 or when none exists for your TE yet (see "No instant answer for your TE" above).
+- **No instant answer,** below TE 120 or when none exists for your TE yet (see "No instant answer for your TE" below).
 - **An older simulator:** when the instant answer was simulated with an older version of the simulator than the page runs.
+- **It couldn't be loaded:** "The instant answer couldn't be loaded." with **Retry**, or, when the site was updated while the tab was open, a message to reload the page.
+- **It couldn't be shown:** "The instant answer couldn't be shown: something went wrong drawing it on this page. Show it again, or use Fast, Exact or Custom below." with **Show it again** and a closed **Details** fold (the error, with any ID and address query removed).
 
-Search results (Nearby routes and Exhaustive) have their own health box: a red "This result contradicts itself" box when the numbers can't be right, or an amber "Worth checking" box for warnings. See [[Search nearby]].
+Search results (Fast, Exact and Custom) have their own health box: a red "This result contradicts itself" box when the numbers can't be right, or an amber "Worth checking" box for warnings. See [[Fast and Exact|Search nearby]].
 
-## Check exactly
+## Pricing a route on your account
 
-Check exactly runs the instant answer's routes through the full simulator on your save, ascending on the hour as shown. It fills in the "Exact, your account" column by itself after the answer appears (on a phone or small machine, only when you press it). It takes about 10 to 40 seconds a route. In players' records so far, a whole check took a median of 45 seconds (20 checks). That's the number to plan around.
+The instant answer is an estimate. To price routes with the full simulator on your own save, run a search in the **Search** card under it (see "The search under it" below). Fast, Exact and Custom run each route they try through the full simulator, ascending at once, on your Awake hours. That takes about 10 to 40 seconds of one processor core a route.
 
-By a date, if a route misses the date on your account, Check exactly also tries the same stops with a lower last stop.
+Until Oct 23, 2026 a **Check exactly** button priced the instant answer's own rows on your save and filled in an "Exact, your account" column. It is gone, and the instant answer's numbers no longer change. Older saved results may still show "simulator check" for it.
 
-When it's done it says which hours and time off it priced with, for example "Priced with any hour, no time off". Under the answer, a **One more TE (n)** line says how much later the next TE would come: from what the run itself priced, or else "if you keep laying the same egg at the final rate". Another egg would need a shift, which starts the farm again from one chicken, so it only counts the egg being laid.
+A search's result says which Awake hours and Time off it priced with, for example "Priced with any hour, no time off". Under the result, a **One more TE (n)** line says how much later the next TE would come: from what the run itself priced, or else "if you keep laying the same egg at the final rate". Another egg would need a shift, which starts the farm again from one chicken, so it only counts the egg being laid.
 
-**Why it can differ from the estimate:**
+**Why a search's result can differ from the estimate:**
 
 - Your gear isn't the gear the instant answer was built on (see above).
-- Your hours, time off and dates to hit go into Check exactly but not into the instant answer. With your hours on, Check exactly also prices each row's next-best route (see below).
+- Your time off and dates to hit go into the searches but not into the instant answer.
+- With Awake hours, an ascension's first shifts can wait in ways the instant answer can't time. A search simulates them.
 - Your first ascension and any low-TE opening are simulated in full.
+- A search starts each ascension at once (see the next paragraph).
 
-**On the hour or at once.** The instant answer and Check exactly start each fresh ascension on the next whole hour (inside the sale, at once when that ends sooner). A search starts it the moment the last one ends. Most of the time that's a fraction of an hour. But a start just before or after a sale deadline can move a single route by days. So ascend at the times the plan shows.
+**On the hour or at once.** The instant answer starts each fresh ascension on the next whole hour (inside the sale, at once when that ends sooner). A search starts it the moment the last one ends. Most of the time that's a fraction of an hour. But a start just before or after a sale deadline can move a single route by days. So ascend at the times the plan shows.
 
 ## Try waiting before each prestige
 
-Once Check exactly has finished, the green card has a **Try waiting before each prestige** button, on Fastest to 490 TE and on Highest TE by a date. It runs only when you press it, because it prices the route a few hundred times on the full simulator (several minutes or more). Stops stay whole TE; this only asks whether to prestige a few hours after you reach a stop, with the old farm laying meanwhile.
+A search's result card has a **Try waiting before each prestige** button, on Fastest to 490 TE (under a Fast or Exact result) and on Highest TE by a date. Until Oct 23, 2026 it sat on the instant answer's card. It runs only when you press it, because it prices the route a few hundred times on the full simulator (several minutes or more). Stops stay whole TE; this only asks whether to prestige a few hours after you reach a stop, with the old farm laying meanwhile.
 
 - It prices the route with a wait of 1 to 24 hours before each prestige, one prestige at a time, then the waits together.
-- It uses the hours in Your setup. With no hours set (or with egg shifts that don't wait for them) it warns: "These waits assume you can shift eggs at any hour. Set your hours in Setup first: with real hours, long waits usually lose."
+- It uses the Awake hours in Setup. With none set (or with egg shifts that don't wait for them) it warns: "These waits assume you can shift eggs at any hour. Set your awake hours in Setup first: with real awake hours, long waits usually lose."
 - It suggests only safe waits. A wait is suggested only when it gains more than half an hour **and** being 2 hours off costs less than three times the gain. Otherwise the line reads "prestige as soon as you reach it", with why.
 - A suggestion is a clock time, for example "After 222 (reached [date]): prestige at [date], 10:34 pm (wait 1 h). Finishes 1.5 h sooner." A wait held back says why, for example "After 222 (reached [date]): prestige as soon as you reach it. (Waiting 1 h gains 44 min, but 2 h later costs 92 h.)"
 - **Stop** keeps what was priced so far.
 
-Why so careful: waits are needle-sharp. On one test save with the player's hours, the best waits gained 44 minutes, while a wait 2 hours off cost 17 to 92 hours. Waits priced at any hour gained 8.9 hours there and lost it all once the shifts waited for the player's hours. That is one account, so treat a suggested wait as a hint, and set your hours first.
+Why so careful: waits are needle-sharp. On one test save with the player's Awake hours, the best waits gained 44 minutes, while a wait 2 hours off cost 17 to 92 hours. Waits priced at any hour gained 8.9 hours there and lost it all once the shifts waited for the player's Awake hours. That is one account, so treat a suggested wait as a hint, and set your Awake hours first.
 
-The command line has the same check: `--try-delays` prices one route (`--stages` and `--final`) with the same rule and the same words. Give it your hours (`--sleep-from`, `--sleep-until`), or it warns. See [[Long runs]].
+The command line has the same check: `--try-delays` prices one route (`--stages` and `--final`) with the same rule and the same words. Give it your Awake hours (`--sleep-from`, `--sleep-until`), or it warns. See [[Long runs]].
 
 ## No instant answer for your TE
 
 Below TE 120 (or when no instant answer exists for your TE yet), the card says "No instant answer below TE 120." or "No instant answer for your TE yet." and offers what to do instead.
 
-- **On Highest TE by a date:** a **Get a quick estimate (about 10-15 min)** button. It runs a quick scan of 1 to 5 ascensions, then Nearby routes near its best, held to about 15 minutes on your machine. If the best route sits on the edge of a box and time is left, it widens that box once by itself. Stop keeps the best route so far. Afterwards a note says "This is a quick estimate" and points to **Widen and run again** or Exhaustive to look further.
-- **On Fastest to 490 TE:** the quick estimate is on Highest TE by a date, and an **Open Highest TE by a date** button takes you there. Nearby routes still runs on Fastest, from a route spaced out from your TE.
+- **On Highest TE by a date:** a **Get a quick estimate (about 10-15 min)** button. It runs a quick scan of 1 to 5 ascensions, then a Fast search near its best, held to about 15 minutes on your machine. If the best route sits on the edge of a box and time is left, it widens that box once by itself. Stop keeps the best route so far. Afterwards a note says "This is a quick estimate" and points to **Widen and run again** or Custom to look further.
+- **On Fastest to 490 TE:** the quick estimate is on Highest TE by a date, and an **Open Highest TE by a date** button takes you there. Fast and Exact still run on Fastest, from a route spaced out from your TE.
 
 More on low-TE accounts: [[Build-up and low-TE accounts]].
 
-## Hours, time off and dates to hit
+## Awake hours, No prestige days, Time off and dates to hit
 
-The instant answer does not model your hours or time off. With "Works inside my hours" ticked, it only keeps routes where every prestige falls inside your hours. It doesn't add any waiting for them. It also ignores dates to hit.
+Setup has three kinds of "not now", one name each:
 
-Check exactly and Light do model them: each prestige and egg switch waits for your awake window, the farm keeps laying while it waits, and time off is planned the same way.
+- **Awake hours.** You are on the virtue farm but can shift or prestige only inside these hours. When you set them, **Works inside my awake hours** is ticked by default (once you untick it yourself, it stays unticked). Ticked, each prestige waits for your Awake hours and the times shown include the wait; the farm keeps laying meanwhile. With Setup's shifts waiting for your Awake hours too (the default), the egg shifts inside each ascension wait as well. A stop reached late in your day can wait for the next morning to prestige, and the card says so. When an ascension's first shifts take longer than your Awake hours last, it says the answer is less certain: a search simulates them.
+- **No prestige days.** Days you stay on the virtue farm but won't prestige. Egg shifts still happen on them. The instant answer keeps them, ticked box or not: a prestige that would land on one waits for the next allowed time, and the farm keeps laying until its silos run out (the times shown include the wait). The "Prestige by" line doesn't know them; Fast, Exact and Custom do.
+- **Time off.** Days off the virtue farm, on the home farm. Nothing is earned on virtue while you are away: the ascension in progress ends when the time off starts, keeping the TE it reached, and coming back is a complete rebuild. Time off is not in the instant answer, and neither are dates to hit. A note says so, and Fast, Exact and Custom include them.
 
-### With your hours on, the next-best route is checked too
+With Awake hours that limit when you can prestige, a line under the card says: "With awake hours on, a prestige even a few minutes off the time shown can move your finish by days, so prestige at the time shown."
 
-When you pick your hours, each egg shift inside an ascension waits for them as well as each prestige. (That is the default. Only a run or link saved with shifts not waiting shows a note in Your setup with **Make them wait too**.) The instant answer can't see those held shifts, and they can move a route by several hours. That is enough to swap two routes that were nearly tied.
+Until Oct 23, 2026, with Awake hours on, Check exactly also priced each row's next-best route, because held shifts could swap two nearly tied routes. On one tester's save (Egg Day, 7:00 am to 11:00 pm), held shifts moved routes by 4 to 7 hours, and the route the instant answer ranked second had 16.8 hours to spare on the account against its pick's 10.4. That is one example, not a measured rate. A search prices your Awake hours in full, so run one when routes are close.
 
-So with your hours on, Check exactly and Light also price each row's **next-best route**: the route the instant answer ranked second for that number of ascensions. The better of the two on your account leads the row, and Simulate this plan, the timeline and the saved plan on [[My runs]] use it.
+## The search under it
 
-- A muted line under the counts says: "Your hours move shifts inside each ascension, which the instant answer can't see; Check exactly decides."
-- When the second route wins, a small grey note under that row says so, for example "A route the instant answer ranked second finishes sooner with your hours (its pick 161 198 224 248 is 0.27 days later)". By a date it can say the second route makes the date, reaches more TE, or has more to spare.
-- Fastest needs the second route to finish more than a minute sooner. A tie stays with the instant answer's pick.
-- It costs about one more route per row, so Check exactly takes a little longer. Light's progress line counts these as well ("next-best route").
-- With any hour, nothing changes: only each row's own route is priced.
+Under the instant answer is one **Search** card. It says: "Checks the instant answer harder, with the full simulator on your save. Pick how hard to look; your choice is remembered." Pick one of three under "How to search":
 
-Why it exists: on one tester's save (Egg Day, 7:00 am to 11:00 pm), held shifts moved routes by 4 to 7 hours. The instant answer's pick had 10.4 hours to spare on the account, while the route it ranked second had 16.8 hours. That is one example, not a measured rate.
+- **Fast** ("usually close to the best"): a search around the instant answer's route. It is picked before your first choice.
+- **Exact** ("a second opinion"): a wider search around it, priced the same way.
+- **Custom** ("to prove it in your boxes"): every route in boxes you set.
 
-## The Stronger check
+Your pick is remembered for each screen in this browser, and it locks while a search runs. Nothing runs by itself: press **Run** (it reads Run Fast, Run Exact or Run Custom). Tick **Send the result to the Leaderboard when it finishes** under it to send the result too; until Release 6 that was a second button, Find and submit. Each option says what it does, how long it should take on your computer, and what it can miss. See [[Fast and Exact|Search nearby]] and [[Custom|Exhaustive]].
 
-Under the answer is a box with four levels: Light, Fast, Exact and Very high.
+On Fastest, after a search, an amber note can say the instant answer has a route with a different number of ascensions that may finish sooner. Its **Price this route** button fills Custom's first box with that route's stops and opens Custom; press **Run Custom** to price it with the full simulator.
 
-- **Light** runs by itself after Check exactly. It prices the instant answer's routes ascending at once, on your hours, and prices your own earlier routes for the same goal on your save as it is now. It doesn't look for new routes.
-- **Fast, Exact and Very high** do the same, then run Nearby routes, a search near the instant answer's route. See [[Search nearby]].
-
-Anything that beats the instant answer shows as "Best now".
+The four-level bar (Light, Fast, Exact, Very high) and the Nearby routes and Exhaustive tabs were replaced by this card on Oct 22 and 23, 2026. Light, which ran by itself after Check exactly, is gone. Older runs may be labelled "Instant answer" (the retired Light level) or "Exact (wider)" (the retired Very high, which says "This run used Exact (wider).").
 
 ## How accurate it is
 
-From Science › How it works (updated 13 Oct 2026). Every sample here is small.
+From Science › How it works (updated Oct 13, 2026). Every sample here is small.
 
-- **Whole routes on the gear they were built for:** the same as the simulator to the second when ascending on the hour. Checked on routes of 1 to 10 ascensions (1 Oct).
-- **Real ascensions from the board, from TE 300 up:** median error 0.00%, 99 in 100 within 0.69%, worst 1.13% (4,367 ascensions, priced the site's way, 1 Oct).
-- **Real ascensions on gear matched to the player:** median within 0.15% in every TE band, for ten accounts' instant answers (2-7 Oct).
-- **Against Check exactly, same save:** each ascension within 0.09%, each route within 1.5 hours, and the same best route and TE by Egg Day every time. That's three checks from one test account on 10 Oct.
-- **Against long searches:** the best TE for each number of ascensions (1 to 4) matched in every run with comparable settings. Whole routes were a median 1 to 1.5 hours apart, but 3 to 5 days apart on 1 to 3% of routes (a test account's 11 search CSVs, 10 Oct).
-- **Against players' own searches:** on 36 submitted runs, the instant answer found a route at least as fast as the run's best every time (2-7 Oct). One miss is known, where brute force found a route 12 hours better.
+- **Whole routes on the gear they were built for:** the same as the simulator to the second when ascending on the hour. Checked on routes of 1 to 10 ascensions (Oct 1).
+- **Real ascensions from the Leaderboard, from TE 300 up:** median error 0.00%, 99 in 100 within 0.69%, worst 1.13% (4,367 ascensions, priced the site's way, Oct 1).
+- **Real ascensions on gear matched to the player:** median within 0.15% in every TE range, for ten accounts' instant answers (Oct 2-7).
+- **Against the full simulator on the account (then called Check exactly), same save:** each ascension within 0.09%, each route within 1.5 hours, and the same best route and TE by Egg Day every time. That's three checks from one test account on Oct 10.
+- **Against long searches:** the best TE for each number of ascensions (1 to 4) matched in every run with comparable settings. Whole routes were a median 1 to 1.5 hours apart, but 3 to 5 days apart on 1 to 3% of routes (a test account's 11 search CSVs, Oct 10).
+- **Against players' own searches:** on 36 submitted runs, the instant answer found a route at least as fast as the run's best every time (Oct 2-7). One miss is known, where brute force found a route 12 hours better.
 
-**Below about TE 340 on maxed gear,** it can be a day or more out over a long route, and off by a TE on a date. Use Check exactly, or the Nearby gear bracket.
+**Below about TE 340 on maxed gear,** it can be a day or more out over a long route, and off by a TE on a date. Run a Fast search, or look at the Nearby gear bracket.
 
-## Why a Fast Nearby routes search can still beat it
+## Why a Fast search can still beat it
 
-The instant answer is very good at finding the right stops, but a short Nearby routes search at Fast can still finish sooner because it:
+The instant answer is very good at finding the right stops, but a short Fast search can still finish sooner because it:
 
 - prices the exact setup with the full simulator, not the instant answer's estimate;
 - tries routes the instant answer didn't list, including stops moved by a TE or a few;
 - tries other numbers of ascensions within your limits;
 - starts each ascension at once, not on the hour.
 
-In players' runs so far (13 Oct 2026, a small sample), a short Fast search on Fastest to 490 TE found a route at least a day sooner in 9 of 12 runs. Some of that gap comes from how the instant route is priced. The search priced the instant route ascending at once, and near a sale deadline that can cost days. Leaving out two likely cases of this, it was 7 of 10. In one set of runs the instant answer was capped by the player's own "At most 5" filter. Longer searches (Exact, Very high, Exhaustive) rarely added more than a short one.
+In players' runs before Oct 23, 2026, on about 5 accounts, a short Fast search on Fastest to 490 TE often found a route at least a day sooner than the instant answer's. Treat that as an upper bound: part of the gap came from how the old instant answer's route was priced (the search priced it ascending at once, and near a sale deadline that can cost days), and it has not been measured again since. Longer searches (Exact, the old Very high, and Custom) rarely added more. That sample is small.
 
-On Highest TE by a date, no search has beaten the instant answer's TE yet (22 paired runs from 4 real players, none above TE 250).
+On Highest TE by a date, no search up to Oct 13, 2026 beat the instant answer's TE, but that rests on only 2 like-for-like runs from one save starting below TE 150. Both reached the same TE; one was a 43.7-hour search, and a 7-minute one found the same route. That sample is very small.
 
 ## See also
 
 - [[Getting started]]
-- [[Search nearby]]
-- [[Exhaustive]]
+- [[Fast and Exact|Search nearby]]
+- [[Custom|Exhaustive]]
 - [[Highest TE by a date]]
 - [[Build-up and low-TE accounts]]
 - [[Privacy and security]]

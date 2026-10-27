@@ -1,6 +1,6 @@
 # Joo fork: Find a run
 
-A second site, live at <https://egg-joo.williamstest.fyi/>, that runs Joo's own planner unchanged and adds one tab, **Find a run**, with instant routes and an exact check on Joo's simulator.
+A second site, live at <https://egg-joo.williamstest.fyi/>, that runs Joo's own planner unchanged and adds one tab, **Find a run**, with an instant answer and an exact check on Joo's simulator.
 
 ## What it is
 
@@ -12,11 +12,11 @@ It is for players who want Joo's planner and its results, with a quick way to pi
 
 ## How it differs from the main planner
 
-**A different simulator.** The main planner's Single run is Joo's planner with a few marked edits around it (see [[Single run vs Joos Auto AP]]). The main planner has not yet taken in PR #717. So the two sites can give different times for the same route.
+**A different simulator.** The main planner's Single run is Joo's planner with a few marked edits around it (see [[Single run vs Joos Auto AP]]). Since Oct 21, 2026 the main planner also runs Joo's newer code, but with those edits (its opening, for example, takes PR #717's rounds by default). So the two sites can give different times for the same route.
 
-**Different inputs can matter more.** On 18 Oct 2026, a test account's route came out about three months apart on the two sites. The cause was the inputs, not the code: one run started from the TE already claimed, leaving out the TE still waiting to be claimed. Given the same inputs, the two simulators finished within about two minutes of each other. If the sites disagree, check the start TE and the save's time first.
+**Different inputs can matter more.** On Oct 18, 2026, a test account's route came out about three months apart on the two sites. The cause was the inputs, not the code: one run started from the TE already claimed, leaving out the TE still waiting to be claimed. Given the same inputs, the two simulators finished within about two minutes of each other. If the sites disagree, check the start TE and the save's time first.
 
-**Its own instant answer.** Find a run's routes come from a precomputed table built for maxed gear, from TE 75 to TE 339. Spot checks of 51 of its cells, across that range and at five hours of the week, matched Joo's simulator exactly (19 Oct 2026). Your own delivery rate is scaled in, as on the main planner's [[Instant answer]].
+**Its own instant answer.** Find a run's routes come from a precomputed table built for maxed gear, from TE 75 to TE 339. Spot checks of 51 of its cells, across that range and at five hours of the week, matched Joo's simulator exactly (Oct 19, 2026). Your own delivery rate is scaled in, as on the main planner's [[Instant answer]].
 
 ## What it shares with the main planner
 
@@ -30,8 +30,8 @@ It is for players who want Joo's planner and its results, with a quick way to pi
 
 - **No hours or time off.** Every route is "any hour": each ascension starts on the next whole hour after the last one ends, day or night. Joo's planner does not plan around playing hours yet.
 - **Filters are coming.** The Filters box (number of ascensions, no starts between 10 pm and 5 am, dates to avoid, gear) is shown but switched off until Joo's planner supports playing hours.
-- **No searches beyond the instant answer.** No Nearby routes, Stronger check, Exhaustive, Prestige by, or Try waiting before each prestige.
-- **No leaderboard.** The site sends nothing to the main planner's board and reads nothing from it.
+- **No searches beyond the instant answer.** No Fast, Exact or Custom search, no Prestige by, and no Try waiting before each prestige.
+- **No leaderboard.** The site sends nothing to the main planner's Leaderboard and reads nothing from it.
 - **No answer outside the table.** Below TE 75 or above TE 339 the card says there is no instant answer yet. The Auto Planner tab still works as always.
 
 ## How to use it
@@ -42,7 +42,7 @@ It is for players who want Joo's planner and its results, with a quick way to pi
 4. **Check the setup line.** It says how old your save is, and that the setup is any hour with no time off. **Edit setup** opens Joo's own form on the Auto Planner tab (start time, time zone).
 5. **Read the rows.** Each row is one number of ascensions: the route, when it finishes (or the TE it reaches by your date), and how far it is behind the best row. The times are estimates until you check a route exactly.
 6. **Open a row** to see each ascension's start and end.
-7. **Press Check exactly** to run Joo's own simulator on that route. It takes about a minute on a computer and a few minutes on a phone (keep the page open). The estimates are then replaced by exact times, with the instant estimate and the difference shown beside them. The first ascension uses the row's build. Later ones use Joo's pick, the fastest build. In one browser test on 19 Oct 2026, the result matched Joo's own Auto Planner to the second on all four ascensions.
+7. **Press Check exactly** (Find a run's own button; the main planner retired its Check exactly on Oct 23, 2026) to run Joo's own simulator on that route. It takes about a minute on a computer and a few minutes on a phone (keep the page open). The estimates are then replaced by exact times, with the instant answer's estimate and the difference shown beside them. The first ascension uses the row's build. Later ones use Joo's pick, the fastest build. In one browser test on Oct 19, 2026, the result matched Joo's own Auto Planner to the second on all four ascensions.
 8. **Pick what to do next:**
    - **Import into the planner** puts the route into Joo's Target TE boxes on the Auto Planner tab and runs it there.
    - **Save this plan** adds it to Saved runs.

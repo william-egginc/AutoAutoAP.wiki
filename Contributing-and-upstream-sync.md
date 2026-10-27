@@ -36,15 +36,15 @@ Also gitignored: `dist/`, `dist-search/` (CLI build), `.env.local`, and every `*
 
 ### Versions
 
-- **pnpm**: the root `packageManager` pins `pnpm@11.11.0`. `netlify.toml` says why the pin is load-bearing: "pnpm 8 resolves two copies of vue and the built app silently drops the ui/ components". `scripts/pc/README.md` also uses pnpm 11 (`npx -y pnpm@11.11.0 ...`). The planner README's "pnpm 8+" requirement is older than that.
-- **Node**: `netlify.toml` pins `NODE_VERSION = "24"`. The README says Node 24+ (26 works) for the CLI. A built `dist-search/` needs Node 22 or newer.
+- **pnpm 11.11.0** exactly: the root `packageManager` pins `pnpm@11.11.0`, and the planner README's Requirements say to use exactly this (`corepack` or `npx -y pnpm@11.11.0 ...`). `netlify.toml` says why the pin is load-bearing: "pnpm 8 resolves two copies of vue and the built app silently drops the ui/ components". The README also warns against `pnpm self-update` or following pnpm's "update available" banner: it rewrites `package.json` and `pnpm-lock.yaml`, and plain `pnpm` then breaks.
+- **Node**: `netlify.toml` pins `NODE_VERSION = "24"`, and the README asks for Node 24. A built `dist-search/` runs on Node 22 or newer (README, Requirements).
 
 ### Commands
 
 From the repo root, once:
 
 ```bash
-pnpm install          # workspace install, at the root (README: "not here")
+pnpm install          # at the repo root: it is a workspace install (README, "Install and generated files")
 make -C lib           # generates lib/proto and lib/sandbox
 ```
 
@@ -77,6 +77,7 @@ Notes from `vitest.config.ts`:
 
 - **Prettier** (root `.prettierrc.json`): `printWidth: 120`, `singleQuote: true`, `semi: true`, `trailingComma: "es5"`, `arrowParens: "avoid"`, `tabWidth: 2`, `endOfLine: "lf"`.
 - **ESLint** (root `eslint.config.mjs`): typescript-eslint, `eslint-plugin-vue` flat/recommended, `eslint-plugin-prettier/recommended`. It ignores the generated `lib/proto` and `lib/sandbox` files.
+- **Type** (since Oct 26, 2026): no monospace font anywhere. `tailwind.config.ts` sets `fontFamily.mono` to `inherit`, and `src/styles/components.css` gives `pre`, `code`, `kbd` and `samp` the body font with `font-variant-numeric: tabular-nums`, so route chains and numbers use the body font with same-width figures. Every table cell (`td, th`) has tabular figures; a cell can opt out with `normal-nums`. Below `sm` (`max-width: 639.98px`) every text-like input, select and textarea is 16 px, so iOS Safari does not zoom in on focus; checkboxes, radios, ranges, colour pickers and button inputs keep their size. That rule sits outside `@layer`, so it wins over a single utility without `!important`. `src/styles/typeBatch1.spec.ts` pins these rules. There is no type scale (no `fontSize` tokens) in this build.
 - **Vue 3** with `<script setup lang="ts">`. **Pinia** stores in `src/stores/`. Composables in `src/composables/`. The action executor pattern is in `src/lib/actions/executors/` (`CLAUDE.md`).
 - `DESIGN.md` (upstream's component architecture) asks for "No Logic in Components": math and calculations go in separate `.ts` files. The search layer follows this. `src/search/*` is pure TS with specs next to each file, and components such as `InstantRoute.vue` own only workers and state.
 - The house habit in `src/search/*` is to explain WHY at the top of each module, often with the measurement behind it. `driver.ts` begins "READ THIS BEFORE CHANGING ANY OF IT".
@@ -86,10 +87,10 @@ Notes from `vitest.config.ts`:
 
 What the repo itself shows (`README.md`, `git branch`, merge history):
 
-- The site is built from the **`ascension-chain-search`** branch (`README.md`: "this README covers the site on the `ascension-chain-search` branch").
+- The site is built from the **`ascension-chain-search`** branch (`README.md`, "Repo map and branches": "`ascension-chain-search` is the main line; the site is built from it").
 - The **`precompute`** branch held the instant answer and `PRECOMPUTE.md`. It has since been merged into `ascension-chain-search`.
 - Work happens on short-lived topic branches (`lowte-gate`, `buildup`, `prestige-by`, `spec-words`, `spec-ui`, ...) that are merged back with `Merge branch '<topic>' into ascension-chain-search`. Several of these are checked out as git worktrees under `.claude/worktrees/` in the maintainer's clone.
-- Upstream syncs come in as merge commits, for example `283ffa8c` (upstream's `ascension-planner` branch, to take Joo's ELR/earnings-set fix), `2be051c8` "Merge upstream's automatic data updates ... up to d06c7e05; not Joo's d29a440a lookahead", and `905333b2` (21 Oct 2026) "Merge upstream/ascension-planner (Joo, 39261255) into egg-beta2: planner and engine, not the Chain Finder or Table Builder". Release candidates are put together on an integration branch (`egg-beta2-int`) that merges the topic branches before they go to `ascension-chain-search`.
+- Upstream syncs come in as merge commits, for example `283ffa8c` (upstream's `ascension-planner` branch, to take Joo's ELR/earnings-set fix), `2be051c8` "Merge upstream's automatic data updates ... up to d06c7e05; not Joo's d29a440a lookahead", and `905333b2` (Oct 21, 2026) "Merge upstream/ascension-planner (Joo, 39261255) into egg-beta2: planner and engine, not the Chain Finder or Table Builder". Release candidates are put together on an integration branch (`egg-beta2-int`) that merges the topic branches before they go to `ascension-chain-search`.
 
 There is no written branch policy beyond this.
 
@@ -99,9 +100,9 @@ There is no written branch policy beyond this.
 
 | Directory | Upstream owner | Notes |
 |---|---|---|
-| `src/engine/` | Joo / Carpet's tree | Arrived with the planner merge (`b2366be6`, 28 Feb 2026). |
-| `src/auto/` (except three AutoAutoAP files) | Joo | Auto Ascension Planner, added 26 May 2026. |
-| `src/stores/autoPlanner.ts`, `src/stores/initialState.ts`, `src/calculations/`, `src/lib/`, most of `src/components/` | Joo / upstream | Classic, the manual planner, the game formulas. |
+| `src/engine/` | Joo / Carpet's tree | Arrived with the planner merge (`b2366be6`, Feb 28, 2026). |
+| `src/auto/` (except three AutoAutoAP files) | Joo | Auto Ascension Planner, added May 26, 2026. |
+| `src/stores/autoPlanner.ts`, `src/stores/initialState.ts`, `src/calculations/`, `src/lib/`, most of `src/components/` | Joo / upstream | Single run (once called Classic), the manual planner, the game formulas. |
 | `lib/`, `ui/`, other `wasmegg/*` tools, generated game data | Carpet's tree | Upstream's GitHub Actions commit data updates (events, contracts, loot). |
 
 AutoAutoAP's alone: `src/search/`, `src/stores/chainSearch.ts`, `src/stores/stronger.ts`, `src/workers/chainSearch.*`, `src/workers/routeFinder.*`, `src/explorer/`, `src/watch/`, `collector/`, `scripts/precompute.ts`, `scripts/fastsearch.ts`, `scripts/siteRun.ts`, `scripts/node-*.ts`, `vite.search.config.ts`, `release.ts`.
@@ -112,30 +113,30 @@ From `git log --stat -- src/auto src/engine`, excluding Joo's and Carpet's own c
 
 | Commit | Date | Files | Change |
 |---|---|---|---|
-| `905333b2` (merge) | 21 Oct 2026 | 41 files in `src/auto` and `engine/types.ts` (Joo's side plus the conflict resolutions; AutoAutoAP's edits are in `ascension.ts`, `buildUp.ts`, `lowTeOpening.ts`, `useAscensionGenerator.ts` and the specs) | Joo's planner up to `39261255`. Conflicts resolved in favour of his structure, with AutoAutoAP's holds, silo cap and continue ELR set put back on top. The low-TE gate became the opening switch (`DEFAULT_OPENING_FALLBACK = 'rounds'`, `continueOpeningRounds`). `SIM_VERSION` bumped to `2026-10-21-egg-beta2`. |
-| `44cc7f03` | 13 Oct 2026 | `lowTeOpening.save.spec.ts`, `lowTeOpening.spec.ts` | Specs only: the low-TE gate on a real save, and its integrity measurement. |
-| `7fb46bb9` | 13 Oct 2026 | `ascension.ts`, `buildUp.ts`, `lowTeOpening.ts` (new), `shifts/c1.ts`, `shifts/c3.ts`, `engine/types.ts`, `buildUp.lowTe.spec.ts` | The low-TE gate: Joo's PR 717 C1/K1/I1 rounds, only for builds below TE 120 whose I1 stalls past 4 h. Replaced by the opening switch in `905333b2`. |
-| `0059d471` | 10 Oct 2026 | `buildUp.ts` (new), `shifts/c3.ts`, `shifts/helpers/actionHelpers.ts`, `buildUp.spec.ts` | Continue my build-up, and `C3Params.stayOnCuriosity`. |
-| `d36cdbe5` | 9 Oct 2026 | `useAscensionGenerator.ts` | First ascension follows Classic: `auto` / `continue` / `fresh` replaces `forceContinue`; Classic keeps the pick when regenerating. |
-| `cf5aca19` | 5 Oct 2026 | `hold.ts` (new), `ascension.ts`, `engine/types.ts`, `hold.spec.ts` | Optional hold for the player's hours before each egg shift (`SimulationContext.holdUntil`), crediting what the farm lays. |
-| `a7d70e4f` | 29 Sep 2026 | `export.ts`, `useAscensionGenerator.ts` | Exported plans carry the search's time-off cuts (`timeOffCuts`), tied to the plan start. |
-| `afe07874` | 29 Sep 2026 | `useAscensionGenerator.ts` | No continue for A1 when time off moves A1's start. |
-| `c6453eac` | 29 Sep 2026 | `useAscensionGenerator.ts` | Plans built from a search include its time off (cuts act as end-time overrides). |
-| `c4f48b52` | 24 Sep 2026 | `ascension.ts`, `engine/compute.ts` | Plan start defaults to now; catch-up from the save's last sync is capped at what the silos hold (`src/lib/saveAge.ts`). |
-| `ba999eb7` | 22 Sep 2026 | `shifts/helpers/earningsSet.ts` (deleted) | Removed an orphaned `ensureEarningsSetEquipped`, made redundant by upstream's C1 fix. |
-| `0eb38338` | 20 Sep 2026 | `shifts/c1.ts`, `shifts/helpers/earningsSet.ts` | Equip the earnings set before C1 buys. Superseded two days later by Joo's `fc826760`, taken in merge `283ffa8c`. |
-| `0527db42` | 10 Sep 2026 | `useAscensionGenerator.ts` | Classic's continue variant is scored on `getOptimalELRSet`, not the equipped set. The README calls this a "do not skip" change. |
-| `5e931fad` | 16 Jun 2026 | `engine/types.ts` | Carpet: a type import fix after a lib update (upstream, listed for completeness). |
+| `905333b2` (merge) | Oct 21, 2026 | 41 files in `src/auto` and `engine/types.ts` (Joo's side plus the conflict resolutions; AutoAutoAP's edits are in `ascension.ts`, `buildUp.ts`, `lowTeOpening.ts`, `useAscensionGenerator.ts` and the specs) | Joo's planner up to `39261255`. Conflicts resolved in favour of his structure, with AutoAutoAP's holds, silo cap and continue delivery set put back on top. The low-TE gate became the opening switch (`DEFAULT_OPENING_FALLBACK = 'rounds'`, `continueOpeningRounds`). `SIM_VERSION` bumped to `2026-10-21-egg-beta2`. |
+| `44cc7f03` | Oct 13, 2026 | `lowTeOpening.save.spec.ts`, `lowTeOpening.spec.ts` | Specs only: the low-TE gate on a real save, and its integrity measurement. |
+| `7fb46bb9` | Oct 13, 2026 | `ascension.ts`, `buildUp.ts`, `lowTeOpening.ts` (new), `shifts/c1.ts`, `shifts/c3.ts`, `engine/types.ts`, `buildUp.lowTe.spec.ts` | The low-TE gate: Joo's PR 717 C1/K1/I1 rounds, only for builds below TE 120 whose I1 stalls past 4 h. Replaced by the opening switch in `905333b2`. |
+| `0059d471` | Oct 10, 2026 | `buildUp.ts` (new), `shifts/c3.ts`, `shifts/helpers/actionHelpers.ts`, `buildUp.spec.ts` | Continue my build-up, and `C3Params.stayOnCuriosity`. |
+| `d36cdbe5` | Oct 9, 2026 | `useAscensionGenerator.ts` | First ascension follows Single run (then called Classic): `auto` / `continue` / `fresh` replaces `forceContinue`; Single run keeps the pick when regenerating. |
+| `cf5aca19` | Oct 5, 2026 | `hold.ts` (new), `ascension.ts`, `engine/types.ts`, `hold.spec.ts` | Optional hold for the player's hours before each egg shift (`SimulationContext.holdUntil`), crediting what the farm lays. |
+| `a7d70e4f` | Sep 29, 2026 | `export.ts`, `useAscensionGenerator.ts` | Exported plans carry the search's time-off cuts (`timeOffCuts`), tied to the plan start. |
+| `afe07874` | Sep 29, 2026 | `useAscensionGenerator.ts` | No continue for A1 when time off moves A1's start. |
+| `c6453eac` | Sep 29, 2026 | `useAscensionGenerator.ts` | Plans built from a search include its time off (cuts act as end-time overrides). |
+| `c4f48b52` | Sep 24, 2026 | `ascension.ts`, `engine/compute.ts` | Plan start defaults to now; catch-up from the save's last sync is capped at what the silos hold (`src/lib/saveAge.ts`). |
+| `ba999eb7` | Sep 22, 2026 | `shifts/helpers/earningsSet.ts` (deleted) | Removed an orphaned `ensureEarningsSetEquipped`, made redundant by upstream's C1 fix. |
+| `0eb38338` | Sep 20, 2026 | `shifts/c1.ts`, `shifts/helpers/earningsSet.ts` | Equip the earnings set before C1 buys. Superseded two days later by Joo's `fc826760`, taken in merge `283ffa8c`. |
+| `0527db42` | Sep 10, 2026 | `useAscensionGenerator.ts` | Single run's continue variant is scored on `getOptimalELRSet`, not the equipped set. |
+| `5e931fad` | Jun 16, 2026 | `engine/types.ts` | Carpet: a type import fix after a lib update (upstream, listed for completeness). |
 
-The upstream files AutoAutoAP touches are `ascension.ts`, `shifts/c1.ts`, `shifts/c3.ts`, `shifts/helpers/actionHelpers.ts`, `useAscensionGenerator.ts`, `export.ts`, `engine/compute.ts` and `engine/types.ts`. Expect merge conflicts there; the 21 Oct merge had 20. Outside `src/auto`, `src/lib/artifacts/virtue.ts` carries AutoAutoAP's ELR structure cache (`2bc85621`, and `64f09e7d` for Joo's loadout-input pools), which is not covered by the simulator hash. The search side marks its use of the opening with `// LOW-TE OPENING (auto/lowTeOpening.ts)`, so `grep -rn "LOW-TE OPENING" src` lists those lines. The old `// LOW-TE GATE` markers are gone.
+The upstream files AutoAutoAP touches are `ascension.ts`, `shifts/c1.ts`, `shifts/c3.ts`, `shifts/helpers/actionHelpers.ts`, `useAscensionGenerator.ts`, `export.ts`, `engine/compute.ts` and `engine/types.ts`. Expect merge conflicts there; the Oct 21 merge had 20. Outside `src/auto`, `src/lib/artifacts/virtue.ts` carries AutoAutoAP's ELR structure cache (`2bc85621`, and `64f09e7d` for Joo's loadout-input pools), which is not covered by the simulator hash. The search side marks its use of the opening with `// LOW-TE OPENING (auto/lowTeOpening.ts)`, so `grep -rn "LOW-TE OPENING" src` lists those lines. The old `// LOW-TE GATE` markers are gone.
 
 ### Upstream work and the AutoAutoAP branch (as of the local refs)
 
-Based on the last fetched refs (21 Oct 2026), not a live check:
+Based on the last fetched refs (Oct 21, 2026), not a live check:
 
 - `upstream/ascension-planner` at `39261255` is merged (`905333b2`). That brought in Joo's own merge of PR 717 (`c6a8e406` "test out the cki cki start for AAP", `892e5f63`, `85dd6af2` "unlock T12 on C3"), his v2 low-TE opening (`1571a70a`), the C2 and C3 earnings lookaheads (`d29a440a`, left out of earlier syncs until then), empty-shift dropping (`5b7c01b2`), the artifacts-and-stones editor (`2da01de4`), the wasted-H2 fix (`78ec357a`) and the "remove casts" commits (`44195ebc`, `957f9d99`).
 - `upstream/main` at `934d0dc2` (data updates: loot, events, donors) is merged in `8fd474e0`. It touched no file in this app.
-- Left out on purpose: Joo's Chain Finder and Table Builder tabs, with their workers, stores and `scripts/buildTable.ts`, and his `980d31e1` wait after the last TE, which only the Chain Finder used. "Delay this prestige" covers the same idea on this site. `src/auto/startingTE.ts` and `src/buildTable/cell.ts` and `maxedAccount.ts` came in unused; the last two are kept because one of Joo's `ascension.spec.ts` tests builds its state with them.
+- Left out on purpose: Joo's Chain Finder and Table Builder tabs, with their workers, stores and `scripts/buildTable.ts`, and his `980d31e1` wait after the last TE, which only the Chain Finder used. **Try waiting before each prestige** (`WaitBeforePrestige.vue`, `src/search/delays.ts`) covers the same idea on this site, on request, for a finished search result. `src/auto/startingTE.ts` and `src/buildTable/cell.ts` and `maxedAccount.ts` came in unused; the last two are kept because one of Joo's `ascension.spec.ts` tests builds its state with them.
 
 ## Merging upstream safely
 
@@ -143,12 +144,12 @@ The guard and the specs below are in the repo. The order is a **suggestion** bui
 
 1. **Fetch and look first.** For example, run `git log --stat HEAD..upstream/main -- wasmegg/ascension-planner/src/auto wasmegg/ascension-planner/src/engine`. Data-only commits (events, contracts, loot) have been merged on their own before (`2be051c8`).
 2. **Merge into a topic branch**, not `ascension-chain-search` directly (this matches the history).
-3. **Resolve conflicts against AutoAutoAP's hooks.** The 21 Oct merge kept these on top of Joo's code, and a later merge should check each survives:
+3. **Resolve conflicts against AutoAutoAP's hooks.** The Oct 21 merge kept these on top of Joo's code, and a later merge should check each survives:
    - the `holdForPlayer` calls in `ascension.ts` (`continueOpening`, `runUntilShift`, `runAscension`, `runContinueCurrent`), with the hold dropped when its shift is dropped;
    - the opening switch: the `openingFallback(context) === 'rounds'` line in `runC1K1I1Segment` and `continueOpeningRounds`, which `buildUp.ts` also calls;
    - the `stayOnCuriosity` branch in C3's step 1;
    - the catch-up capped at the silos (`c4f48b52`);
-   - Continue scored on the best ELR set, applied after Joo's `makeContinueState` in `useAscensionGenerator.ts`;
+   - Continue scored on the best delivery set (`getOptimalELRSet`), applied after Joo's `makeContinueState` in `useAscensionGenerator.ts`;
    - the ELR structure cache in `src/lib/artifacts/virtue.ts`.
    - Check for both copies surviving. In `283ffa8c` git auto-merged `c1.ts` "without a conflict and kept BOTH implementations".
 4. **Run the full suite:** `pnpm test`, `pnpm lint`, `pnpm build` (type check included).
@@ -161,10 +162,10 @@ The guard and the specs below are in the repo. The order is a **suggestion** bui
    - `src/auto/buildUp.lowTe.spec.ts` (the rounds at any TE), `buildUp.spec.ts`, `hold.spec.ts`, `lowTeOpening.spec.ts` (the switch's default and override): AutoAutoAP's hooks.
    - Other slow specs behind `AAP_SLOW_SPECS=1`: `leg.shareBuild.save.spec.ts`, `workerBackup.spec.ts`, and one of Joo's `shifts/c2.spec.ts` tests (it timed out on slower machines).
    - `src/auto/shifts/c1.spec.ts`, `k3.spec.ts`, `te-wait.spec.ts`: Joo's shift specs.
-   - `src/search/precomputedLeg.spec.ts`: `sweepTails` against `tailTo` on random builds. `src/search/chain*.spec.ts`: the evaluator (handoff, holds, hours, time off, first leg).
+   - `src/search/precomputedLeg.spec.ts`: `sweepTails` against `tailTo` on random builds. `src/search/chain*.spec.ts`: the evaluator (handoff, holds, hours, time off, first ascension).
    - `scripts/precompute.ts --verify`, `--verify-continue`, `--verify-table`, `--verify-cells` and `--route ... --check --brute`: table against simulator. These are heavy; run them on a machine set aside for it.
-   - The README's reproduction check: a named route on a reference backup "must print `741d 23h`". It needs that backup, which is not in the repo.
-   - There is **no spec that compares the simulator with the game itself**. Accuracy against real play is measured from board data, not in tests (see [[Reliability]]).
+   - The reproduction check in `src/search/chain.spec.ts`: one named route on a private reference backup must come out at `741d 23h` through the search's evaluator, the same as the CLI command in the spec's header. It is skipped without that backup, which is not in the repo.
+   - There is **no spec that compares the simulator with the game itself**. Accuracy against real play is measured from Leaderboard data, not in tests (see [[Reliability]]).
 7. **Tell the table generator** (`scripts/precompute.ts`, header "MODES"), if `SIM_VERSION` was bumped:
    - Regenerate into a new `--out` directory. `--generate` refuses to add cells to a directory stamped with another simulator unless `--allow-sim-change` is passed "once a bitcheck shows the cells are identical".
    - Or, if a bitcheck shows the cells identical: `--stamp-sim --dir DIR --write`, then `--manifest` so `tables.json` carries the stamp.
@@ -175,13 +176,18 @@ The bitcheck script (`bitcheck-head.sh`) lives outside the repo, in the maintain
 
 ## Release process
 
-Visible in `release.ts` and `README.md` ("Update notes", "Loud or quiet"):
+Visible in `release.ts` (its header comment), `vite.config.ts`, `src/lib/updateNotes.ts` and `src/components/NewVersionBanner.vue`:
 
-- `release.ts` exports `{ reloadIfBuiltBefore, note, history }`. `vite.config.ts` writes it into `version.json`, `src/composables/useNewVersion.ts` reads it, and `src/components/NewVersionBanner.vue` shows it.
+- `release.ts` exports `{ reloadIfBuiltBefore, note, history }`. `vite.config.ts` writes it into `version.json`, `src/composables/useNewVersion.ts` reads it, and `src/components/NewVersionBanner.vue` shows it. Since Oct 26, 2026 the top-level `note` in `version.json` is written empty and never shown.
 - **`history`**: one entry per deploy players will notice, **newest first**, one line each, at most about 8. Each has `at` (deploy time, ISO UTC), `note` (cut at 200 chars) and an optional `level`.
 - **Levels**: small (default; a quiet corner note); `level: 'big'` (a banner, "New on the planner: ...", for a new view, a new way to search, or a change in what the planner does); essential (asks the player to reload).
-- **`reloadIfBuiltBefore`** drives essential and nothing else. Use it only for a fix an open tab could trip over (for example the collector now refuses what old tabs send, or a bug that corrupts saved runs or submissions). Never use it for features. The file says: "Ask the user before using it". In practice that means only with Williamthe5thc's OK. It currently reads `2026-10-05T06:22:00Z`.
-- A running search resumes from its checkpoint after a reload (`README.md`).
+- **Which notes a tab lists** (`src/lib/updateNotes.ts` `notesNewerThan`, since Oct 26, 2026): only the `history` entries newer than the tab's own build, newest first, at most 5 (`MAX_SHOWN`), then "+N more". Each note is cut at 200 characters. A note's identity is its `at`. Two values are baked into each build by `vite.config.ts` `define`: `__BUILD_TIME__` and `__BUILD_NOTE_ATS__` (the `at` of every note in that build's own `release.ts`). A note counts as new only when its `at` is later than the build time **and** the build does not already carry it; the second test is needed because `at` is the go-live time, usually set after the build was made. Missing build info means no list.
+  - Small: "Small update available. New:" and the list; with nothing new, "Small update available. No need to reload now; you will get it next time you open the page." Buttons: Dismiss, Reload anyway.
+  - Big: "New on the planner:" and the list, then "You’ll get it next time you open the page, or reload when convenient." Buttons: Dismiss, Reload.
+  - Essential: "Please reload: this tab is missing a fix from a newer version.", then "Also new:" and the list.
+  - `release.ts`'s own header still describes the older wording ("(and N earlier updates)"); the banner follows `updateNotes.ts`.
+- **`reloadIfBuiltBefore`** drives essential and nothing else. Use it only for a fix an open tab could trip over (for example the collector now refuses what old tabs send, or a bug that corrupts saved runs or submissions). Never use it for features. The file says: "Ask the user before using it". In practice that means only with Williamthe5thc's OK. It currently reads `2026-10-17T23:00:00Z`.
+- A running search carries on from its saved progress after a reload or a crash (`src/search/persistence.ts`; see [[Reliability]]). The CLI does the same when the same command is run again in the same `--out` directory (README, "The command line (`fastsearch`)").
 - Deploy target: `netlify.toml` builds this workspace alone (base directory `wasmegg/ascension-planner`, command `make -C ../../lib && pnpm build`, publish `dist`). `vite.config.ts` keeps the previous builds' chunks, so a tab opened before a deploy can still load its lazy chunks.
 
 **Suggestion** (not written in the repo): before a deploy, run `pnpm test` and `pnpm build`, add the `release.ts` entry in the same commit as the change, and say in the commit body whether `SIM_VERSION` moved.

@@ -1,6 +1,6 @@
 # How it works in pseudocode
 
-*Written 18 Oct 2026.*
+*Written Oct 18, 2026; updated Oct 26, 2026.*
 
 Paths are relative to `wasmegg/ascension-planner`. Detail: [[Tables and the route finder]], [[Architecture]], [[Instant answer]], [[Searches in detail]].
 
@@ -11,7 +11,8 @@ Joo's simulator      src/engine, src/auto      plays ONE ascension shift by shif
 AutoAutoAP layer     src/search                prices routes (chains of stops) with that simulator, searches, tables
 site                 src/components, stores    Vue 3 + Pinia; workers run the simulator in parallel
 command line         scripts/*.ts              the same store and search in Node (fastsearch, precompute)
-collector            collector/worker.js       Cloudflare Worker + KV: the leaderboard, CSVs, instant records
+collector            collector/*.js            Cloudflare Worker + KV and D1: the leaderboard, CSVs, instant records,
+                                               followed routes, saved sharing choices and Setup
 ```
 
 ## 1. Pricing one route (the core of everything)
@@ -26,7 +27,9 @@ priceRoute(save, start_time, stops = [197, 222, 247, 285, 313]):
         for each option, for each C3 variant (1, 2, 3 sale weeks; with/without tier 13):
             leg = Joo.runAscension(state, t, target = stop, variant)    # build, then lay until stop reached
         best = the variant whose leg reaches `stop` soonest           # pickVariant
-        t = best.end   (or the next whole hour, or the next waking hour if hours are set)
+        t = best.end   (or the next whole hour; held to the Awake hours and past the No prestige days if set)
+        if Time off starts before best.end: the leg ends there at the TE it reached, and a fresh
+            rebuild toward the same stop starts after the Time off
         state = deriveNextStartState(best)       # eggs delivered carry over; farm resets
     return (end time of last stop, every leg's details)
 ```
@@ -42,8 +45,8 @@ So the builds are precomputed once, and the tails are worked out on the spot.
 ## 3. Building a table (scripts/precompute.ts --generate)
 
 ```
-for start_TE in 120..339 (top down; one file per TE; resumable):
-    for hour in 0..167 (Pacific hour of week, hour 0 = Monday 00:00 PT, in a fixed reference week Jan 11 2027):
+for start_TE in 120..489 (top down; one file per TE; resumable; --max-start-te can stop it lower, e.g. 339):
+    for hour in 0..167 (Pacific hour of week, hour 0 = Monday 12:00 am PT, in a fixed reference week Jan 11 2027):
         state = canonicalStartState(save_gear, start_TE)   # as if the last ascension just ended at that TE:
                                                            # reset farm, TE spread over the 5 eggs, each exactly on its threshold
         builds = []
@@ -51,15 +54,18 @@ for start_TE in 120..339 (top down; one file per TE; resumable):
             run Joo's simulator through the build only (C1 .. K3 purchases)
             builds.append(BuildParams{ sales, tier13, waitStart, saleEnd, peakELR, delivered[5] })
         cell[start_TE][hour] = builds
-pack all cells -> table.bin  (header JSON + float64s; 9 numbers per build)
+pack all cells -> table-v2.bin  (header JSON + float64s; 9 numbers per build in version 1,
+                                 16 in version 2, which adds what a held tail needs)
 ```
 
-220 TEs × 168 hours × up to 6 builds. All 13 tables together ≈ 63-70 PC hours. Tables exist for: maxed gear (`table.bin`), a few common gear sets (`gear-<hash>.bin`), and some accounts' own gear (`acct-<hash>.bin`).
+A full 120-489 table is 370 TEs × 168 hours = 62,160 cells, each with up to 6 builds. The file names are: maxed gear (`table-v2.bin`; `table.bin` is the version 1 file older pages read), common gear sets (`gear-<hash>.bin`, or `gear-<hash>.v2.bin` for version 2), and accounts' own gear (`acct-<hash>.bin` / `acct-<hash>.v2.bin`). Which of these are deployed, and over which TE range, is not recorded in the repository.
 
 ## 4. Using a table in the browser (the instant answer)
 
 ```
-pick table: own gear table if it matches exactly, else nearest gear table, else maxed table scaled to your delivery rate
+pick table (search/instantCompute.ts): own table if it matches your gear and this simulator,
+            else a gear table built on exactly your gear (to TE 339, the maxed table above),
+            else the maxed table moved to your gear (form G), else the maxed table itself
 findRoutes(table, your save):                            # label-setting search over (ascensions, TE), one pass upward
     arrivals = your first leg's options to every stop
     for TE upward:
@@ -68,16 +74,18 @@ findRoutes(table, your save):                            # label-setting search 
             for each build in cell: rebase onto the arrival's real egg counts
             sweep the tail to every stop above -> new arrivals (fastest build per stop)
     return the best route for every number of ascensions (1-12), in 1-2 seconds
-then Check exactly = priceRoute() on the top routes with the real simulator
+then a Fast, Exact or Custom search = priceRoute() on routes with the real simulator (only when you press Run)
 ```
 
 ## 5. The searches (when you want proof, not the table's estimate)
 
 ```
-Light:      priceRoute() on the instant answer's routes (with your hours)
-Nearby:     for each ascension count, every route within ±1-3 TE of the instant answer's route at each stop
-Exhaustive: every route inside the boxes you set ("195-197:2; 209-240:1; ...")
-            each last stop found to the exact TE (bracket: one route makes the date, the next misses)
+Fast/Exact on Fastest:   start from the instant answer's route; solve the last stop, then move each stop
+                         ±8 TE one at a time (Exact also sweeps adjacent pairs and tries one more or fewer)
+Fast/Exact on a date:    for each ascension count, every route within ±1-3 TE of the instant answer's
+                         route at each early stop
+Custom:                  every route inside the boxes you set ("195-197:2; 209-240:1; ...")
+Highest TE by a date:    each last stop found to the exact TE (bracket: one route makes the date, the next misses)
 speed-ups:  legs shared between routes with the same prefix (checkpointed);
             C3 builds shared across targets from one start (release 4)
 workers:    one simulator per CPU thread; the store deals out batches; a checkpoint lets a long run resume
@@ -86,10 +94,12 @@ workers:    one simulator per CPU thread; the store deals out batches; a checkpo
 ## 6. Where results go
 
 ```
-CSV:        one row per leg of the top 20,000 routes + one summary line per route priced; header says
-            what was searched, the hours, gear, simulator version, workers over time
-collector:  POST /submit (summary + gzipped CSV) -> KV -> /all (board), /mine (your runs), /csv?id=
-My runs:    reads the board rows + this browser's saved answers; nothing is recalculated there
+CSV:        Download CSV: one row per leg of every route priced (kept on disk as the run goes);
+            the CSV a send uploads: legs for the top 20,000 routes only, one summary row for the rest;
+            the header says what was searched, the Awake hours, gear, simulator version, workers over time
+collector:  POST /submit (summary + gzipped CSV) -> KV -> /all (the Leaderboard), /mine (your runs), /csv?id=
+My runs:    reads the Leaderboard rows + this browser's saved answers; it simulates the ascension you are
+            in (for Next step and Next shifts) and prices a followed route on the instant answer's table
 ```
 
 ## 7. What a table needs

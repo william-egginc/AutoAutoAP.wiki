@@ -4,17 +4,17 @@ This page covers how the planner handles the ascension you're part-way through, 
 
 ## Your first ascension
 
-Your first ascension starts from the farm you have now, so it's worked out from your save, not looked up. Your setup offers four choices.
+Your first ascension starts from the farm you have now, so it's worked out from your save, not looked up. Setup offers four choices.
 
-### Fastest (the default)
+### Soonest (the default)
 
-Fastest works out all three ways to finish: keep building from where your farm is, stop buying and just lay, or prestige now. It takes whichever reaches the first stop sooner. A tie goes to prestiging now over the build-up, and just laying has to be strictly sooner to win.
+Soonest (formerly called Fastest) works out all three ways to finish: keep building from where your farm is, stop buying and just lay, or prestige now. It takes whichever reaches the first stop sooner. A tie goes to prestiging now over the build-up, and just laying has to be strictly sooner to win.
 
-Your setup starts on this one, and the [[Instant answer]] and the searches all read the same setting. So unless you pick another, they all assume Fastest.
+Setup starts on this one, and the [[Instant answer]] and the searches all read the same setting. So unless you pick another, they all assume Soonest.
 
 ### Continue my build-up
 
-Continue my build-up finishes the standard build from where your farm is. It was added on 10 Oct 2026, and Joo's Classic planner doesn't have it.
+Continue my build-up finishes the standard build from where your farm is. It was added on Oct 10, 2026, and Joo's planner (Single run) doesn't have it.
 
 - Each build step buys toward a goal: research maxed, every hab a Chicken Universe, every vehicle slot a full hyperloop, enough silos. What your farm already owns isn't bought again.
 - A step whose purchases you can afford within half an hour is done where you are, without switching eggs. In the game a shift resets your chickens and cash, so this skips a shift you don't need.
@@ -38,7 +38,7 @@ The first ascension is a fresh build straight away. Finishing the current one is
 
 ### Why it matters
 
-On a test account part-way through a build (10 Oct 2026), the first ascension took:
+On a test account part-way through a build (Oct 10, 2026), the first ascension took:
 
 - **70.1 days** continuing the build-up;
 - **72.4 days** prestiging now;
@@ -48,15 +48,19 @@ By Egg Day that was TE 248 with the build-up against 247 prestiging now. These a
 
 ### How the instant answer handles it
 
-The instant answer uses the same setting. Finishing your current ascension (with or without the build-up) is simulated from your save on a background worker, which takes a few seconds. It only simulates the build-up when your setting is Fastest or Continue my build-up and your save has a farm. A fresh first ascension is looked up and moved onto your real egg counts. Every later ascension is a fresh one the instant answer already has. On one check of the test account, the first ascension came out the same in the instant answer and the full simulator (47.34 days), and the whole route within 0.7 hours.
+The instant answer uses the same setting. Finishing your current ascension (with or without the build-up) is simulated from your save on a background worker, which takes a few seconds. It only simulates the build-up when your setting is Soonest or Continue my build-up and your save has a farm. A fresh first ascension is looked up and moved onto your real egg counts. Every later ascension is a fresh one the instant answer already has. On one check of the test account, the first ascension came out the same in the instant answer and the full simulator (47.34 days), and the whole route within 0.7 hours.
 
 ### Plans that start later
 
-A plan that starts more than an hour from now has no ascension to continue, so it's priced as a fresh build, as Single run (Joo's Classic planner) does.
+A plan that starts more than an hour from now has no ascension to continue, so it's priced as a fresh build, as Single run (Joo's planner) does.
+
+### On My runs
+
+While the ascension you are in is in its build-up, Right now's Next step on [[My runs]] says "Building up until about …", up to its first shift. An ascension that carries on the farm in your save (Continue my build-up, or Finish without buying) never says that, because the farm is already laying. In the full timeline, each fresh ascension gets one line for its build-up, for example "You do the build-up for 2 sales, then start producing at 3.574q/hr". The instant answer's shifts start at the swap to Humility (H1), so that line stands in for the opening's shifts, which are not listed.
 
 ### A first ascension of 0 days
 
-If your save is older than the plan start, the planner catches your farm up to the plan start. Sometimes the ascension you're in has already passed its first stop by then, so continuing it takes 0 days. Since 15 Oct 2026 the leaderboard accepts a run like that. Before, it quarantined such a send (stored privately, not shown) as "a leg takes no time". Only the first ascension, and only when it continues the one under way, may be 0 days.
+If your save is older than the plan start, the planner catches your farm up to the plan start. Sometimes the ascension you're in has already passed its first stop by then, so continuing it takes 0 days. Since Oct 15, 2026 the leaderboard accepts a run like that. Before, it quarantined such a send (stored privately, not shown) as an ascension that takes no time. Only the first ascension, and only when it continues the one under way, may be 0 days.
 
 ## Accounts that can't max their habs quickly
 
@@ -66,7 +70,7 @@ Some accounts don't earn enough yet to buy their habs quickly. A fresh build rea
 
 ### What the planner does: Joo's opening and rounds
 
-Since 21 Oct 2026 the planner runs Joo's latest planner. Every fresh build, at any TE, starts with one pass of:
+Since Oct 21, 2026 the planner runs Joo's latest planner. Every fresh build, at any TE, starts with one pass of:
 
 1. research (about 30 minutes),
 2. vehicles,
@@ -78,27 +82,27 @@ These rounds come from a change Joo made to his planner (PR 717). Joo also wrote
 
 For every build, at any TE, the fleet research, vehicle and silo steps after the opening are skipped when they would buy nothing. Tier 12 research is unlocked during the sale-timed buying if it wasn't already.
 
-This applies wherever the simulator runs on this site: Single run, Nearby routes, Exhaustive, Check exactly, and Continue my build-up (when its hab step can't max the habs in 4 hours, it carries on with the same rounds).
+This applies wherever the simulator runs on this site: Single run, Fast, Exact and Custom searches (and Check exactly while it existed, until Oct 23, 2026), and Continue my build-up (when its hab step can't max the habs in 4 hours, it carries on with the same rounds).
 
-**Before 21 Oct 2026** the rounds were used only for a fresh build below TE 120 whose hab step would take more than 4 hours. Builds at TE 120 or above, and builds that didn't stall, ran the older opening with an uncapped hab step, so a weak-gear build above TE 120 could still sit on Integrity for a long time.
+**Before Oct 21, 2026** the rounds were used only for a fresh build below TE 120 whose hab step would take more than 4 hours. Builds at TE 120 or above, and builds that didn't stall, ran the older opening with an uncapped hab step, so a weak-gear build above TE 120 could still sit on Integrity for a long time.
 
 ### What is different from higher-TE accounts
 
-- **No instant answer below TE 120.** The instant answer starts at TE 120, so the card says "No instant answer below TE 120." and offers a quick estimate instead (next section). The searches still work. On Fastest to 490 TE, Nearby routes starts from a route spaced out from your TE, or one you type. Exhaustive works on the boxes you set. The Prestige by line needs the instant answer, so it doesn't show either.
-- **A note when your opening needs rounds.** The instant answer area says your fresh ascension goes round research, vehicles and habs some number of times, and about how long before its habs are maxed. The instant answer's ascensions use the standard opening, so their dates for those ascensions are rough. Check exactly prices the rounds. This note can show at any TE.
+- **No instant answer below TE 120.** The instant answer starts at TE 120, so the card says "No instant answer below TE 120." and offers a quick estimate instead (next section). The searches still work. On Fastest to 490 TE, Fast and Exact start from a route spaced out from your TE, or one you type. Custom works on the boxes you set. The Prestige by line needs the instant answer, so it doesn't show either.
+- **A note when your opening needs rounds.** The instant answer area says your fresh ascension goes round research, vehicles and habs some number of times, and about how long before its habs are maxed. The instant answer's ascensions may not use this opening, so their dates for those ascensions are rough. A Fast search prices the rounds. This note can show at any TE.
 - **Each ascension decides for itself.** The opening is decided per fresh build, from that build's own start. Once a later ascension can max its habs in one pass, it opens with one pass.
 - **The Integrity check reads differently.** When the rounds are used, they replace the long wait, so there's usually no stall warning. If all 10 rounds are needed, the last round's wait is what's measured.
-- **Instant answers built before 21 Oct 2026.** Until they are rebuilt with the new simulator, the instant answer carries a notice that it was "built with simulator 2026-10-13-lowte-gate", so its routes and dates may be a little off. Check exactly confirms them with the current simulator.
+- **Instant answers built before Oct 21, 2026.** Until they are rebuilt with the new simulator, the instant answer carries a notice that it was "made with simulator 2026-10-13-lowte-gate, not the simulator this page runs", so its routes and dates may be a little off. A Fast, Exact or Custom search prices them on your account with the current simulator.
 
 ### Get a quick estimate
 
-Where the instant answer would be, Highest TE by a date shows a **Get a quick estimate (about 10-15 min)** button. Pick a date, then press it. It runs a quick scan of 1 to 5 ascensions, then Nearby routes near the scan's best route, and widens a box once by itself if the best sits on its edge and time is left. The whole thing is held to about 15 minutes on your machine, and **Stop and keep the best** ends it early with the best route so far. The result is marked "This is a quick estimate", with **Widen and run again** or Exhaustive to look further.
+Where the instant answer would be, Highest TE by a date shows a **Get a quick estimate (about 10-15 min)** button. Pick a date, then press it. It runs a quick scan of 1 to 5 ascensions, then a Fast search near the scan's best route, and widens a box once by itself if the best sits on its edge and time is left. The whole thing is held to about 15 minutes on your machine, and **Stop & keep best** ends it early with the best route so far. The result is marked "This is a quick estimate", with **Widen and run again** or Custom to look further.
 
-On Fastest to 490 TE the card points to it: "The quick estimate is on Highest TE by a date", with an **Open Highest TE by a date** button.
+On Fastest to 490 TE the card points to it: "The quick estimate is on Highest TE by a date", with an **Open Highest TE by a date** button. Fast and Exact still run on Fastest, starting from a route spaced out from your TE.
 
 Why it exists: on one low-TE player's search, every early stop of the best route sat on the low edge of its box, so the real best was outside every box. The quick scan places the boxes around real routes first. Tested on one save lowered to TE 90, 100 and 115 (Egg Day, 5 workers), it took about 12 minutes.
 
-If you then open Exhaustive there, Suggest a space centres the box on the quick estimate's best route and never builds more than 20,000 sets of early stops. Before this, a suggested box on a low-TE account could run to millions of routes without a warning. Big boxes now also ask before they start (see [[Exhaustive]]).
+If you then open Custom there, Suggest a space centres the box on the quick estimate's best route and never builds more than 20,000 sets of early stops. Before this, a suggested box on a low-TE account could run to millions of routes without a warning. Big boxes now also ask before they start (see [[Custom|Exhaustive]]).
 
 ### What the planner will and won't do
 
@@ -120,7 +124,7 @@ If a search finds no route that finishes at all, it says so ("No route in this s
 
 - [[Instant answer]]
 - [[Getting started]]
-- [[Search nearby]]
-- [[Exhaustive]]
+- [[Fast and Exact|Search nearby]]
+- [[Custom|Exhaustive]]
 - [[Highest TE by a date]]
 - [[FAQ]]
