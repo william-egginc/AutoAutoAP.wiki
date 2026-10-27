@@ -80,7 +80,7 @@ Since commit `e76cd462` (Oct 16, 2026), a worker keeps the fresh build it just m
  +--------------------------------------------------------------------------------+
             |  fetch tables (public/precompute/*.bin[.gz], tables.json)
             |  POST /submit, /csv, /csvd, /instant, /hide, /claim, /v;
-            |  /watch; GET/PUT /follow, GET/PUT /prefs
+            |  /watch; GET/PUT /follow, GET/PUT /prefs, GET/PUT /answers
             v
  +----------------------------------+     +------------------------------------+
  | Static site (dist/), tables      |     | collector/ (Cloudflare Worker, KV; |
@@ -294,6 +294,7 @@ Added in Release 6 (`src/lib/prefsCloud.ts`, `src/stores/prefs.ts`; collector si
 - `watch.js`: `POST/GET /watch`, the end-to-end-encrypted "watch from your phone" heartbeat, stored in D1 (`migrations/0001_watch.sql`).
 - `follow.js`: `GET`/`PUT /follow` and `GET /follow/history`, the followed routes (above), in D1 (`migrations/0002_follow.sql`).
 - `prefs.js`: `GET`/`PUT /prefs` and `GET /prefs/history`, the sharing choices and Setup (above), in D1 (`migrations/0004_prefs.sql`).
+- `answers.js`: `GET`/`PUT`/`DELETE /answers` and `GET /answers/get`, each account's newest instant answers (up to 8, gzipped and scrubbed of player IDs by the app, `src/lib/answersCloud.ts`), in D1 (`migrations/0006_answers.sql`).
 - `buildcount.js`: `POST /v`, a daily count per page build and nothing else (D1 `build_counts`, `migrations/0003_buildcount.sql`; the page side is `src/lib/buildCount.ts`).
 - Submissions and CSVs are kept in one KV namespace (`collector/README.md`, "The collector").
 - Insights (`explorer.html`, `src/explorer/`; once called the Chain Explorer) is a static reader of the collector's public endpoints.

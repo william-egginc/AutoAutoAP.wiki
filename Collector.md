@@ -1,6 +1,6 @@
 # Collector
 
-The collector is one Cloudflare Worker (`collector/worker.js`, plus `collector/watch.js` for the phone watch, `collector/follow.js` for the routes players follow, `collector/prefs.js` for each account's sharing choices and Setup, and `collector/buildcount.js` for the build count) that takes results from the planner, keeps them in one KV namespace, serves the public leaderboard and its JSON, holds a few private records nobody can read through it, and keeps each player's followed route, sharing choices and Setup online.
+The collector is one Cloudflare Worker (`collector/worker.js`, plus `collector/watch.js` for the phone watch, `collector/follow.js` for the routes players follow, `collector/prefs.js` for each account's sharing choices and Setup, `collector/answers.js` for each account's newest instant answers, and `collector/buildcount.js` for the build count) that takes results from the planner, keeps them in one KV namespace, serves the public leaderboard and its JSON, holds a few private records nobody can read through it, and keeps each player's followed route, sharing choices and Setup online.
 
 This page is the technical layer for [[Leaderboard]] and [[Privacy and security]]. Paths are relative to `wasmegg/ascension-planner`. The long-form source is `collector/README.md` (section 2), which also lists the KV cost of every request; this page follows the code where the two differ.
 
@@ -9,7 +9,7 @@ This page is the technical layer for [[Leaderboard]] and [[Privacy and security]
 - **One Worker, no build step, no dependencies.** `collector/worker.js` is a single file (the leaderboard page is inlined as `LEADERBOARD_HTML`). `collector/wrangler.toml` names it `ascension-chain-collector`, `main = "worker.js"`.
 - **Storage: one KV namespace and one D1 database.**
   - KV, binding `SUBMISSIONS`: every board row, CSV, snapshot, counter and private record.
-  - D1, binding `WATCH` (database `aaap-watch`, schema in `collector/migrations/`): the phone-watch heartbeats (`0001_watch.sql`), the followed routes (`0002_follow.sql`), the daily build counts (`0003_buildcount.sql`) and the saved sharing choices and Setup (`0004_prefs.sql`, table `prefs`), nothing from the Leaderboard. D1 because a watched run writes about 290 times a day and KV's free plan allows 1,000 writes a day for the whole account, shared with the Leaderboard's rows (`watch.js` and `follow.js` headers).
+  - D1, binding `WATCH` (database `aaap-watch`, schema in `collector/migrations/`): the phone-watch heartbeats (`0001_watch.sql`), the followed routes (`0002_follow.sql`), the daily build counts (`0003_buildcount.sql`) the saved sharing choices and Setup (`0004_prefs.sql`, table `prefs`) and the saved instant answers (`0006_answers.sql`, table `answers`), nothing from the Leaderboard. D1 because a watched run writes about 290 times a day and KV's free plan allows 1,000 writes a day for the whole account, shared with the Leaderboard's rows (`watch.js` and `follow.js` headers).
   - No R2, on purpose: a gzipped CSV fits KV's 25 MB value limit (measured 15.3 MB of CSV to 0.66 MB gzipped, about 23x), and R2 would need a payment method (`wrangler.toml` comment).
 - **One secret, `CSV_UPLOAD_KEY`.** It signs upload tokens and the `acct` tag. Without it the collector still takes rows but refuses every CSV upload with `503` and no row carries `acct`.
 - **One cron**, `*/5 * * * *` (see "The cron" below).
@@ -43,6 +43,7 @@ This page is the technical layer for [[Leaderboard]] and [[Privacy and security]
 | `GET /prefs?k=` | Knowing the key (the same key as `/follow`) | 60 a minute per address with the `FOLLOW_LIMIT` binding, counted apart from `/follow` and from `PUT` | The newest saved value of each kind: `{prefs: {consent?, setup?}, now}`, each `{value, version, updatedAt}`; a kind never saved is absent (D1) |
 | `PUT /prefs` | Knowing the key | 6 KB body, 4 KB stored value (`413` over either); 30 changes an hour per key, counted apart from `/follow`'s; 20,000 keys in all; 60 a minute per address with the binding | `{k, kind, value}` with `kind` `consent` or `setup`: stores a new version of that kind and keeps the last 5. A value equal to the newest is not stored again (`unchanged: true`) |
 | `GET /prefs/history?k=&kind=` | Knowing the key | as `GET /prefs` | The last 5 versions of one kind, newest first. A restore is a `PUT` of an old value |
+| `GET /answers?k=`, `GET /answers/get?k=&e=`, `PUT /answers?k=&e=&at=`, `DELETE /answers?k=&e=` | Knowing the key (the same key as `/follow`) | 64 KB gzip body (`413`; `411` without `content-length`); 8 entries per key; 30 writes an hour per key, counted apart; 20,000 entries in all; 60 a minute per address with `FOLLOW_LIMIT`, `GET` and writes counted apart | The account's instant answers: the list without bodies, one gzip body as sent, a write that replaces one entry (a ninth evicts the least recently written, `evicted: 1`), a delete (D1) |
 | `POST /v` | None | 64-byte body; 10 a minute per address with the `BUILD_LIMIT` binding; at most `BUILD_DAY_CAP` = 200 different builds a UTC day | "Which build is in use" (`collector/buildcount.js`, Oct 24, 2026): the body is one build id, the page's hashed entry script without folder and `.js` (`index-BGv8tSVu`), checked against `BUILD_ID` (a lowercase entry name, a dash and a 6 to 16 character hash, 33 characters at most, so an 18-character player ID cannot fit). One upsert adds 1 to the row for (UTC day, build) in D1 `build_counts`. Answers `{ok, counted}`; `counted: false` past the day's cap. `400` for anything else, `413` over 64 bytes, `405` for other methods, `503` without D1 |
 | `GET /` (or `/index.html`) | Public | none | The leaderboard page, inlined in the Worker |
 | `OPTIONS *` | none | none | CORS preflight |
@@ -56,6 +57,7 @@ Notes on the table:
   - `consent` (`readConsent`): `at` (required), `answeredAt`, `study` (`yes`, `no` or `later`), `ticks` (at most 16 named true/false values), `credit` (`name` or `anonymous`) and `nickname` (at most 40 characters, kept only with `credit: 'name'`).
   - `setup` (`readSetup`): `at` (required), `hours` (`{start, end, days?, scheduleEnabled?}` or null), `timeOff` and `noPrestigeDays` (each at most 16 `{from, to}` stretches), `targetTE` (1 to 490, or null) and `timezone`.
   - A bad field refuses the write with its name; an unknown one is dropped. The hourly budget reuses D1 `follow_rate` under the key `prefs|<key>`. The collector stores every write and does not compare the values' `at`: the app keeps whichever is newer. There is no delete and no time limit; the last 5 versions are kept, per kind (the cron does not touch the table). Without D1 it answers `503`; a collector from before Oct 26, 2026 answers `404`, which the app treats as "nothing saved online".
+- **`/answers`** (`collector/answers.js`, D1 table `answers` from `migrations/0006_answers.sql`, Oct 27, 2026). The page's instant answer and its pricing record, gzipped by the app after it scrubs every player ID; the collector does not inflate the body, so it checks only the gzip bytes, the size and the query (an `EI` + 16 digits there is `400`). The entry key `e` is opaque (1 to 96 of `[A-Za-z0-9._:-]`); last write wins. No time limit and no history; the cron does not touch the table. Without D1 `503`; an older collector `404`, which the app reads as "nothing saved online".
 - **Edge rate limits** (`wrangler.toml` `[[ratelimits]]`, `edgeLimited` in `worker.js`, Oct 21, 2026; the key is `<endpoint>|<address>`, so each endpoint is counted apart):
 
   | Binding | Covers | Limit |
@@ -65,7 +67,7 @@ Notes on the table:
   | `INSTANT_LIMITER` | `POST /instant` (the app sends at most one an hour per save) | 20 a minute |
   | `READ_LIMITER` | `GET /all` and `/leaderboard` cache misses, `GET /csv` | 120 a minute |
   | `WATCH_LIMIT` | `POST /watch` and `GET /watch`, counted apart (`watch.js`) | 20 a minute each |
-  | `FOLLOW_LIMIT` | `GET` and `PUT /follow` (`follow.js`), and `GET` and `PUT /prefs` (`prefs.js`), each counted apart | 60 a minute each |
+  | `FOLLOW_LIMIT` | `GET` and `PUT /follow` (`follow.js`), `GET` and `PUT /prefs` (`prefs.js`), and `GET` and `PUT`/`DELETE /answers` (`answers.js`), each counted apart | 60 a minute each |
   | `BUILD_LIMIT` | `POST /v` (`buildcount.js`) | 10 a minute |
 
   A refused request is `429` with `retryAfter: 60` in the body. A limiter that throws lets the request through, so a binding fault never takes the endpoint down.
@@ -224,12 +226,12 @@ Limits per run: 1 list of at most 1,000 keys (a cursor in `gc:state` walks a lon
 
 ## CORS, public and private
 
-- **CORS** (`CORS` in `worker.js`): `access-control-allow-origin: *`, methods `GET,POST,PUT,OPTIONS`, headers `content-type, x-upload-token, x-owner-token, x-delta-token`. There is no origin allow-list. That is what lets the Explorer be hosted anywhere (GitHub Pages included).
+- **CORS** (`CORS` in `worker.js`): `access-control-allow-origin: *`, methods `GET,POST,PUT,DELETE,OPTIONS`, headers `content-type, x-upload-token, x-owner-token, x-delta-token`. There is no origin allow-list. That is what lets the Explorer be hosted anywhere (GitHub Pages included).
 - **Public, no code:** `GET /`, `/all`, `/leaderboard`, `/csv?id=` of a row that is not hidden, `/flagged` (anonymised), `GET /watch?id=` (ciphertext only).
-- **Needs the follow key** (anyone who knows the player ID can compute it): `GET /follow`, `PUT /follow`, `GET /follow/history`, `GET /prefs`, `PUT /prefs`, `GET /prefs/history`.
+- **Needs the follow key** (anyone who knows the player ID can compute it): `GET /follow`, `PUT /follow`, `GET /follow/history`, `GET /prefs`, `PUT /prefs`, `GET /prefs/history`, `GET /answers`, `GET /answers/get`, `PUT /answers`, `DELETE /answers`.
 - **No code, write-only:** `POST /v` (a count; nothing is served back).
 - **Needs the owner code:** `/mine`, `/claim`, `/hide`, `/instant`, a hidden row's CSV, the names on your own flagged rows.
-- **Never served:** `extra:`, `inst:`, `quar:`, `quarcsv:`, `instn:`, `hidn:`, `gate:`, `gc:state`, snapshot line 2, `owner`, `provSeq`, `csvRun`, the watch row's ntfy topic, the `follow_rate` counters (for `/follow` and `/prefs`), the `build_counts` table (the maintainer reads it with `wrangler d1`).
+- **Never served:** `extra:`, `inst:`, `quar:`, `quarcsv:`, `instn:`, `hidn:`, `gate:`, `gc:state`, snapshot line 2, `owner`, `provSeq`, `csvRun`, the watch row's ntfy topic, the `follow_rate` counters (for `/follow`, `/prefs` and `/answers`), the `build_counts` table (the maintainer reads it with `wrangler d1`).
 - **IP addresses** are read for the rate gate, where they live as the key name `gate:<IP>` for 120 seconds, as a 12-hex hash in the `/instant` day counter (`instn:`, 2 days), and as the key of the edge rate-limit bindings (above), which store nothing in KV or D1. The `worker.js` header comment and the code (`floodGate`) agree on 120 seconds.
 
 ## How the app finds the collector

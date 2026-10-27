@@ -8,7 +8,7 @@ This is an unofficial fan tool, built on Joo's Auto Ascension Planner and the wa
 
 The planner fetches your save from the game's server through a small relay that Williamthe5thc runs on Cloudflare (a Cloudflare worker of their own; the live site's build sets it). The relay passes your player ID to the game server and your save back to your browser. It stores nothing, logs nothing, and only talks to the game's servers. Cloudflare, as the host, keeps ordinary request statistics.
 
-The planner does not send your save or your player ID anywhere else. (The route you follow, your sharing choices and your Setup are saved online under a key made from your player ID, never the ID itself; see "The route you follow, saved online" and "Your choices and Setup, saved online" below.)
+The planner does not send your save or your player ID anywhere else. (The route you follow, your sharing choices, your Setup and your newest instant answers are saved online under a key made from your player ID, never the ID itself; see "The route you follow, saved online", "Your choices and Setup, saved online" and "Your instant answers, saved online" below.)
 
 My runs also asks the game's server, through the same relay, how new your save there is: once per page load, quietly, the same request as **Load**. It is skipped when you are offline or your save is under 10 minutes old, and the save it gets is never put into the planner by itself. See "The save-age strip" on [[My runs]].
 
@@ -20,7 +20,7 @@ The planner runs in your browser. It keeps these in the browser's own storage on
 - **Your plans**, the plan library and the plan you are working on.
 - **Settings**: search choices (Fast, Exact or Custom, remembered per screen), filters, workers, which sections are folded, date style, which of the Leaderboard and Science tabs show (`aap.tabs`), and the Leaderboard's "Show runs from older simulators" switch.
 - **Setup, per account**: Awake hours, hold shifts, Time off, No prestige days and first ascension, kept for each account under a key made from a SHA-256 hash of its player ID (`aap-setup:` and the hash), never the ID itself. Setup says "Remembered for this account" with a **Reset to defaults** link. The plan start is never remembered, and workers stay one per browser, since they describe the computer, not the account.
-- **Saved for later (was Saved runs) and saved answers**, unfinished runs, the history kept by the retired Check exactly, and up to 3 unsent results with their CSVs.
+- **Saved for later (was Saved runs) and saved answers**, unfinished runs, the history kept by the retired Check exactly, and up to 3 unsent results with their CSVs. Your newest instant answers are also saved online (below).
 - **The route you follow**, per account and goal, under a key made from a SHA-256 hash of the player ID (`aap-follow:` and the hash), never the ID itself. It is also saved online (below).
 - **Sharing choices, per account**: your yes to the acknowledgement, "Send my CSV too", diagnostics, "Share my search results", "Share my instant answer with my runs", the Stepping away? options, a science sweep's "I understand", and your "Credit me as" name. The choices are kept under `aap-consent:` and the same kind of hash, never the player ID. Choices this browser used to keep for every account were moved once to the first account that loaded, then deleted, so a second account never inherits them.
 - **Your answer to Help improve the planner** (`aap.study`, one per browser; see below). It holds Yes, No thanks or withdrawn, when you answered, the four ticks, whether you chose a name or anonymous, and, for each account that answered, the same kind of SHA-256 hash as above with that account's yes, no, or a withdraw still to apply. No player ID and no name. The name itself is your **Credit me as** name, kept with the sharing choices above.
@@ -76,6 +76,7 @@ Every consent box works the same way:
 | Your instant answer beside each run you send | Only if you turn on "Share my instant answer with my runs" | Public, with the run |
 | The route you follow | When you press Follow this route, Follow it or Restore, and once for the first answer of Fastest to 490 TE and Egg Day 2027 (see below) | Anyone who knows your player ID |
 | Your sharing choices and Setup | When you change them (see below) | Anyone who knows your player ID |
+| Your instant answers, with how they were priced | Each time a new instant answer is worked out and kept in this browser (see below) | Anyone who knows your player ID |
 | The page's version | At most once a day; Global Privacy Control or Do Not Track turns it off | Never shown publicly |
 | Progress sends | Only if you press "Send best so far" or turn on "Send my progress every N" | Public, marked in progress, replaced by the final |
 | Phone watch status | Only if you turn on the phone watch ([[Long runs]]) | Encrypted; only your phone link can read it |
@@ -161,6 +162,18 @@ On a copy of the site with the planner's server behind it, each account's sharin
 - **Failures are quiet.** If the planner's server can't be reached, your choices still work on that device, and nothing is shown.
 - **Versions and limits.** No time limit; the last 5 versions are kept, for each of the two values. At most 30 changes an hour are saved per account, and 4 KB a value. A value equal to the last one is not stored again.
 
+## Your instant answers, saved online
+
+On a copy of the site with the planner's server behind it, each instant answer worked out on the page is saved online too (since Release 6), so another device or a private window, which has no answer of its own yet, shows it at once, marked "From <time>, checking…", while it works the answer out again. My runs also uses it to price the route you follow meanwhile.
+
+- **What is saved.** The answer as its box shows it (the route, its stops, times and TE, and the lines worked out with it), which instant answer data it came from (for data made for your account, the gear it was made for), the maxed gear what-if and your last Fast, Exact or Custom result for that goal if there are any, the time of your save and each egg's TE in it, and how it was priced: your starting TE and start time, your first ascensions, and the Setup it was worked out with (Awake hours, whether shifts are held, Time off, No prestige days, the first ascension, your target TE and your time zone). Never your player ID, a name or your game save.
+- **The scrub.** Before the answer is compressed, the planner replaces everything shaped like a player ID (`EI` and 16 digits, any case) anywhere in it, and an answer that still holds one is not sent. The server can't look inside the compressed answer, so this check is the planner's; the server refuses a player ID in the address. An answer read back that holds one is not used.
+- **The key.** The same key as the route you follow: a SHA-256 hash, made in your browser, of a fixed prefix and the player ID. Anyone who knows your player ID can work out the same key, so they could read these answers and change them. There is no switch to turn this off.
+- **When.** Saved about 5 seconds after a new answer is kept in this browser, never while a search is running, and not again when the same answer is already online. A saved answer put back on screen, or one shown while the new one is worked out, is never saved. Read only when this browser has no answer of its own for the goal, once per page load.
+- **Size.** At most 64 KB compressed. A bigger answer goes without its pricing, then without the extras (the nearest-data line, the polish gains, the maxed what-if and the search result); still too big, it is not saved.
+- **Limits.** Up to 8 answers per account (one for each goal, save and Setup); a ninth replaces the one saved longest ago. At most 30 are saved an hour per account. A new answer is not saved while the server holds 20,000 in all.
+- **Failures are quiet.** If the planner's server can't be reached, nothing is shown from online, the answer is worked out as before and kept in this browser, and nothing is saved online until a later answer is. An older server without this feature is not asked again on that page load.
+
 ## The owner code
 
 The first time this browser sends something for an account, it makes a random code and keeps it in your browser. It is not made from your player ID. The server stores only a scrambled version (a hash).
@@ -180,6 +193,7 @@ Sent data goes to a small service on Cloudflare (a Cloudflare Worker with Cloudf
 | Search results shared with the maintainer (and older instant-answer checks) | The collector, never served | 180 days |
 | The routes you follow | The collector, under the key made from your player ID | No time limit. The last 5 versions of each goal, for up to 8 goals. |
 | Your choices and Setup | The collector, under the same key | No time limit; the last 5 versions are kept, for each of the two values. |
+| Your instant answers | The collector, under the same key | No time limit. Up to 8 per account; a new one replaces the one saved longest ago. |
 | Version counts | The collector | 30 days |
 | Refused results and their CSVs | The collector, never served | 180 days |
 | Phone-watch messages | The collector (encrypted) | 7 days after the last update |
