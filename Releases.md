@@ -2,9 +2,46 @@
 
 What changed on the planner at <https://egg.williamstest.fyi/>, newest first, with the tab names as they were at the time.
 
-Dates and times are Mountain time (MDT). Each dated heading is when the update went live on the site. The numbered releases are the bigger updates from Oct 15, 2026 on. Smaller updates before them are listed by date.
+Dates and times are Mountain time (MDT until Nov 1, 2026, MST after). Each dated heading is when the update went live on the site. The numbered releases are the bigger updates from Oct 15, 2026 on. Smaller updates before them are listed by date.
 
-## Release 6
+## Release 7: Nov 4, 2026, 11:00 am
+
+Tabs: Manual Planner, Auto Planner (Fastest to 490 TE, Highest TE by a date, Single run), My runs (once the account has something to show), and Leaderboard/Science if turned on.
+
+> New: Build-up tracker on My runs: what to buy, check-in by check-in, ticked off from your save, with the silo trick and Re-plan from this save
+>
+> New: Keep building or Finish without buying, when building on ends your ascension later; Re-plan from this save when your save no longer matches the route you follow
+>
+> New: One save-age box (green, yellow or red) on every screen; downloaded saves carry no player ID and no device IDs
+>
+> New: Download for Excel (.xlsx); saving the same answer or run twice no longer makes two entries
+>
+> New: Answers worked out by an older version of the page are worked out again after an update; the update banner lists only what is new to you
+
+- **Build-up tracker.** A new fold on [[My runs]], under Next step and Next shifts, lists the build-up of the ascension you are in, check-in by check-in: research, vehicles, habs, silos, shifts, the set swap and the sale waits, with times in your zone. Lines tick themselves when a newer save shows the buys, and your own tick or untick always wins. See [[Build-up tracker]].
+- **What the tracker buys.** A line under the plan says which rule the buys follow: "Buys follow Smart Buy, set to N sales" (the Manual Planner's 70% Return card with its stepper on N). Research cheap enough for the opening's cheap sweep is marked "(cheap sweep)", once at the end of a line that is all sweep.
+- **The silo trick.** Before each Monday 2x event, the tracker says when to go offline after your last check-in and when to come back inside the event, or why the trick doesn't fit that week. The simulator itself doesn't plan it. See [[Game rules the planner follows]].
+- **Re-plan from this save, in the tracker.** When a newer save is over an hour behind the plan, or has bought things the plan buys later or not at all, the tracker offers a new plan from that save. The old plan stays on screen until the new one is in, and your ticks carry over where they still match. A plan that was stopped says so, with **Try again**.
+- **When starting fresh would be sooner.** If Right now has to follow a build-up and a fresh start would end the ascension more than an hour sooner, a line says so with both dates and a **Switch to Soonest** button (**Undo** takes it back; Setup is never changed). See [[My runs]].
+- **The instant answer says it is an estimate.** A line under its date: "An estimate worked out ahead of time: a Fast search on your save often lands a few days either side." See [[Instant answer]].
+- **Research levels in the tracker** are written like the Manual Planner's summary: "Comfortable Nests (0 → 7)".
+- **Keep building or Finish without buying.** When your save's build isn't finished and building on would end the ascension you are in later than just laying, Right now asks which you want. It starts on the sooner one. Your pick is kept for that ascension in this browser and never changes your Setup. See [[My runs]].
+- **Re-plan from this save, on Right now.** When your save doesn't match the route you follow (it is on another egg, it hasn't made a shift or prestige the route expected more than 2 hours ago, the route was set with other Awake hours, or the route starts with a build-up that buys nothing), Right now says why and offers **Re-plan from this save**, which follows the answer for your save. **Keep mine** keeps your route.
+- **Building or Producing** now goes first by the set your save wears: the delivery set means Producing, the earnings set Building. The plan decides only for a mix, and only when it agrees with your save's egg.
+- **Artifacts change only on Humility.** A plan that carries on the ascension you are in now keeps the set your save wears while the farm is off Humility. For a save off Humility, the ascension you are in can finish a little later because of it.
+- **No empty build-ups.** A build-up that would buy nothing is no longer offered, and a build-up that isn't strictly sooner than finishing without buying loses to it. See [[Build-up and low-TE accounts]].
+- **One save-age box.** My runs, Fastest to 490 TE, Highest TE by a date and Single run's Setup bar show the same box: green "Up to date", yellow "Getting old" or red "Out of date", from your save's age and your silo time. If your device's clock is behind your save, it says "Check your clock" instead of "just now". See [[My runs]].
+- **Downloaded saves are scrubbed.** "Download this save" writes no player ID and blanks the save's device IDs. A downloaded save loads back into the account on screen, and with no account on screen it still loads, with the features that need an account turned off. See [[Privacy and security]].
+- **The player ID box** takes a lower-case "ei" and turns it to upper case, and refuses the stand-in ID that downloaded saves carry.
+- **Download for Excel (.xlsx)**, beside Download CSV on a finished Fastest or Highest TE by a date result: the same table with every column wide enough and the header row kept in view. Offered up to 200,000 rows.
+- **No more duplicates.** Saving the same answer (Highest TE by a date) or the same run again refreshes its entry instead of adding one; the button then says "Saved ✓". Duplicates saved before are folded on the next read.
+- **Worked out again after an update.** Answers, estimates and build-up plans kept in this browser now carry the version of the code that worked them out. After an update that changes that code, they are worked out again; meanwhile they show as "From … (older version), checking…", and How sure is Low. Saved runs and saved answers are kept as they are. See [[Instant answer]].
+- **The update banner** lists only the notes new to your tab, at most 3, then "+N more". When no note is new, there is no banner. The small one says "No need to reload: you'll get it on your next visit."
+- **My runs opens on the goal you follow**, unless another goal has a plan from the save you loaded. Before, a route followed for Egg Day with no plan kept opened on Fastest to 490 TE, and the Build-up tracker said to follow a route first.
+- **Phones.** Every number of ascensions table names each value on a phone, the tracker's whole line is a tap target, the update banner wraps long notes, and the BETA badge has stronger contrast.
+- **For the maintainer:** a build now warns in a box when the code changed since the last release note, because without a new note open tabs show no update banner.
+
+## Release 6: Oct 29, 2026, 4:54 pm
 
 Tabs: Manual Planner, Auto Planner (Fastest to 490 TE, Highest TE by a date, Single run), My runs (once the account has something to show), and Leaderboard/Science if turned on.
 

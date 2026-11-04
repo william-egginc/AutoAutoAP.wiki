@@ -134,7 +134,7 @@ Tick **Watch this run from your phone** in Stepping away?. When the run starts y
 - **Encrypted:** progress is locked with a key that lives only in the part of the link after `#`, which browsers never send to a server. The server stores data it can't read. Never your save, player ID or name. Only someone with the link or QR code can see it, so keep it private.
 - **Kept 7 days:** a run is forgotten 7 days after its last report.
 - A carry-on keeps the same link.
-- It needs the site's collector. A copy of the planner without one can't offer it.
+- It needs the planner's server. A copy of the planner without one can't offer it.
 
 **Optional ntfy notifications.** Tick "Also notify my phone", install the free ntfy app and subscribe to the random topic shown. You get a note when the run finishes or fails, and if it stops reporting for 15 minutes. Progress notes come every 3 hours by default (never, or 1 to 6 hours). Notes only say what happened unless you tick "Include results in notifications". Anyone who knows a topic can read it, so keep it random.
 

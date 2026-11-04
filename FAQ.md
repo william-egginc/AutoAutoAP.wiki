@@ -79,7 +79,17 @@ Every ascension is a full rebuild, and every build is timed to end when the week
 
 ### What does "First ascension" mean?
 
-It's what happens to the ascension you are in now. **Soonest** (the default; formerly called Fastest) tries the others and takes the quickest. **Continue my build-up** finishes the build from where your farm is. **Finish without buying** lays to the first stop without buying anything. **Prestige now** starts fresh. See [[Build-up and low-TE accounts]].
+It's what happens to the ascension you are in now. **Soonest** (the default; formerly called Fastest) tries the others and takes the quickest. **Continue my build-up** finishes the build from where your farm is. **Finish without buying** lays to the first stop without buying anything. **Prestige now** starts fresh. Since Release 7 a build-up that would buy nothing is never used, and a build-up must be strictly sooner than finishing without buying to win. See [[Build-up and low-TE accounts]].
+
+On [[My runs]], when your save's build isn't finished and building on would end the ascension later than just laying, Right now asks you to pick **Keep building** or **Finish without buying**. It starts on the sooner one, and your pick never changes Setup.
+
+### What is the Build-up tracker?
+
+A fold on [[My runs]], under Next step, that lists what to buy in the build-up of the ascension you are in, check-in by check-in, for the route you follow. Lines tick themselves when you load a newer save that shows the buys. When your save falls more than an hour behind it, or has bought things it buys later, it offers **Re-plan from this save**. It also says when the silo trick fits before a Monday 2x event. See [[Build-up tracker]].
+
+### What rules of the game does the planner follow?
+
+Purchases only on their own egg, one free shift at the start of an ascension, artifacts changed only on Humility, and the silo trick, with where the simulator doesn't follow them yet. See [[Game rules the planner follows]].
 
 ### Does it account for start day and time, and does it try waiting?
 
@@ -142,7 +152,13 @@ Not as things stand. An ascension's time is almost all branchy decision logic th
 
 ### Why does the planner say my save is old?
 
-The plan starts now, and your farm is caught up from the save's time at its current rate, but only for as long as your silos hold. Past that, the answers won't be accurate. Open Egg, Inc., let it sync, then press **Load latest save** in Setup or reload the page. On [[My runs]], the save strip also asks the server once per page load: if it has a newer save, the button reads "A newer save is on the server · Load it"; if not, it says when the newest one was synced, with **Why is my save out of date?** (the game syncs only while it is open, so force close it and open it again).
+The plan starts now, and your farm is caught up from the save's time at its current rate, but only for as long as your silos hold. Past that, the answers won't be accurate. Since Release 7 one save-age box says so on My runs, both Auto Planner goal screens and Single run's Setup bar: green "Up to date", yellow "Getting old" from half your silo time, red "Out of date" from nine tenths of it (never before 1 hour). Open Egg, Inc., let it sync, then press **Load latest save** in Setup or reload the page. On [[My runs]], the box also asks the server once per page load: if it has a newer save, the button reads "A newer save is on the server · Load it"; if not, Details says when the newest one was synced, with **Why is my save out of date?** (the game syncs only while it is open, so force close it and open it again).
+
+If the box says **Check your clock**, your save is later than your device's clock, so its age can't be told. Set your device's date and time to automatic, then reload.
+
+### Why does an answer say "(older version), checking…"?
+
+Since Release 7, answers, estimates and build-up plans kept in this browser carry the version of the code that worked them out. After an update that changes that code, the page works them out again. Until the new one is in, the old one shows as "From … (older version), checking…", and How sure is Low ("worked out by an older version of this page"). Saved runs and saved answers are kept as they are.
 
 ## Your data
 
@@ -163,7 +179,7 @@ Your answer is kept in this browser as `aap.study`. It holds scrambled forms (ha
 
 ### Is the route you follow saved online, and can an older one come back?
 
-Yes, when the planner's server is reachable. Pressing **Follow this route** also saves the route online, under a key made from your player ID (a scrambled form of it; the ID itself is never sent with it). Another device that loads the same account reads it, and the newer of the saved route and this browser's one is followed. The first answer for Fastest to 490 TE and for Egg Day 2027 is followed and saved by itself if you follow nothing yet; after that, a better answer only asks (**Follow it** or **Keep mine**). Every other goal is saved only when you press Follow this route.
+Yes, when the planner's server is reachable. Pressing **Follow this route** also saves the route online, under a key made from your player ID (a scrambled form of it; the ID itself is never sent with it). Another device that loads the same account reads it, and the newer of the saved route and this browser's one is followed. The first answer for Fastest to 490 TE and for Egg Day 2027 is followed and saved by itself if you follow nothing yet; after that, a better answer only asks (**Follow it** or **Keep mine**). Every other goal is saved when you press Follow this route. Also, when a page loads, a route followed in this browser that is newer than the saved one is saved too, once, so the newest follow wins on every device.
 
 - If a press couldn't be saved (offline, say), Right now on [[My runs]] says "Not saved online yet: your other devices don't see this route." with **Save it online**, and it is saved on the next load unless something newer is online by then.
 - **Earlier versions**, under the followed route on My runs › Right now, lists the last 5 versions for each goal. **Restore** puts one back and saves it again as the newest.
@@ -199,7 +215,11 @@ Press **Hide from the public** on one of your rows (in [[My runs]], or in a run'
 
 ### Where do I find my player ID?
 
-In the game: Settings, then Privacy & Data, at the very bottom. It's case-sensitive. The "Where do I find my ID?" tip under the ID box says the same. Don't post your ID publicly.
+In the game: Settings, then Privacy & Data, at the very bottom. The "Where do I find my ID?" tip under the ID box says the same. Since Release 7 the box turns a lower-case "ei" into "EI" as you type or paste. Don't post your ID publicly.
+
+### Can I share a downloaded save?
+
+Since Release 7, **Download this save** writes no player ID (every ID is replaced by a stand-in of zeros) and blanks the save's device IDs. It still holds your in-game name and the rest of your game. Loading it back puts it under the account on screen; with no account on screen it loads without one, and your own instant answer, Follow, Saved answers and anything saved online or sent to the Leaderboard are off until you enter your player ID. See [[Privacy and security]].
 
 ## See also
 

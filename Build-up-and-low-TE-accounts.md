@@ -8,7 +8,7 @@ Your first ascension starts from the farm you have now, so it's worked out from 
 
 ### Soonest (the default)
 
-Soonest (formerly called Fastest) works out all three ways to finish: keep building from where your farm is, stop buying and just lay, or prestige now. It takes whichever reaches the first stop sooner. A tie goes to prestiging now over the build-up, and just laying has to be strictly sooner to win.
+Soonest (formerly called Fastest) works out all three ways to finish: keep building from where your farm is, stop buying and just lay, or prestige now. It takes whichever reaches the first stop sooner. A tie goes to prestiging now. Since Release 7 the build-up has to be strictly sooner than just laying to be used (a tie between them goes to just laying), and a build-up that would buy nothing is never used.
 
 Setup starts on this one, and the [[Instant answer]] and the searches all read the same setting. So unless you pick another, they all assume Soonest.
 
@@ -17,12 +17,14 @@ Setup starts on this one, and the [[Instant answer]] and the searches all read t
 Continue my build-up finishes the standard build from where your farm is. It was added on Oct 10, 2026, and Joo's planner (Single run) doesn't have it.
 
 - Each build step buys toward a goal: research maxed, every hab a Chicken Universe, every vehicle slot a full hyperloop, enough silos. What your farm already owns isn't bought again.
-- A step whose purchases you can afford within half an hour is done where you are, without switching eggs. In the game a shift resets your chickens and cash, so this skips a shift you don't need.
+- A step whose purchases you can afford within half an hour is done where you are, without switching eggs. In the game a shift resets your chickens and cash, so this skips a shift you don't need. The game only allows each kind of buy on its own egg, so this shortcut is not always allowed; a fix is planned after Release 7 (see [[Game rules the planner follows]]).
 - A step that would take longer runs exactly as a fresh build runs it, shift and all.
 - The opening research step only runs if your farm hasn't bought a hab or a vehicle yet.
 - Then the sale-timed buying carries on as usual.
 
-If just laying from here is sooner (your build is already done), it does that instead.
+If just laying from here is as soon or sooner (your build is already done), it does that instead. Since Release 7, if the build-up would buy nothing at all, it is not used: the ascension is finished by just laying, even past a week (up to about six months).
+
+**Your artifacts.** Since Release 7, when your farm is off Humility, both Continue my build-up and Finish without buying keep the set your save wears, because artifacts can only be changed on Humility. The build-up swaps to the delivery set at its Humility step, as a fresh build does. On Humility, Finish without buying wears the best delivery set and the build-up puts on the earnings set, as before.
 
 ### Finish without buying
 
@@ -56,7 +58,7 @@ A plan that starts more than an hour from now has no ascension to continue, so i
 
 ### On My runs
 
-While the ascension you are in is in its build-up, Right now's Next step on [[My runs]] says "Building up until about …", up to its first shift. An ascension that carries on the farm in your save (Continue my build-up, or Finish without buying) never says that, because the farm is already laying. In the full timeline, each fresh ascension gets one line for its build-up, for example "You do the build-up for 2 sales, then start producing at 3.574q/hr". The instant answer's shifts start at the swap to Humility (H1), so that line stands in for the opening's shifts, which are not listed.
+While the ascension you are in is in its build-up, Right now's Next step on [[My runs]] says "Building up until about …", up to its first shift, and the [[Build-up tracker]] lists what to buy, check-in by check-in. When your build isn't finished and building on would end the ascension later than just laying, Right now asks you to pick **Keep building** or **Finish without buying** (since Release 7). An ascension that carries on the farm in your save (Continue my build-up, or Finish without buying) never says that, because the farm is already laying. In the full timeline, each fresh ascension gets one line for its build-up, for example "You do the build-up for 2 sales, then start producing at 3.574q/hr". The instant answer's shifts start at the swap to Humility (H1), so that line stands in for the opening's shifts, which are not listed.
 
 ### A first ascension of 0 days
 

@@ -12,6 +12,8 @@
 - [[Single run vs Joos Auto AP]]
 - [[Leaderboard]]
 - [[My runs]]
+- [[Build-up tracker]]
+- [[Game rules the planner follows]]
 - [[Long runs]]
 - [[Would a GPU make it faster]]
 - [[Privacy and security]]

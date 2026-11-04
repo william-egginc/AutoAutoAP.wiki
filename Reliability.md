@@ -229,6 +229,17 @@ The whole heartbeat is encrypted with a fresh 12-byte IV each time: status, mode
 - **`navigationType()`** in the black box separates Safari's own "this webpage was reloaded" (`reload`) from the watcher's new tab (`navigate`).
 - **Frozen time** shows up as `suspendedMinutes` on the public row.
 
+## Results kept from an older build
+
+Since Release 7, results the page keeps in the browser carry the identity of the code that worked them out, so an update that changes that code makes the page work them out again instead of showing old numbers as current.
+
+- **The code identity.** At build time `src/lib/resultCodeHash.ts` takes a SHA-256 over the path and text of every input file, cut to 12 hex characters, and `vite.config.ts` defines it as `__RESULT_CODE_HASH__`. The page reads it with `resultCode()` (`src/lib/resultCode.ts`), which gives `'dev'` where nothing defines it (specs, the command line). The inputs are `src/search`, `src/auto`, `src/engine`, `src/calculations` and `src/workers`, a few named composables and `src/lib` files (the follow simulation, pricing and estimate, the build-up tracker, the A1 choice, the Right now plan), and whatever they import from `src/lib`, `src/types` and `src/calculations`. Specs, fixtures, release notes, words files and all of `src/components` and `src/stores` are left out. The build prints the hash and the file count (293 files on the Release 7 branch, Nov 1, 2026).
+- **What carries it.** As part of the key: the ascension simulation (`aap-follow-sim`), its raw build-up plan (`aap-buildup-plan`) and the instant answer's pricing (`aap-follow-pricing`), so another build's record is simply not found. As an `rc` field: the held estimate (`aap-follow-estimate-held`), the tracker's kept plan (`aap.buildup.plan.<account hash>`) and the instant answer's snapshot (`aap-instant-snap:`), plus the code part of the online answers' key and payload. A missing `rc` counts as older code.
+- **What happens.** An older record is shown only as stale ("From <time> (older version), checking…") while the new one is worked out; How sure is Low for it. A tracker plan is dropped once and planned again from the save loaded when the tracker next opens. Ticks, saved runs and saved answers, follows, the A1 pick, Setup and consent are never wiped.
+- **Known gaps.** The stores the simulator reads (`stores/autoPlanner`, `silos`, `initialState`, `virtue` and others) and non-`.ts` data (`lib/pacificTimeTable.json`) are not in the hash, so a change there that moves results does not trigger this. My runs can't work out a whole instant answer itself: a goal whose only snapshot is an older build's is still drawn (How sure Low) until the instant answer is opened. Followed routes are priced again. The dev server works out the hash once, at start.
+
+`SIM_SOURCE_HASH` (the simulator guard) is separate and unchanged by this.
+
 ## See also
 
 [[Long runs]] · [[Searches in detail]] · [[Collector]] · [[Architecture]] · [[Privacy and security]] · [[Leaderboard]] · [[Technical overview]] · [[Analytics and open questions]]

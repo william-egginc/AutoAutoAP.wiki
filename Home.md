@@ -14,7 +14,7 @@ The planner gives you:
 - **Highest TE by a date**: how much TE you can have by a date, such as Egg Day;
 - on both, an **instant answer**: a fast estimate of the best routes for your save, in seconds;
 - under it, one **Search** card that prices routes with the full simulator on your save. Pick **Fast** (a search near the instant answer's route, usually close to the best), **Exact** (a wider one, a second opinion) or **Custom** (every route in boxes you set, when you want an answer that is proven inside them), then press **Run** (the button reads Run Fast, Run Exact or Run Custom). Tick **Send the result to the Leaderboard when it finishes** to share the result;
-- **Follow this route**: [[My runs]] keeps the route you follow and, when the planner's server is reachable, saves it online so your other devices see it. Right now on My runs shows your **Next step** and **Next shifts**, worked out on your loaded save.
+- **Follow this route**: [[My runs]] keeps the route you follow and, when the planner's server is reachable, saves it online so your other devices see it. Right now on My runs shows your **Next step** and **Next shifts**, worked out on your loaded save, and the [[Build-up tracker]] lists what to buy in your build-up, check-in by check-in.
 
 Everything runs in your browser. Nothing goes to the Leaderboard until you agree and press a button. Your Setup and sharing choices are saved online under a code made from your player ID, so another device shows them (see [[Privacy and security]]).
 
@@ -42,13 +42,15 @@ Everything runs in your browser. Nothing goes to the Leaderboard until you agree
 | [[Build-up and low-TE accounts]] | Continue my build-up, Finish without buying, low-TE starts |
 | [[Single run vs Joos Auto AP]] | What Single run adds to Joo's Auto Ascension Planner, and what it does not do |
 | [[Leaderboard]] | The Leaderboard tab (turned on in Setup), what a public row shows, simulator labels, sending runs, CSVs, Hide from the public |
+| [[Build-up tracker]] | My runs' list of what to buy in your build-up: check-ins, ticks from your save, the silo trick, Re-plan from this save |
+| [[Game rules the planner follows]] | The game's rules on eggs, shifts, artifacts and the silo trick, and where the simulator doesn't follow them yet |
 | [[My runs]] | Where you are now: a switch between your goals, the route you follow (saved online, with Earlier versions and Restore), Next step and Next shifts, the full timeline, hours ahead or behind, Building or Producing, your eggs, saved answers with How sure; then all your runs, filters, "maybe you", hidden runs |
 | [[Long runs]] | Workers, memory, hidden tabs, carry-on, the phone watch |
 | [[Would a GPU make it faster]] | Why graphics cards don't fit, and what does speed things up |
 | [[Privacy and security]] | What stays on your computer, what is sent, Help improve the planner, retention |
 | [[FAQ]] | Common questions |
 | [[Joo fork Find a run]] | The Joo fork site: Joo's planner plus Find a run, that site's own Check exactly, and Saved runs |
-| [[Technical overview]] | How it is built: architecture, tables, searches, reliability, the collector, upstream sync |
+| [[Technical overview]] | How it is built: architecture, tables, searches, reliability, the planner's server, upstream sync |
 
 ## About the numbers
 

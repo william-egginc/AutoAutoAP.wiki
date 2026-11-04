@@ -4,7 +4,7 @@ The planner is an unofficial fan tool, built on Joo's Auto Ascension Planner and
 
 ## Loading your save
 
-1. Type your player ID into the box at the top of the page and press **Load Player Data**. The "Where do I find my ID?" tip under the box says where the game shows it (Settings, then Privacy & Data, at the very bottom). The ID is case-sensitive.
+1. Type your player ID into the box at the top of the page and press **Load Player Data**. The "Where do I find my ID?" tip under the box says where the game shows it (Settings, then Privacy & Data, at the very bottom). Type it as the game shows it; since Release 7 a lower-case "ei" is turned into "EI" for you.
 2. The planner asks the game's server for your save. It goes through a small relay, because a web page can't call the game's server directly. The planner makes no other call to the game.
 3. The save is kept in your browser (IndexedDB), and your player ID is remembered in this browser's local storage, so the next visit opens on your account. Nothing here sends your save to the Leaderboard. See [[Privacy and security]] for exactly what is stored and what is sent.
 
@@ -14,7 +14,7 @@ The top of the page shows "Player Backup From" with the time of the save it load
 
 The planner can only see what the game last synced. A plan starts **now** by default, and the planner catches your farm up from the save's time to now at its current rate, the same credit the game gives for time away. That catch-up stops at what your silos hold.
 
-- If the save is older than your silos hold, the planner says so in red: the answers won't be accurate.
+- A save-age box says how fresh your save is: green "Up to date", yellow "Getting old" from half the time your silos hold, red "Out of date" from nine tenths of it. Past that, the answers won't be accurate. See [[My runs]].
 - If you bought anything since the save, it isn't in the plan.
 - To refresh: open Egg, Inc., let it sync, then come back and press **Load latest save** (in Setup, under Your save) or reload the page.
 
@@ -29,7 +29,7 @@ Two tabs always show at the top: **Manual Planner** and **Auto Planner**. **My r
   - **Single run** (Joo's Classic planner). Type the TEs you want to ascend at and it lays out every ascension from your start, with the weekly Research Sale and the Monday 2× earnings boost in it. Its **Artifacts & Stones** section lets you pick the earnings set, the delivery set and the stones to plan with, instead of what your save holds, and each ascension can take its own choice.
   - **Fastest to 490 TE.** Finds the stops that get you to your target soonest. The name follows your Final target TE, so it reads "Fastest to 400 TE" if you set 400.
   - **Highest TE by a date.** The highest TE you can reach by a date you pick. See [[Highest TE by a date]].
-- **My runs.** Where you are now (your save's age and whether the server has a newer one, a switch between Fastest to 490 TE, Egg Day and any other date you planned for (each named by its date), the route you follow, **Next step** and **Next shifts** worked out on your loaded save, the full timeline, hours ahead or behind, Building or Producing, Try next, your eggs, silos and gear, your saved answers with How sure), then all your runs: the latest, the ones on the Leaderboard (hidden ones too), what this browser saved, and results not sent yet. See [[My runs]].
+- **My runs.** Where you are now (your save's age and whether the server has a newer one, a switch between Fastest to 490 TE, Egg Day and any other date you planned for (each named by its date), the route you follow, **Next step** and **Next shifts** worked out on your loaded save, the [[Build-up tracker]], the full timeline, hours ahead or behind, Building or Producing, Try next, your eggs, silos and gear, your saved answers with How sure), then all your runs: the latest, the ones on the Leaderboard (hidden ones too), what this browser saved, and results not sent yet. See [[My runs]].
 - **Leaderboard** (when turned on). Egg Day, Fastest to 490 TE, All runs, Other dates (Highest TE by a date answers for any date but Egg Day), Your latest run (now one line pointing to My runs), and Insights (charts from everybody's shared runs). See [[Leaderboard]].
 - **Science** (when turned on). How it works (how the planner finds routes and how it was checked), What we need to check (runs the Leaderboard still needs), Submit a sweep (upload a sweep's files), and When should I start? (one route priced from every hour of the next week).
 
@@ -109,8 +109,8 @@ After each real ascension, load your latest save and run it again. Several route
 
 Everything below is kept in this browser, for each player ID. Clearing site data deletes it. (The route you follow, Setup and your sharing choices are the exceptions: they are also saved online when the server is reachable; see above and [[My runs]].) [[My runs]] gathers it in one place, under Your runs: the latest run, Saved on this computer, and Not sent yet.
 
-- **Saved for later** (was Saved runs; Fast, Exact and Custom runs): the list is in Custom, and in My runs. Up to 20; past that, the oldest is dropped. Each keeps the save it was priced from, and an unfinished Custom run can carry on.
-- **Saved answers** (Highest TE by a date): **Save this answer** next to the result, then Open or Delete from the list. They are in My runs too.
+- **Saved for later** (was Saved runs; Fast, Exact and Custom runs): the list is in Custom, and in My runs. Up to 20; past that, the oldest is dropped. Saving the same run again refreshes its entry (the button says "Saved ✓"). Each keeps the save it was priced from, and an unfinished Custom run can carry on.
+- **Saved answers** (Highest TE by a date): **Save this answer** next to the result, then Open or Delete from the list. Saving the same answer again refreshes its entry ("Saved ✓"). They are in My runs too.
 - **Results not sent yet**: finished results that never reached the Leaderboard, with **Send it now**, in My runs.
 - **Setup** and your consent choices: remembered for each account, and partly saved online (see above, and [[Leaderboard]]).
 - **The last instant answer** for the same save and setup shows at once on your next visit ("Saved from …"), with **Work it out again**.

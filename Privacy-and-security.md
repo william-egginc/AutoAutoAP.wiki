@@ -10,7 +10,7 @@ The planner fetches your save from the game's server through a small relay that 
 
 The planner does not send your save or your player ID anywhere else. (The route you follow, your sharing choices, your Setup and your newest instant answers are saved online under a key made from your player ID, never the ID itself; see "The route you follow, saved online", "Your choices and Setup, saved online" and "Your instant answers, saved online" below.)
 
-My runs also asks the game's server, through the same relay, how new your save there is: once per page load, quietly, the same request as **Load**. It is skipped when you are offline or your save is under 10 minutes old, and the save it gets is never put into the planner by itself. See "The save-age strip" on [[My runs]].
+My runs also asks the game's server, through the same relay, how new your save there is: once per page load, quietly, the same request as **Load**. It is skipped when you are offline or your save is under 10 minutes old, and the save it gets is never put into the planner by itself. See "The save-age box" on [[My runs]].
 
 ## What stays in your browser
 
@@ -25,7 +25,7 @@ The planner runs in your browser. It keeps these in the browser's own storage on
 - **Sharing choices, per account**: your yes to the acknowledgement, "Send my CSV too", diagnostics, "Share my search results", "Share my instant answer with my runs", the Stepping away? options, a science sweep's "I understand", and your "Credit me as" name. The choices are kept under `aap-consent:` and the same kind of hash, never the player ID. Choices this browser used to keep for every account were moved once to the first account that loaded, then deleted, so a second account never inherits them.
 - **Your answer to Help improve the planner** (`aap.study`, one per browser; see below). It holds Yes, No thanks or withdrawn, when you answered, the four ticks, whether you chose a name or anonymous, and, for each account that answered, the same kind of SHA-256 hash as above with that account's yes, no, or a withdraw still to apply. No player ID and no name. The name itself is your **Credit me as** name, kept with the sharing choices above.
 - **The owner code**: a random code per account (see below).
-- **What My runs remembers**: up to 12 timezone and gear combinations seen for each account, so your own runs are still recognised after your gear changes. Filed under a scrambled form of the account, never sent. Also the simulation of the ascension you are in (`aap-follow-sim`) and the instant answer's pricing it worked out (`aap-follow-pricing`), per account (a hash, never the player ID), save and Setup. See [[My runs]].
+- **What My runs remembers**: up to 12 timezone and gear combinations seen for each account, so your own runs are still recognised after your gear changes. Filed under a scrambled form of the account, never sent. Also the simulation of the ascension you are in (`aap-follow-sim`) and the instant answer's pricing it worked out (`aap-follow-pricing`), per account (a hash, never the player ID), save and Setup. Since Release 7 also the [[Build-up tracker]]'s plan, ticks and fold choice (`aap.buildup.` and a hash of the account), and your Keep building or Finish without buying pick (`aap.a1choice.` and a hash of the account). See [[My runs]].
 - **A few more choices, one per browser**: the Leaderboard tick under Run (`aap.runSends`), Prefer fewer ascensions (`aap-prefer-fewer-v2`; the older `aap-prefer-fewer` is deleted when read), and "Keep per-ascension detail for N fastest routes" (`aap-leg-detail`). None of these is saved online.
 - **When your choices were last changed**, per account and kind (`aap.prefsAt.` and the hash), so the newer of this browser's and the online copy wins (see below).
 
@@ -89,6 +89,15 @@ Sends are anonymous unless you type a name into the **Credit me as** box. Since 
 - **The CSV a send uploads** has every route the run priced, with per-ascension detail for the top 20,000 routes, the same rule Highest TE by a date already used. Since Release 6 this holds for Fastest to 490 TE too, from the detail on disk. It is compressed, and anything shaped like a player ID is taken out first. If it is over the upload limit (64 MB compressed), the planner tries 5,000 routes' detail, then none. Progress sends are unchanged.
 - The command line writes the same two: `run.csv.gz` is what a send uploads, and `run-full.csv.gz` has every route's detail. `--no-submit-csv` leaves the CSV out of the send. See [[Long runs]].
 
+### Downloads
+
+Everything you download is built in your browser, and nothing is sent when you download it.
+
+- **Download this save** (on saved answers and saved runs) is your game save as a file. Since Release 7 it carries no player ID: every ID in it (`EI` and 16 digits, including the copies in your contract history) is replaced by a stand-in of zeros. The save's device IDs (the device, push and Game Center or Play Games IDs) are blanked too. It still holds your in-game name and the rest of your game, so share it with care. The save kept in your browser is not changed.
+- **Loading it back.** "Load a save file" puts the file under the account on screen. A file that names another real account is refused. With no account on screen the file still loads, without an account: your own instant answer, Follow, Saved answers and anything saved online or sent to the Leaderboard are off until you enter your player ID. The player ID box refuses the stand-in ID.
+- **Other downloads** (Download CSV, the Manual Planner's and Single run's exports, the plan library, run diagnostics, the black box report and the offline share file) go through the same step, which replaces anything shaped like a player ID. Two are not passed through it, because they carry no ID: a big CSV saved straight from the detail on disk, and a hidden run's CSV fetched from the planner's server, which removes IDs before it stores a CSV. The calendar file replaces IDs with "[id]".
+- **Download for Excel (.xlsx)** (since Release 7) is the result table as an Excel file, built in your browser from the same table as the CSV, which has no player ID field. It has two sheets: Routes (the routes, with the header row kept in view) and Notes (the CSV's header lines: the plan start, the settings and the artifacts).
+
 ### Your run's CSV, read back
 
 My runs can read the CSV of one of your own runs on the Leaderboard back from the planner's server, to give a route you follow its exact times when that run was sent from another browser. It asks by the run's own id, once per page load, never with your player ID. Nothing is sent with it. See "A run sent from another browser" on [[My runs]].
@@ -141,7 +150,7 @@ My runs can add your plan's shifts and prestiges to a calendar. The planner buil
 
 On a copy of the site with the planner's server behind it, the route you follow on My runs is saved online, so another device shows the same route when you load your account there. See "Follow this route, saved online" on [[My runs]].
 
-- **When it is saved.** When you press **Follow this route**, **Follow it** or **Restore**. Also, for Fastest to 490 TE and Egg Day 2027 only, the first answer you get becomes the route you follow and is saved once, unless you already follow one for that goal. That happens only after your saved routes were read, so a route you follow on another device is never replaced. Nothing else saves it. If a press couldn't be saved (offline, say), it is saved once on the next load, unless something newer is saved online by then.
+- **When it is saved.** When you press **Follow this route**, **Follow it** or **Restore**. Also, for Fastest to 490 TE and Egg Day 2027 only, the first answer you get becomes the route you follow and is saved once, unless you already follow one for that goal. That happens only after your saved routes were read, so a route you follow on another device is never replaced. One more case: when a page loads, a route you follow in this browser that is newer than the one saved online for that goal is saved too, once. Nothing else saves it. If a press couldn't be saved (offline, say), it is saved once on the next load, unless something newer is saved online by then.
 - **The key.** The route is stored under a key made in your browser from your player ID: a SHA-256 hash of a fixed prefix and the ID. The ID itself is never sent with it, and the planner refuses to send a value that holds anything shaped like a player ID. Anyone who knows your player ID can work out the same key, so they can see the route you follow, and change it.
 - **What is stored:** the route (the stops), the goal, when you set it, where it came from (the instant answer, a Fast, Exact or Custom run, or picked by hand), when the plan starts and when it finishes, its TE and time to spare, the Awake hours window you used, the time of your save, and the simulator and planner version. Never your player ID or a name. Your days, Time off and No prestige days are not stored.
 - **Versions and limits.** The last 5 versions of each goal are kept, for up to 8 goals. At most 30 changes an hour are saved, and 4 KB a route. **Restore**, under **Earlier versions** on My runs, saves an earlier version again as the newest.
@@ -166,7 +175,7 @@ On a copy of the site with the planner's server behind it, each account's sharin
 
 On a copy of the site with the planner's server behind it, each instant answer worked out on the page is saved online too (since Release 6), so another device or a private window, which has no answer of its own yet, shows it at once, marked "From <time>, checking…", while it works the answer out again. My runs also uses it to price the route you follow meanwhile.
 
-- **What is saved.** The answer as its box shows it (the route, its stops, times and TE, and the lines worked out with it), which instant answer data it came from (for data made for your account, the gear it was made for), the maxed gear what-if and your last Fast, Exact or Custom result for that goal if there are any, the time of your save and each egg's TE in it, and how it was priced: your starting TE and start time, your first ascensions, and the Setup it was worked out with (Awake hours, whether shifts are held, Time off, No prestige days, the first ascension, your target TE and your time zone). Never your player ID, a name or your game save.
+- **What is saved.** The answer as its box shows it (the route, its stops, times and TE, and the lines worked out with it), which instant answer data it came from (for data made for your account, the gear it was made for), the maxed gear what-if and your last Fast, Exact or Custom result for that goal if there are any, the time of your save and each egg's TE in it, and how it was priced: your starting TE and start time, your first ascensions, and the Setup it was worked out with (Awake hours, whether shifts are held, Time off, No prestige days, the first ascension, your target TE and your time zone). Since Release 7 it also carries a short code for the version of the planner's code that worked it out, so a newer version works it out again. Never your player ID, a name or your game save.
 - **The scrub.** Before the answer is compressed, the planner replaces everything shaped like a player ID (`EI` and 16 digits, any case) anywhere in it, and an answer that still holds one is not sent. The server can't look inside the compressed answer, so this check is the planner's; the server refuses a player ID in the address. An answer read back that holds one is not used.
 - **The key.** The same key as the route you follow: a SHA-256 hash, made in your browser, of a fixed prefix and the player ID. Anyone who knows your player ID can work out the same key, so they could read these answers and change them. There is no switch to turn this off.
 - **When.** Saved about 5 seconds after a new answer is kept in this browser, never while a search is running, and not again when the same answer is already online. A saved answer put back on screen, or one shown while the new one is worked out, is never saved. Read only when this browser has no answer of its own for the goal, once per page load.
@@ -188,26 +197,26 @@ Sent data goes to a small service on Cloudflare (a Cloudflare Worker with Cloudf
 |---|---|---|
 | Your save, plans, settings, saved runs, the route you follow, owner code | Your browser | Until you clear site data |
 | Search detail on disk (the `.spill` files) | Your browser's private file storage | Until the next run on that screen, or until you clear site data |
-| Leaderboard rows and their CSVs | The collector | No time limit. They stay until removed by hand. Hiding takes them off public view but does not delete them. |
-| Private diagnostics | The collector, never served | 180 days |
-| Search results shared with the maintainer (and older instant-answer checks) | The collector, never served | 180 days |
-| The routes you follow | The collector, under the key made from your player ID | No time limit. The last 5 versions of each goal, for up to 8 goals. |
-| Your choices and Setup | The collector, under the same key | No time limit; the last 5 versions are kept, for each of the two values. |
-| Your instant answers | The collector, under the same key | No time limit. Up to 8 per account; a new one replaces the one saved longest ago. |
-| Version counts | The collector | 30 days |
-| Refused results and their CSVs | The collector, never served | 180 days |
-| Phone-watch messages | The collector (encrypted) | 7 days after the last update |
+| Leaderboard rows and their CSVs | The planner's server | No time limit. They stay until removed by hand. Hiding takes them off public view but does not delete them. |
+| Private diagnostics | The planner's server, never served | 180 days |
+| Search results shared with the maintainer (and older instant-answer checks) | The planner's server, never served | 180 days |
+| The routes you follow | The planner's server, under the key made from your player ID | No time limit. The last 5 versions of each goal, for up to 8 goals. |
+| Your choices and Setup | The planner's server, under the same key | No time limit; the last 5 versions are kept, for each of the two values. |
+| Your instant answers | The planner's server, under the same key | No time limit. Up to 8 per account; a new one replaces the one saved longest ago. |
+| Version counts | The planner's server | 30 days |
+| Refused results and their CSVs | The planner's server, never served | 180 days |
+| Phone-watch messages | The planner's server (encrypted) | 7 days after the last update |
 | Your IP address | Not in any record | Used only to slow floods of requests: held for 2 minutes in a temporary key, or counted by Cloudflare's edge limits without being stored |
 
 Cloudflare, as the host, may keep its own logs. Neither the maintainer nor the planner controls or sees those.
 
-## What the collector does
+## What the planner's server does
 
 - **Checks every send.** A send that is malformed is rejected. A send that is well formed but cannot be true (ascensions that don't add up, a finish before its start, a start a year ahead, a save over 90 days old, a plan backdated to before its save from a lower TE than the save had, impossibly fast TE gains, more than 60 results from one account in a day) is **quarantined**: stored privately, shown nowhere, deleted after 180 days. You are told "Refused for the leaderboard, but stored. Contact Williamthe5thc on Discord with this code" and given the code and the reasons.
 - **Keeps a flagged list** for accounts the planner can't help yet (a long stall on the first ascension, a plan past ten years). It is anonymous except to the browser that sent the run. A send that lacks the details the checks need (its starting TE, each ascension's TE and days, its start and end times) is not refused but goes on that list, flagged unverified and unranked.
 - **Folds copies.** The same result sent twice is stored once.
 - **Sweeps up once an hour.** It deletes leftover CSV pieces whose row is gone and old counters. Phone-watch messages not updated in 7 days are deleted on the same schedule.
-- **Limits floods.** At most 10 sends a minute from one connection. Progress sends at least about 25 minutes apart and at most 48 a day per account. Shared search results (instant-answer records) at most 30 a day from one connection, and 60 a day for the whole collector. Changes to the route you follow at most 30 an hour, and changes to your choices and Setup at most 30 an hour (counted apart). Hides and shows at most 200 a day per account. On top of these, Cloudflare counts requests per connection and per kind of request at its edge, without storing anything, and turns away a burst (for example more than 20 sends a minute, or more than 10 version counts a minute).
+- **Limits floods.** At most 10 sends a minute from one connection. Progress sends at least about 25 minutes apart and at most 48 a day per account. Shared search results (instant-answer records) at most 30 a day from one connection, and 60 a day for the whole server. Changes to the route you follow at most 30 an hour, and changes to your choices and Setup at most 30 an hour (counted apart). Hides and shows at most 200 a day per account. On top of these, Cloudflare counts requests per connection and per kind of request at its edge, without storing anything, and turns away a burst (for example more than 20 sends a minute, or more than 10 version counts a minute).
 
 ## Hide from the public
 
@@ -231,7 +240,7 @@ The site sends standard security headers on every response:
 - **HTTPS only** (Strict-Transport-Security, 180 days).
 - **No framing by other sites** (`X-Frame-Options: SAMEORIGIN`).
 
-The pages also carry a **strict script policy** (Content-Security-Policy). Scripts can run only from the site itself, GoatCounter's counter and Cloudflare's analytics beacon. Inline scripts must match a known fingerprint, and there is no `eval`. The page can only fetch from a short list of places: the collector and save relay, GitHub (events), ntfy.sh, and the two counters. Plugins are blocked, and forms can only post back to the site.
+The pages also carry a **strict script policy** (Content-Security-Policy). Scripts can run only from the site itself, GoatCounter's counter and Cloudflare's analytics beacon. Inline scripts must match a known fingerprint, and there is no `eval`. The page can only fetch from a short list of places: the planner's server and the save relay, GitHub (events), ntfy.sh, and the two counters. Plugins are blocked, and forms can only post back to the site.
 
 ### Reporting a problem
 

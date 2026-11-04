@@ -308,7 +308,7 @@ The same `searched` text goes into the submission and is shown in the run detail
 
 ## Measured costs
 
-From `~/code/aaap-tools/analytics-2026-10-13.md` (the collector's Leaderboard data, 233 rows, read Oct 13). Visible-tab speeds:
+From an analysis of the Leaderboard data on Oct 13, 2026 (the planner's server's data, 233 rows, read Oct 13). Visible-tab speeds:
 
 | Workers | Routes/min (model) | Notes |
 |---|---|---|

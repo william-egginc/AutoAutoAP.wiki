@@ -63,7 +63,7 @@ The instant answer sits in a folding section titled **Instant answer**, at the t
 - **The green card.** On Fastest to 490 TE it shows when the fastest route reaches your goal, how many days and ascensions it takes, and the route. On Highest TE by a date it shows the highest TE by your date, the time to spare (marked **tight** under a day), the route and when it gets there. Both are labelled "instant answer".
 - **When each step happens,** a folded line in the green card: for each ascension, when you prestige and when its stop is reached, to the hour. A prestige that waits says so: it waits for your Awake hours, or past your No prestige days. Each egg shift is in Simulate this plan.
 - **One line under the card:** "These are instant answers, worked out ahead of time. For an answer priced on your account (your awake hours, your current ascension, your gear), run Fast, Exact or Custom below."
-- **Every number of ascensions,** a table under the card. On Fastest each row has the count, when it reaches the target, how far behind the fastest it is, and the route. On Highest TE by a date each row has the count, the TE and time to spare, when it is reached, and the route. Rows show up to one count past the best. "Show more ascension counts" opens the rest. A row can say "about the same: one more prestige for no gain".
+- **Every number of ascensions,** a table under the card. On Fastest each row has the count, when it reaches the target, how far behind the fastest it is, and the route. On Highest TE by a date each row has the count, the TE and time to spare, when it is reached, and the route. Rows show up to one count past the best. "Show more ascension counts" opens the rest. A row can say "about the same: one more prestige for no gain". On a phone, each row is a block and each value carries its name (Ascensions, Reaches N, Behind, Route; or TE · spare, Reached).
 - **Filters:** "Ascensions from … to …" (blank is any number; it was "At most N ascensions" until Release 6), and "Works inside my awake hours" when you have set Awake hours. Both are remembered in this browser.
 - **Prefer fewer ascensions,** a line above the rows (see below).
 - **Follow this route**, on the green card and on each row, makes [[My runs]]' Right now follow that route for this goal. It shows "Following ✓" on the route you follow. With the planner's server reachable, the route you follow is also saved online, so your other devices see it, and My runs keeps its earlier versions with **Restore**. See [[My runs]].
@@ -71,6 +71,7 @@ The instant answer sits in a folding section titled **Instant answer**, at the t
 - **What if you had maxed gear? (all legendary + T4 stones)**, a folded line under the rows. Open it and the page finds your route again on the maxed instant answer, from your own start and first ascension, and says it in one line: on Fastest, for example, "With maxed gear: 490 on [date], [n] d sooner than your gear"; on Highest TE by a date, the TE you'd reach by then instead of yours. It's a ballpark: it assumes you have the gear from your next prestige and uses the maxed instant answer, with maxed epic research and colleggtibles. If your gear is already maxed, it says so.
 - **A pointer to a search's result.** Once a Fast, Exact or Custom search has a finished result for the same goal on this save, one line at the top of the section says so, for example "Fast found 312 TE on your account. See it ↓". It is the only thing on the card a search changes.
 - **The last instant answer** for the same save, setup and filters shows at once on your next visit ("Saved from …"), with **Work it out again**.
+- **After an update.** Since Release 7 each kept answer carries a code for the version of the planner's code that worked it out. When an update changes that code, a kept answer is not reused: the page works it out again, and meanwhile shows the old one marked "From … (older version), checking…". The same holds for an answer read back from the planner's server. On [[My runs]], How sure for such an answer is Low ("worked out by an older version of this page") until the new one is in.
 
 ## Prefer fewer ascensions
 
@@ -127,6 +128,10 @@ What each step does in Joo's simulator (`src/auto/shifts`):
 | C4, I2, R2, H2 | Each lays its egg until that egg's share of the TE target for the stop. A step whose egg already has its share is skipped, so it doesn't appear. |
 
 The TE for a stop is shared out one TE at a time to whichever egg needs the fewest more eggs, so the last steps differ from route to route. A low-TE account's first ascension can use a different opening, with more rounds; the codes still follow the same rule.
+
+## It is an estimate
+
+Under the date in the green box the card says: "An estimate worked out ahead of time: a Fast search on your save often lands a few days either side." The instant answer comes from tables worked out ahead of time, not from your save, so a search on your own save can land earlier or later.
 
 ## Notes under the answer
 

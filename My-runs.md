@@ -18,29 +18,37 @@ My runs runs no search, and it finds no new routes. It reads your save and the a
 
 - **The instant answer's pricing**, when this browser has none for your save and Setup (after a Setup change, or in a fresh browser). It only prices; it finds no routes. See "Following a route" below.
 - **An estimate of the route you follow**, on the instant answer's data, when nothing kept has its times.
-- **The ascension you are in**, simulated on your save, for the route you follow when its times are only the instant answer's. See "Next step and Next shifts" below.
+- **The ascension you are in**, simulated on your save, for the route you follow when its times are only the instant answer's. See "Next step and Next shifts" below. The same simulation gives the [[Build-up tracker]] its list, while you are building and the tracker is open.
 
 Each one waits until the page has settled, never runs while a search is running (it waits, and starts when the search ends), and stops when you leave My runs. The buttons on the page only open the screen that runs a search, set up. You press Run there.
 
-From the top, the page has: the save-age strip, Right now, Your eggs, the saved-answer tile for the goal you picked, Try next, Your routes at a glance, and Your runs.
+From the top, the page has: the save-age box, Right now (with the Build-up tracker), Your eggs, the saved-answer tile for the goal you picked, Try next, Your routes at a glance, and Your runs.
 
-## The save-age strip
+## The save-age box
 
-Every time on the page comes from your save, so the first line says how old it is:
+Every time on the page comes from your save, so the first box says how fresh it is. Since Release 7 it is the same box on My runs, Fastest to 490 TE, Highest TE by a date and Single run's Setup bar.
 
-- **Grey**, under 6 hours old: "Your save is from Oct 16 at 2:40 pm (2 hours ago)." with **Load a fresh one ›**.
-- **Amber**, 6 to 24 hours old: "Times below may have drifted." with **Load a fresh save ›**.
-- **Red**, over 24 hours old: the times "are from that save and probably wrong now: some of them have already passed", with **Load a fresh save before you rely on them ›**.
+It reads two clocks: the save's age, and the silo time used (how long since your virtue farm last ran). The worse of the two sets the colour, against what your silos hold:
 
-The link fetches your save again and stays on My runs. With no save loaded, the page asks you to load one. (Until Release 6 the first tone was green.)
+- **Green, "Up to date"**: under half your silo time. One quiet line, for example "Your save is from Oct 16 at 2:40 pm, 2h ago", with **Load a fresh one ›**.
+- **Yellow, "Getting old"**: from half your silo time. "Open Egg, Inc. so it syncs, then load a fresh save", with the reason, for example "your silos run out in 3h: after that the farm earns nothing until the game syncs."
+- **Red, "Out of date"**: from nine tenths of your silo time. "Open Egg, Inc. so it syncs, then load a fresh save before you rely on these answers", with the reason, or that the silos already ran out.
+
+Neither yellow nor red comes before 1 hour, whatever your silos hold. With ten silos at full Silo Capacity (30 hours), yellow starts at 15 hours and red at 27. Without a virtue ascension under way, or when the save doesn't say what the silos hold, it goes by the save's age against 3 hours (one silo).
+
+Yellow and red have **Details ›**: the save's time, when the virtue farm last ran, your silos and what is left, where yellow and red start for you, and how the catch-up works. Past a day old, the box adds **How to sync ›** (and on green, "Open Egg, Inc. and let it sync.").
+
+**Check your clock.** If your save is more than 5 minutes later than your device's clock, the box can't tell its age. It turns yellow, says "Check your clock", and asks you to set the date and time to automatic, then reload.
+
+The link fetches your save again and stays on My runs. With no save loaded, the page asks you to load one. (Until Release 7 the strip went by the save's age only: grey under 6 hours, amber to 24 hours, red after.)
 
 ### Is there a newer save on the server?
 
 Once per page load, the page asks the game's server for your save's time, quietly, the same way **Load** does. It skips this when you are offline or your save is under 10 minutes old, and it never puts that save into the planner by itself.
 
-- If the server has a newer save, the strip's button reads **A newer save is on the server · Load it**.
-- If the save you have is already the newest, the strip says so, for example "This is the newest save on the server (synced 3 hours ago). Open the game to update it." A fold, **Why is my save out of date?**, explains that the game sends your save only while it is open: force close the game, open it again, then reload the page.
-- If the check fails or is skipped, the strip stays as above.
+- If the server has a newer save, the box's button reads **A newer save is on the server · Load it**.
+- If the save you have is already the newest, the box says so under Details, for example "This is the newest save on the server (synced 3h ago)." A fold, **Why is my save out of date?** (yellow and red only), explains that the game sends your save only while it is open: force close the game, open it again, then reload the page.
+- If the check fails or is skipped, the box stays as above.
 
 ## Right now
 
@@ -78,7 +86,9 @@ The card shows:
 - **The egg** you are on, with its picture, which ascension of the plan you are in, and your TE so far.
 - **Building or Producing**, a badge on the egg's line, with your laying rate under it (see below).
 - **Hours ahead or behind.** A chip compares your loaded save with where the plan expected you to be (see "Hours ahead or behind" below). For example "On schedule (within an hour)" or "5 hours behind, as of 3:42 pm". When you are behind, Next step adds the same words with **Run Fast ›**, which opens the goal's screen with your save and Fast selected.
+- **Keep building or Finish without buying**, when that choice applies (see below).
 - **Next step** and **Next shifts** (see below).
+- **The [[Build-up tracker]]**, folded: what to buy in your build-up, check-in by check-in.
 - **Gear** (see below).
 - **The events table** (see below).
 - **Full timeline**, folded (see "The full timeline" below).
@@ -96,7 +106,26 @@ The prestige times wait for your Awake hours and past your No prestige days. Wit
 
 While it is worked out, the card says "Working out your shifts…", and after 20 seconds it adds "(can take a few minutes)". During a search it says "Your shifts are worked out once the search running now ends." A failure says "Could not work out your shifts:" with the reason, and "(trying once more in a minute)" when it will retry once. Until the simulation is in (or if it fails), Next step comes from the plan's events instead, for example "Shift to Humility today at 4:00 pm (in 1 h 20 m), then Kindness tomorrow at 9:15 am". When those times are exact (a Fast, Exact or Custom result), **Add to calendar** sits beside it.
 
-The result is kept in this browser (`aap-follow-sim`), per account, save, route and Setup, so it is used at once next time.
+The result is kept in this browser (`aap-follow-sim`), per account, save, route and Setup, so it is used at once next time. Since Release 7 it also carries the version of the code that worked it out: after an update that changes that code, it is simulated again.
+
+### When starting fresh would be sooner
+
+If Right now follows a build-up that it has to follow (an unfinished build, or Setup's First ascension set to Continue my build-up), it also prices a fresh start for the same route. When starting fresh would end the ascension more than an hour sooner, a line says so: "Starting fresh would end this ascension 6d 12h sooner: Nov 25 at 1:00 am vs Dec 1 at 1:00 pm." with a **Switch to Soonest** button. The fresh start is priced a little after the build-up, so the line can appear a few minutes later.
+
+- **Switch to Soonest** follows the Soonest first ascension for this ascension only. The line becomes "Following Soonest for this ascension. Setup is unchanged." with **Undo**. It is kept in this browser for the account and the ascension, and never changes Setup.
+- No line shows under Setup's Prestige now, when you pick Finish without buying, when the route has exact legs, or when the difference is an hour or less.
+- The instant answer card does not show this line yet.
+
+### Keep building or Finish without buying
+
+When your save's build isn't finished (habs not all Chicken Universe, or the farm can't ship what it lays), the ascension you are in is simulated as a build-up. Since Release 7, if building on buys something but ends the ascension later than just laying with what you have, the top of Next step asks:
+
+"Keep building ends this ascension later. Pick one:" with **Finish without buying (ends …)** and **Keep building (buys N things, ends …)**.
+
+- It starts on the sooner one, Finish without buying, unless Setup's First ascension is Continue my build-up.
+- What is under it (Next step, Next shifts, the Build-up tracker) follows your pick. With Finish without buying, the tracker says there is nothing to buy until your next prestige.
+- Your pick is kept in this browser for the ascension you are in, per account. It never changes your Setup.
+- When building on is sooner, or both end at the same time, or building on would buy nothing, there is no choice: the sooner one is followed (a tie goes to Finish without buying).
 
 Under Next step, **Next shifts** is a short list that is always shown: the next 3 to 5 shifts in time order, with the prestiges in between, ending at a prestige or the goal. The ascension you are in comes from the simulation, to the minute. Later ascensions come from the instant answer, to the hour.
 
@@ -135,9 +164,9 @@ The badge says where you are in the current ascension:
 - **Building** before Joo's H1 step (the shift to Humility and straight on to Kindness, when the artifacts are swapped).
 - **Producing** after it.
 
-It reads that from the plan's timeline. A plan kept without its timeline goes by what you are wearing: the earnings set means Building, the delivery set means Producing.
+Since Release 7 it goes first by what your save wears: the delivery set means Producing, the earnings set means Building, whatever the plan says. Only when you wear a mix (or the two sets are the same) does the plan decide, and only when the plan has you on the egg your save is on. Otherwise there is no badge.
 
-Under the badge is your laying rate per hour. When you wear the set for that phase, it is your save's own rate ("· from your save"). When you are Producing without the delivery set on, or wear a mix, it is the plan's top rate for this ascension ("· projected"). The badge only shows on a virtue farm.
+Under the badge is your laying rate per hour. When you wear the set for that phase, it is your save's own rate ("· from your save"). Otherwise it is the plan's top rate for this ascension ("· projected"), when the plan agrees with your save. The badge only shows on a virtue farm.
 
 ### Hours ahead or behind
 
@@ -191,6 +220,15 @@ On a date it marks a route that misses it ("after Egg Day starts", or "after you
 
 **Stop following.** The only way back to the planner's pick is the quiet line **Stop following: use the planner's route**, under Earlier versions. (Until Release 6 the follow line also had **Price it ›**, **Simulate it ›** and **Use the checked route ›**.)
 
+**Re-plan from this save.** Since Release 7, Right now also checks whether your save still matches the route you follow, with 2 hours of grace. It doesn't when:
+
+- your save is on an egg the route doesn't have you on at that time;
+- the route has a shift or prestige more than 2 hours before your save's time that your save doesn't show;
+- the route was set with other Awake hours than yours now;
+- the route starts with a build-up that buys nothing.
+
+Then it says why, for example "Your save doesn't match the route you follow: it's on Curiosity, but the route expects Kindness. The answer for this save finishes Dec 12 at 9:25 am.", with **Re-plan from this save** and **Keep mine**. Re-plan follows the answer for this save (the instant answer, or a Fast, Exact or Custom result of this save), and a line then says "Now following the answer for this save". Nothing changes until you press. The [[Build-up tracker]] has its own Re-plan button for its list.
+
 If a newer search result for the goal is better than the route you follow, Right now never swaps it in. It asks: "This is a better route than the one you're following (this one: …; yours: …). Do you want to follow it?", with **Follow it** and **Keep mine**. When the route you follow is the instant answer's estimate, a Fast, Exact or Custom result asks without comparing, because the two weren't priced the same way. An instant answer never asks about a route that a search priced. **Keep mine** hides the question for that result, in this browser.
 
 ### A run sent from another browser
@@ -205,7 +243,7 @@ If the CSV can't be fetched or read, the route stays on the estimate. A run sent
 
 On a copy of the site with the planner's server behind it, the route you follow is also saved online, so another device shows the same route when you load the same account there.
 
-- **When it is saved.** When you press **Follow this route**, **Follow it** or **Restore**, and once for the first answer of Fastest to 490 TE and Egg Day 2027 (below). Nothing else saves it.
+- **When it is saved.** When you press **Follow this route**, **Follow it** or **Restore**, and once for the first answer of Fastest to 490 TE and Egg Day 2027 (below). One more case: when a page loads, a route you follow in this browser that is newer than the one saved online for that goal is saved too, once, so the newest route you followed wins on every device. Nothing else saves it.
 - **Loading an account** reads the saved routes once. For each goal, the newer of the saved route and this browser's route is followed (by when Follow was pressed). If the saved routes can't be read, Right now says in amber "Couldn't read your routes saved online right now. Following still works in this browser." with **Retry ›**.
 - **Set elsewhere.** A route that was set with other Awake hours or another simulator version says so in one quiet line, for example "This route was set with different awake hours."
 - **Not saved online yet.** If a press couldn't be saved (offline, say), it is saved once on the next load, unless something newer is saved online for that goal by then. While it still isn't saved, Right now says "Not saved online yet: your other devices don't see this route." with **Save it online ›**. A save that fails says why, for example "Couldn't save the route online right now; it is still followed in this browser." or "Too many changes this hour. Try again later."
@@ -219,7 +257,7 @@ Anyone who knows your player ID can work out the same key and see or change the 
 
 For **Fastest to 490 TE** and **Egg Day 2027** only, when you follow nothing for that goal, the first answer you get becomes the route you follow and is saved online once, the same way as a press. That is the instant answer as its box shows it (with Prefer fewer ascensions honoured), or a Fast, Exact or Custom result that takes over Right now, whichever comes first. It happens only after your saved routes were read on this load, so a route you follow on another device is never replaced, and not for a goal you stopped following on this device. After that, a better answer only asks (**Follow it** or **Keep mine**).
 
-Every other goal (another date, a Fastest to N TE target of your own) is followed and saved only when you press **Follow this route**.
+Every other goal (another date, a Fastest to N TE target of your own) is followed and saved when you press **Follow this route**.
 
 The route you follow is also kept in this browser, per account and per goal, filed under a scrambled form of your account, never the player ID. Another account loaded here has its own. In a private window it holds for that visit only.
 
@@ -463,7 +501,7 @@ The Who sees your runs box only appears when this browser holds the code for the
 
 - **Public:** your runs on the Leaderboard and their CSVs, while they are not hidden. Anyone can see those on the Leaderboard.
 - **Saved online, readable by anyone who knows your player ID:** the route you follow for each goal and its last 5 versions (see "Follow this route, saved online" above), and your sharing choices and Setup (see [[Privacy and security]]).
-- **Only on this browser:** everything else above Your runs (Right now, your eggs, the tile, Try next), the simulation of the ascension you are in and the instant answer's pricing worked out here, Saved on this computer, Not sent yet, the latest run, the remembered gear and timezone combinations, and the "you" and "maybe you" tags. The page and the "isn't here?" check are worked out in your browser.
+- **Only on this browser:** everything else above Your runs (Right now, your eggs, the tile, Try next), the Build-up tracker's plan and ticks, your Keep building or Finish without buying pick, the simulation of the ascension you are in and the instant answer's pricing worked out here, Saved on this computer, Not sent yet, the latest run, the remembered gear and timezone combinations, and the "you" and "maybe you" tags. The page and the "isn't here?" check are worked out in your browser.
 - **Only you and the maintainer:** hidden runs.
 
 Your player ID is not sent to the Leaderboard. It only picks which of this browser's codes to ask with; it is scrambled on your computer and never sent. See [[Privacy and security]].
