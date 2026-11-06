@@ -12,6 +12,13 @@ The planner does not send your save or your player ID anywhere else. (The route 
 
 My runs also asks the game's server, through the same relay, how new your save there is: once per page load, quietly, the same request as **Load**. It is skipped when you are offline or your save is under 10 minutes old, and the save it gets is never put into the planner by itself. See "The save-age box" on [[My runs]].
 
+## What goes online, and the code made from your ID
+
+- **Saved online, under a code made from your player ID:** the route you follow, your Setup and sharing choices (with the name you are credited as), and your newest instant answers. The same code on another device shows them.
+- **The code is a SHA-256 hash of your ID.** It is scrambled, not anonymous: it is not salted yet, so anyone who knows an ID can work out its code, and read or change what is saved under it. A salted code is planned.
+- **On the Leaderboard:** only what you tick. Never your player ID or your save.
+- **Never leaves your browser:** your full save, with your ID. To load it, your ID goes to the game's server through the planner's relay; the planner's server never gets the save.
+
 ## What stays in your browser
 
 The planner runs in your browser. It keeps these in the browser's own storage on your computer:
