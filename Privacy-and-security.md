@@ -14,10 +14,11 @@ My runs also asks the game's server, through the same relay, how new your save t
 
 ## What goes online, and the code made from your ID
 
-- **Saved online, under a code made from your player ID:** the route you follow, your Setup and sharing choices (with the name you are credited as), and your newest instant answers. The same code on another device shows them.
+- **Saved online while Save online in Setup is on (it is on to start), under a code made from your player ID:** the route you follow, your Setup and sharing choices (with the name you are credited as), your starting TE and Build-up tracker ticks and plan, and your newest instant answers. The same code on another device shows them.
 - **The code is a SHA-256 hash of your ID.** It is scrambled, not anonymous: it is not salted yet, so anyone who knows an ID can work out its code, and read or change what is saved under it. A salted code is planned.
 - **On the Leaderboard:** only what you tick. Never your player ID or your save.
 - **Never leaves your browser:** your full save, with your ID. To load it, your ID goes to the game's server through the planner's relay; the planner's server never gets the save.
+- A search expected to take 2 hours or more tells the planner's server that it started and ended, with a random code for that search, its kind, its estimated time, the page version, when it started and why it ended. Nothing about you. You can turn it off in Setup.
 
 ## What stays in your browser
 
@@ -189,6 +190,30 @@ On a copy of the site with the planner's server behind it, each instant answer w
 - **Size.** At most 64 KB compressed. A bigger answer goes without its pricing, then without the extras (the nearest-data line, the polish gains, the maxed what-if and the search result); still too big, it is not saved.
 - **Limits.** Up to 8 answers per account (one for each goal, save and Setup); a ninth replaces the one saved longest ago. At most 30 are saved an hour per account. A new answer is not saved while the server holds 20,000 in all.
 - **Failures are quiet.** If the planner's server can't be reached, nothing is shown from online, the answer is worked out as before and kept in this browser, and nothing is saved online until a later answer is. An older server without this feature is not asked again on that page load.
+
+## Your starting TE, tracker ticks and plan, saved online
+
+With Save online on (it is on to start), these are also saved online for your account: the starting TE you typed (a number for each egg) and the TE your save had when you typed it; the lines you ticked in the Build-up tracker; and the tracker's kept plan, which is what to buy and when, worked out from your save.
+
+- **Why:** so every browser and device you use shows the same starting TE, the same plan and the same ticks.
+- **Where:** saved online, under the same code as your saved routes and Setup, a code made from your player ID. The ID itself is never sent.
+- **Who can read it:** anyone who knows your player ID can make the same code, so they can see it, and change it. The maintainer can see it too. A plan shows what you are planning to buy and when.
+- **Not saved online:** your save, your player ID, a name or a route.
+- **How long it is kept:** until you delete it.
+- **The switch:** **Save online** in Setup covers all of it: your followed routes, Setup and sharing choices, saved answers, starting TE, and Build-up tracker ticks and plan. It is on to start, and it is per device. Off, this device saves nothing online and shows nothing from online, and what is already saved online stays until you delete it.
+- **Delete it:** **Delete everything saved online for this account** deletes everything saved online under your code: your followed routes, Setup and sharing choices, instant answers, starting TE, tracker ticks and plan. Your save and everything kept in this browser stay. After it, Save online is off on this device.
+
+## Long searches tell the maintainer they are running
+
+When you start a search that is expected to take 2 hours or more, your page tells the planner's server. The maintainer uses it to see that a long search is running, and waits before updating the site. An update makes open pages reload, which would lose the search. The page shows a banner only if the maintainer plans an update of the site while your long search is still running. It says when, and asks you to message Williamthe5thc on Discord so the update waits for it. You can close the banner.
+
+- **What is sent:** a random code made for this one search (not linked to your player ID, an account code, a name or any other record); the kind of search (Fast, Exact, Custom, or Highest TE by a date); the time it is expected to take; the version of the page (its build time); when it started; and, when it ends, that it ended and why (finished, cancelled, the tab was closed, or failed).
+- **What is not sent:** your player ID, your save, your route, your name, your Setup or any account code.
+- **Addresses:** no address is stored. The server uses your address only to limit how often one address can start a long search announcement a day, through a keyed code (it cannot be turned back into the address without a secret key) that is deleted after about 3 days.
+- **Who sees it:** only the maintainer, privately. A phone note tells the maintainer that a long search started or ended: its kind, its estimated time, when it started and should end, how many are running, and, at the end, why it ended and how long it ran. The note has no search code, no page version and no address.
+- **How long it is kept:** deleted about 3 days after the search ends. If a page disappears without saying the search ended, the record is deleted about 3 days after the search should have ended.
+- **What it does not do:** it does not check whether the page is still open. If you close the tab, the page tries to say so. If the tab or the browser is lost another way, nothing is sent.
+- **Turn it off:** in Setup. Nothing is then sent about your searches. The banner does not depend on the switch.
 
 ## The owner code
 

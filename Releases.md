@@ -4,6 +4,30 @@ What changed on the planner at <https://egg.williamstest.fyi/>, newest first, wi
 
 Dates and times are Mountain time (MDT until Nov 1, 2026, MST after). Each dated heading is when the update went live on the site. The numbered releases are the bigger updates from Oct 15, 2026 on. Smaller updates before them are listed by date.
 
+## Release 8: Nov 9, 2026, 11:14 pm
+
+Tabs: Manual Planner, Auto Planner (Fastest to 490 TE, Highest TE by a date, Single run), My runs, and Leaderboard/Science if turned on.
+
+> New: A simpler page: your answer and Follow come first on every screen; the rest is in one More box
+>
+> New: A first-visit tour with a welcome box and a picture on each step
+>
+> New: One Save online switch in Setup, which now also keeps your starting TE and Build-up tracker ticks and plan; one button deletes everything saved online
+>
+> New: Plans and the Build-up tracker use your real TE again, so no more wrong "prestige now" or "shift now"
+>
+> New: Searches of 2 hours or more tell the maintainer they started and ended, so site updates can wait for them; Setup has an off switch
+
+- **A simpler page.** Each screen shows your answer and **Follow this route** first, with a line saying what to do now. Everything else is in one **More** box at the bottom, closed to start and remembered; its line names what is inside and any setting inside that is not at its default. **Show everything** in Setup › More options opens every More box. Your eggs and the Full timeline on My runs sit above More (the timeline starts closed). Buttons have instant tips, with an "i" beside them on a phone.
+- **The first-visit tour.** New visitors get a welcome box, then a picture on each step: loading your save, the goal tabs, the instant answer, Simulate this plan, Follow this route, My runs and the tracker, where Setup is and what is inside it, More, and the Fast and Custom searches. **Skip tour**, a **Remind me later** tick and **Show the tour again** (footer and Setup) are always there. Saves with no player ID see the first five steps.
+- **Save online.** One switch in Setup covers your followed routes, Setup and sharing choices, saved answers, and now your starting TE, the Build-up tracker's ticks and its kept plan, so every device shows the same. It is on to start and per device. **Delete everything saved online for this account** removes all of it. See [[Privacy and security]] and [[Build-up tracker]].
+- **A typed starting TE.** A banner tells you when your answers start from a TE you typed instead of your save's, with **Use my save's TE**; when another device set a starting TE it offers **Use it**.
+- **Real TE.** A TE you have not claimed yet is no longer counted as claimed, so plans, buy times and the tracker use your claimed TE. When your build-up cannot be worked out, the first step says not to prestige and to reload.
+- **The Build-up tracker.** No longer stuck on "working it out" (it says why after a few minutes and offers Try again), says "max" for maxed research, groups cheap buys, warns when a sale buy is due just before the sale ends, and has a **Compact** view beside the List.
+- **Fast's estimate.** The time before you press Run uses what Fast typically prices on your device, with the most it can check in brackets; the instant answer says it is an estimate.
+- **Long searches.** A search expected to take 2 hours or more tells the planner's server that it started and ended, with a random code for that search, its kind, its estimated time, the page version, when it started and why it ended. Nothing about you is sent. Only the maintainer sees it, so updates can wait for a running search; a banner asks you to message the maintainer if an update is planned while your search runs. You can turn it off in Setup. See [[Privacy and security]].
+- **Smaller changes.** Dates read "on Nov 14 at 9:52 AM", empty footers are hidden, a held prestige shows the time you would actually press it, and the Setup fold that lists what is saved online is called "What is saved online".
+
 ## Release 7: Nov 4, 2026, 11:00 am
 
 Tabs: Manual Planner, Auto Planner (Fastest to 490 TE, Highest TE by a date, Single run), My runs (once the account has something to show), and Leaderboard/Science if turned on.
