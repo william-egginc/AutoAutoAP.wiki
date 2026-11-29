@@ -15,7 +15,7 @@ Every search runs in the player's browser. The collector only stores results, pr
 | `clampPoolSize` | 1 to every logical core | `batch.ts` | The slider's ceiling. A count set by hand is remembered, above 12 too |
 | `maxPoolSize` | cores - 1 | `batch.ts` | The pool's own default when no size is passed |
 | `MANY_WORKERS` | 16 | `batch.ts` | Above this, a long run shows `MANY_WORKERS_TEXT` beside Run. A warning, never a block |
-| `LONG_RUN_SECONDS` / `LONG_RUN_WORKERS` | 2 h / 12 | `stores/chainSearch.ts` | Highest TE by a date holds a default count to 12 for a run estimated over 2 h (`fitWorkersToRun`) |
+| `LONG_RUN_SECONDS` / `LONG_RUN_WORKERS` | 2 h / 12 | `stores/chainSearch.ts` | By Egg Day holds a default count to 12 for a run estimated over 2 h (`fitWorkersToRun`) |
 | `DEFAULT_CONCURRENCY` | 4 | `batch.ts` | Used when `navigator.hardwareConcurrency` is missing |
 
 ### How the pool behaves
@@ -30,9 +30,9 @@ Every search runs in the player's browser. The collector only stores results, pr
 
 - **The 4 GB budget.** A tab's workers share one memory budget of about 4 GB. That is the figure in `MANY_WORKERS_TEXT`, and `blackBox.ts` `MEMORY_EVIDENCE_MB = 3072` is set just under it. Every worker holds its own copy of the simulator and its own memo.
 - **What the code does about it:**
-  - **Search memo:** at most `DEFAULT_MEMO_CAPACITY = 3000` prefixes per worker (`src/search/chain.ts`). Highest TE by a date sizes its own memo and does not keep each route's last ascension in it (`keepLast: false`).
+  - **Search memo:** at most `DEFAULT_MEMO_CAPACITY = 3000` prefixes per worker (`src/search/chain.ts`). By Egg Day sizes its own memo and does not keep each route's last ascension in it (`keepLast: false`).
   - **Per-ascension detail in memory:** kept only for the fastest N routes (`src/search/legBudget.ts`). Every route keeps its total time. Since Release 6 the rest of the detail goes to disk instead (the leg spill, below), so the downloaded CSV still has it.
-  - **Highest TE by a date:** keeps priced routes in typed arrays, about 100 bytes each (`PricedRoutes`, `deadline.ts`).
+  - **By Egg Day:** keeps priced routes in typed arrays, about 100 bytes each (`PricedRoutes`, `deadline.ts`).
   - **Instant answer's sweep cache:** `src/search/sweepCache.ts`. 2 GB across the instant answer's route workers on a computer, 256 MB in Safari on a computer (`SAFARI_SWEEP_BUDGET`: Safari reloads the tab at a much lower memory level; the file's comment records a WebKit test where 1 GB let the tab reach 10-16 GB and reload, and 256 MB peaked at 1.0 GB), 384 MB on a phone or small device, split evenly among those workers. There are up to 4 of them, 2 on a small device (`routeWorkers`). Until Oct 12 a worker kept up to 60,000 sweeps, about 2.3 GB each, and an iPhone page died on reload. The search workers never keep sweeps.
 
 **Removed on Oct 12.** Commit `6bd6788c` added a memory guard (`cageGuard.ts`) and cross-origin isolation headers (COOP + COEP) to measure whole-page memory. Commit `1299420e`, the same day, removed both. The maintainer preferred no guard, and the headers were not worth the risk without it. `src/lib/securityHeaders.ts` adds that they broke a player's workers. The 64K CSV chunks, the background-tab fixes and the delta CSV were kept. With the headers gone, `crossOriginIsolated` is false, so `measureUserAgentSpecificMemory` in the black box normally records nothing.
@@ -64,7 +64,7 @@ Every search runs in the player's browser. The collector only stores results, pr
 
 The suspend rule exists because an overnight run once reported "no progress for 290 minutes". The tab had been frozen, and the first check after it woke killed a worker that was only paused.
 
-**Faults** (`onFault`: `crash` from `onerror`, `stall` from the watchdog) go into the run log, the black box (`blackBox.note`) and Highest TE by a date's run timeline (`src/search/runTimeline.ts`). An `onerror` with no message means the worker died without saying why, often an out-of-memory kill.
+**Faults** (`onFault`: `crash` from `onerror`, `stall` from the watchdog) go into the run log, the black box (`blackBox.note`) and By Egg Day's run timeline (`src/search/runTimeline.ts`). An `onerror` with no message means the worker died without saying why, often an out-of-memory kill.
 
 ## Saved progress and carry-on
 
@@ -75,11 +75,11 @@ The suspend rule exists because an overnight run once reported "no progress for 
   - **Resuming** replays the driver from the top against the restored cache. Known routes are cache hits with no simulation, so it continues exactly where the run stopped.
   - **Mismatches:** a different `RECORD_VERSION` or fingerprint discards the saved progress rather than resume onto stale numbers.
   - **Moved aside:** up to `MAX_INTERRUPTED = 3` unfinished runs are kept when a new run takes the slot.
-- **Highest TE by a date** saves its own progress in parts (`src/search/deadlineStore.ts`), including the CSV delta state.
+- **By Egg Day** saves its own progress in parts (`src/search/deadlineStore.ts`), including the CSV delta state.
 - **The run's own save** (`src/search/runSaves.ts`). The exact inputs the workers got are stored under a hash, so a carry-on is priced on the same farm, not whatever save is loaded now.
   - **Account check:** `accountOf` hashes the game's user ID, so another account's run is never offered.
   - **Pruning:** a save is dropped once nothing refers to it. A running run holds a shared Web Lock on its save (`holdRunSave`). The index is written under `ascension-planner:run-save-index:<partition>`.
-- **Results not yet sent** (`src/search/pendingSends.ts`). The payload, the gzipped CSV and the consent are kept in IndexedDB, at most `MAX_PENDING_SENDS = 3`. This exists because a 19.5-hour Highest TE by a date run on Oct 9 crashed during its final send, and a reload then lost the answer.
+- **Results not yet sent** (`src/search/pendingSends.ts`). The payload, the gzipped CSV and the consent are kept in IndexedDB, at most `MAX_PENDING_SENDS = 3`. This exists because a 19.5-hour By Egg Day run on Oct 9 crashed during its final send, and a reload then lost the answer.
 - **Consent is read live** (Oct 15, 2026). Consent is per account (`src/composables/useConsent.ts`, records under `aap-consent:<sha-256 of the player ID>`). Withdrawing the leaderboard or sweep consent calls `withdrawShareConsent` (`stores/chainSearch.ts`), and every send gate reads the live choice (`consentDeclined`): the final send of a Run with the Leaderboard tick on (Find and submit until Release 6), Send best so far, automatic progress sends, an owed final send, a carried-on run's recorded yes and a kept unsent result's yes all stop at once (`chainSearch.withdraw.spec.ts`). A no is stored even when "Remember my choice" is off, so a run carried on from before it does not send. A remembered yes sends nothing by itself: `prepareRechecks` waits for a yes given this visit. Since Release 6 the sharing choices are also saved online and read back on another browser (`src/lib/prefsCloud.ts`, `/prefs` on the [[Collector]]); the newer of this browser's and the saved one wins.
 
 ### Runs in two tabs
@@ -125,6 +125,7 @@ Option 3, "Use fewer workers", was retired on Oct 11. `readOptions` always reads
   - `pageClosed` once `pagehide` fires.
 - **Size.** The last `HISTORY = 40` beats plus the one open beat, and machine facts once per box (`deviceMemoryGB`, `crossOriginIsolated`). A few KB.
 - **Read at load.** `readUnfinished` returns the open beat if the last page died mid-phase. `stopCause` (Oct 13) blames memory only on evidence: the main heap at 80% of its limit, or 3 GB or more in the workers or the page. Otherwise the notice says the browser or computer closed it. That change came after a Windows blue screen mid-run was reported as a memory crash.
+- **Across a reload and a carry-on.** From Nov 13 the box also keeps a **page load** entry (how the page was opened, and how long since the last beat it found) and a **carry on** entry (Stepping away?'s countdown carried the run on, or the player did), with the save the run carried on from. The second-tab watcher notes how it reopened the page. The download shows the box as it is now (live) and the last save in the beats, so a page that died, reloaded and carried on no longer reads as one long stall. These live in `lib/blackBoxDiag.ts`, outside the result code hash.
 - **Sent?** Never by itself. "Download the black box" saves the full report.
 
 **Diagnostics.** "Also send diagnostics" sends `diagnosticsSummary`. It holds:
@@ -148,9 +149,9 @@ Never in it: player ID, save, run note or user-agent string. The collector store
   - A final row is never held back.
 - **Who may replace a row.** Only the sender, proven by the owner code, and only a row that is itself provisional. `PROVISIONAL_HOPS = 4` lets a stale `replaces` (the page died before saving the new ID) be followed forward through the rows it replaced (`collector/worker.js`, "provisional rows").
 - **The CSV so far.** It is gzipped chunk by chunk (`gzipChunksCapped`), and only the compressed bytes are kept, about 23× smaller. Between chunks it yields with a `MessageChannel` message (`breathe`) rather than `setTimeout`, because Chromium throttles chained timers in a hidden tab to once a minute after 5 minutes. That throttling broke a carried-on run's send on Oct 12. Limits: `PROGRESS_CSV_TIMEOUT_MS = 5 min`, and parts of `CSV_PART_BYTES = 8 MB`, at most 8 (64 MB compressed).
-- **The final send's CSV on Fastest** (`fastestUploadCsv` in `stores/chainSearch.ts`). With a leg spill it is read from the spill with per-ascension rows for the top 20,000 routes (`DEADLINE_LEG_ROUTES` in `src/search/csv.ts`, the rule Highest TE by a date already used), gzipped and scrubbed. If that is over the 64 MB limit it tries 5,000 routes, then none. Without a spill it is the CSV as before. Download CSV, by contrast, is the full file (above).
+- **The final send's CSV on Fastest** (`fastestUploadCsv` in `stores/chainSearch.ts`). With a leg spill it is read from the spill with per-ascension rows for the top 20,000 routes (`DEADLINE_LEG_ROUTES` in `src/search/csv.ts`, the rule By Egg Day already used), gzipped and scrubbed. If that is over the 64 MB limit it tries 5,000 routes, then none. Without a spill it is the CSV as before. Download CSV, by contrast, is the full file (above).
 
-### Delta CSV uploads (Highest TE by a date)
+### Delta CSV uploads (By Egg Day)
 
 `src/search/csvDelta.ts`, collector "the CSV so far in deltas" (Oct 12). Each progress send now uploads only the routes priced since the last send that landed, plus a small head.
 
@@ -161,7 +162,7 @@ Never in it: player ID, save, run note or user-agent string. The collector store
 - **Carry-on check:** the delta state (`run`, `seq`, `sent`, `hash`) rides in the run's saved progress. If a carry-on's priced routes hash differently at `sent`, it starts a fresh run key.
 - **Cleanup:** the final send takes the run's deltas off the collector. The garbage sweep removes orphaned `csvd:` keys at UTC hours 11 and 23, after a 24-h grace.
 
-Only Highest TE by a date runs use deltas. Fastest's Fast, Exact and Custom runs send their CSV whole, capped as above.
+Only By Egg Day runs use deltas. Fastest's Fast, Exact and Custom runs send their CSV whole, capped as above.
 
 ## The phone watch
 
@@ -217,7 +218,7 @@ The whole heartbeat is encrypted with a fresh 12-byte IV each time: status, mode
 - **Measured** (`analytics-2026-10-13.md`):
   - Edge/Windows: 6-12 times slower while hidden (10.6-20.6 against 109-133 routes/min).
   - Safari: 4 of 9 runs that report it lost 22-59% of wall time frozen.
-- **"When this tab is in the background"** (`components/auto/BackgroundSpeed.vue`). Stores `backgroundWorkers` (localStorage `aap-background-workers`, 0 means "same as in front"). While the tab is hidden, the pool resizes to `targetWorkerCount(budget, background, hidden)`, within about a minute. This applies to the Highest TE by a date pool too.
+- **"When this tab is in the background"** (`components/auto/BackgroundSpeed.vue`). Stores `backgroundWorkers` (localStorage `aap-background-workers`, 0 means "same as in front"). While the tab is hidden, the pool resizes to `targetWorkerCount(budget, background, hidden)`, within about a minute. This applies to the By Egg Day pool too.
 - **Suspended time.** It comes from the watchdog's gaps (`suspendedSeconds`). It is reported as `run.suspendedMinutes` and taken out of `run.minutes` (`chainSearch.ts` `runMinutes`, `runCost`), so frozen time doesn't read as a slow machine. `longestStallMinutes` is the longest single gap.
 - **Keep my computer awake** (`holdScreenLock`). Asks for a screen Wake Lock while the tab is visible and asks again after it is released. It can't stop a laptop sleeping when the lid closes.
 

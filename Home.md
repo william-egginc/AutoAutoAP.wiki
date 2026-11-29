@@ -10,8 +10,8 @@ You reach a TE target by ascending at a stop, prestiging, ascending at a higher 
 
 The planner gives you:
 
-- **Fastest to 490 TE**: the stops that get you to your target soonest;
-- **Highest TE by a date**: how much TE you can have by a date, such as Egg Day;
+- **Target TE**: the stops that get you to your target soonest;
+- **By Egg Day**: how much TE you can have by a date, such as Egg Day;
 - on both, an **instant answer**: a fast estimate of the best routes for your save, in seconds;
 - under it, one **Search** card that prices routes with the full simulator on your save. Pick **Fast** (a search near the instant answer's route, usually close to the best), **Exact** (a wider one, a second opinion) or **Custom** (every route in boxes you set, when you want an answer that is proven inside them), then press **Run** (the button reads Run Fast, Run Exact or Run Custom). Tick **Send the result to the Leaderboard when it finishes** to share the result;
 - **Follow this route**: [[My runs]] keeps the route you follow and, when the planner's server is reachable, saves it online so your other devices see it. Right now on My runs shows your **Next step** and **Next shifts**, worked out on your loaded save, and the [[Build-up tracker]] lists what to buy in your build-up, check-in by check-in.
@@ -20,7 +20,10 @@ Everything runs in your browser. Nothing goes to the Leaderboard until you agree
 
 ## The tabs
 
-**Manual Planner** and **Auto Planner** (Fastest to 490 TE, Highest TE by a date, Single run) always show. **My runs** shows once the account has something on it, such as a route you follow or a saved answer. **Leaderboard** and **Science** are off until you turn them on in Setup › How the site shows things. A link to either still opens it for that visit. See [[Getting started]].
+Names on the page: since Release 9.1 the page calls the two goals **Target TE** (this wiki's older name is "Fastest to 490 TE") and **By Egg Day** (the older name is "Highest TE by a date", still the name of its wiki page), and writes Instant Answer and My Runs with capitals. They are the same screens. This wiki now uses the page's names; the by-date goal's wiki page keeps its old address (Highest TE by a date), and older Releases entries use the names of their day.
+
+
+**Manual Planner** and **Auto Planner** (Target TE, By Egg Day, Single run) always show. **My runs** shows once the account has something on it, such as a route you follow or a saved answer. **Leaderboard** and **Science** are off until you turn them on in Setup › How the site shows things. A link to either still opens it for that visit. See [[Getting started]].
 
 ## Start here
 
@@ -38,13 +41,14 @@ Everything runs in your browser. Nothing goes to the Leaderboard until you agree
 | [[Fast and Exact|Search nearby]] | The Search card: Fast and Exact, and what each finds |
 | [[Why stops are whole TE]] | Why stops are whole TE, waiting before a prestige, and ending a build early |
 | [[Custom|Exhaustive]] | Custom: boxes, cost, and what it proves |
-| [[Highest TE by a date]] | The by-date screen, its search, and Prestige by (experimental) |
+| [[By Egg Day|Highest TE by a date]] | The by-date screen, its search, and Prestige by (experimental) |
 | [[Build-up and low-TE accounts]] | Continue my build-up, Finish without buying, low-TE starts |
 | [[Single run vs Joos Auto AP]] | What Single run adds to Joo's Auto Ascension Planner, and what it does not do |
 | [[Leaderboard]] | The Leaderboard tab (turned on in Setup), what a public row shows, simulator labels, sending runs, CSVs, Hide from the public |
 | [[Build-up tracker]] | My runs' list of what to buy in your build-up: check-ins, ticks from your save, the silo trick, Re-plan from this save |
 | [[Game rules the planner follows]] | The game's rules on eggs, shifts, artifacts and the silo trick, and where the simulator doesn't follow them yet |
 | [[My runs]] | Where you are now: a switch between your goals, the route you follow (saved online, with Earlier versions and Restore), Next step and Next shifts, the full timeline, hours ahead or behind, Building or Producing, your eggs, saved answers with How sure; then all your runs, filters, "maybe you", hidden runs |
+| [[Mission optimizer]] | The rocket planner in the Manual Planner, its awake-hours answer, and the My runs row for your Humility stop |
 | [[Long runs]] | Workers, memory, hidden tabs, carry-on, the phone watch |
 | [[Would a GPU make it faster]] | Why graphics cards don't fit, and what does speed things up |
 | [[Privacy and security]] | What stays on your computer, what is sent, Help improve the planner, retention |

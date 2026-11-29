@@ -10,7 +10,7 @@ My runs shows where you are now, from your save and the answers already worked o
 
 ### The Setup pill
 
-The floating **Setup** pill sits in the bottom right corner at every width, over the page: Setup, a one-line summary, and − workers +. You can drag it, and it keeps its place. Its line names your Awake hours, Time off and No prestige days in the browser's own date and time format, for example "7 AM–11 PM · time off Oct 29–30 · no prestige Oct 27". After two stretches of days it adds "+N more". With no time off it says "no time off".
+The floating **Setup** pill sits in the bottom right corner at every width, over the page: Setup, a one-line summary, and − workers +. You can drag it, and it keeps its place. Its line names your Awake hours, Time off and No prestige days in the browser's own date and time format, for example "7:00 AM–11:00 PM · time off Oct 29–30 · no prestige Oct 27". After two stretches of days it adds "+N more". With no time off it says "no time off".
 
 ## What is worked out here
 
@@ -22,40 +22,39 @@ My runs runs no search, and it finds no new routes. It reads your save and the a
 
 Each one waits until the page has settled, never runs while a search is running (it waits, and starts when the search ends), and stops when you leave My runs. The buttons on the page only open the screen that runs a search, set up. You press Run there.
 
-From the top, the page has: the save-age box, Right now (with the Build-up tracker), Your eggs, the saved-answer tile for the goal you picked, Try next, Your routes at a glance, and Your runs.
+From the top, the page has: the save line and silo line, Right now (with the Build-up tracker), Your eggs, the saved-answer tile for the goal you picked, Try next, Your routes at a glance, and Your runs.
 
-## The save-age box
+## The save line and the silo line
 
-Every time on the page comes from your save, so the first box says how fresh it is. Since Release 7 it is the same box on My runs, Fastest to 490 TE, Highest TE by a date and Single run's Setup bar.
+Every time on the page comes from your save, so a small line at the top says how fresh it is, and another says when your silos run out. Since Release 9 these are two quiet lines, the same on My runs, Target TE, By Egg Day and Single run's Setup bar. (Release 7 to 8 had one box that turned yellow or red.)
 
-It reads two clocks: the save's age, and the silo time used (how long since your virtue farm last ran). The worse of the two sets the colour, against what your silos hold:
+**The save line** says when your save is from and how old it is, for example "Your save is from Oct 16 at 2:40 PM, 2h ago", with **Load a fresh one ›**. It reads two clocks: the save's age, and the silo time used (how long since your virtue farm last ran), against what your silos hold. Once the save is getting old, it adds **Why is my save out of date?** and **Details ›**. Past a day old, its text turns amber and asks you to let the game sync ("Open Egg, Inc. and let it sync.").
 
-- **Green, "Up to date"**: under half your silo time. One quiet line, for example "Your save is from Oct 16 at 2:40 pm, 2h ago", with **Load a fresh one ›**.
-- **Yellow, "Getting old"**: from half your silo time. "Open Egg, Inc. so it syncs, then load a fresh save", with the reason, for example "your silos run out in 3h: after that the farm earns nothing until the game syncs."
-- **Red, "Out of date"**: from nine tenths of your silo time. "Open Egg, Inc. so it syncs, then load a fresh save before you rely on these answers", with the reason, or that the silos already ran out.
+- **Getting old** starts at half your silo time used, and **out of date** at nine tenths. Neither comes before 1 hour, whatever your silos hold. With ten silos at full Silo Capacity (30 hours), getting old starts at 15 hours and out of date at 27.
+- Without a virtue ascension under way, or when the save doesn't say what the silos hold, it goes by the save's age against 3 hours (one silo).
 
-Neither yellow nor red comes before 1 hour, whatever your silos hold. With ten silos at full Silo Capacity (30 hours), yellow starts at 15 hours and red at 27. Without a virtue ascension under way, or when the save doesn't say what the silos hold, it goes by the save's age against 3 hours (one silo).
+**The silo line** shows with a virtue ascension under way: when your silos run out, as of your save. For example "Silos run out about Oct 16 at 2:40 PM (from your save)". With under 30% of your silo time left it turns amber and says so: "Silos are low: from your save, they run out about Oct 16 at 2:40 PM. If you've opened the game since, they've refilled; the save just hasn't caught up." Once that time has passed it reads "From your save, your silos ran out about Oct 16 at 2:40 PM." with the same sentence. Opening the game refills the silos, but the planner only sees them once the game has synced, so the line can't tell. Without a virtue ascension there is no silo line.
 
-Yellow and red have **Details ›**: the save's time, when the virtue farm last ran, your silos and what is left, where yellow and red start for you, and how the catch-up works. Past a day old, the box adds **How to sync ›** (and on green, "Open Egg, Inc. and let it sync.").
+**Details ›** gives the save's time, when the virtue farm last ran, your silos and what is left, where getting old and out of date start for you, the 30% rule for the silo line, and how the catch-up works.
 
-**Check your clock.** If your save is more than 5 minutes later than your device's clock, the box can't tell its age. It turns yellow, says "Check your clock", and asks you to set the date and time to automatic, then reload.
+**Check your clock.** If your save is more than 5 minutes later than your device's clock, the page can't tell its age. It turns yellow, says "Check your clock", and asks you to set the date and time to automatic, then reload.
 
-The link fetches your save again and stays on My runs. With no save loaded, the page asks you to load one. (Until Release 7 the strip went by the save's age only: grey under 6 hours, amber to 24 hours, red after.)
+The link fetches your save again and stays on My runs. With no save loaded, the page asks you to load one.
 
 ### Is there a newer save on the server?
 
 Once per page load, the page asks the game's server for your save's time, quietly, the same way **Load** does. It skips this when you are offline or your save is under 10 minutes old, and it never puts that save into the planner by itself.
 
-- If the server has a newer save, the box's button reads **A newer save is on the server · Load it**.
-- If the save you have is already the newest, the box says so under Details, for example "This is the newest save on the server (synced 3h ago)." A fold, **Why is my save out of date?** (yellow and red only), explains that the game sends your save only while it is open: force close the game, open it again, then reload the page.
-- If the check fails or is skipped, the box stays as above.
+- If the server has a newer save, the save line's button reads **A newer save is on the server · Load it**.
+- If the save you have is already the newest, Details says so, for example "This is the newest save on the server (synced 3h ago)." A fold, **Why is my save out of date?** (once the save is getting old), explains that the game sends your save only while it is open: force close the game, open it again, then reload the page.
+- If the check fails or is skipped, the save line stays as above.
 
 ## Right now
 
 Right now shows the plan you are on. For each goal it starts from the instant answer, kept for a day after its screen works it out. Once a **Fast**, **Exact** or **Custom** search has a finished result for the same goal on the same save, that result takes over when it is better:
 
-- **Highest TE by a date** (Egg Day too): the result takes over when it makes the date, even with a TE less, because it was priced on your account and the instant answer was not.
-- **Fastest to 490 TE**: the result takes over, because its finish was simulated on your account and the instant answer's is an estimate.
+- **By Egg Day** (Egg Day too): the result takes over when it makes the date, even with a TE less, because it was priced on your account and the instant answer was not.
+- **Target TE**: the result takes over, because its finish was simulated on your account and the instant answer's is an estimate.
 
 A pill under the route line says which one you see:
 
@@ -69,13 +68,13 @@ Older plans that were priced by the retired Check exactly still show, marked "si
 
 ### Which plan: the switch
 
-A row of buttons at the top of the card picks the goal: **Fastest to 490 TE** (your own target first, if it isn't 490), **Egg Day** (with the year), and a button such as **By Feb 10, 2027** for any other date you have a saved plan for. A target or a date you follow a route for (see below) gets its own button too. Each button says when its plan was calculated, or "no saved plan yet", or "no saved plan with its times yet" when only an answer without its times is kept. A goal you follow a route for says so, for example "following · lands about Nov 4, 2026" or "following · working out its times".
+A row of buttons at the top of the card picks the goal: **Target TE** (your own target first, if it isn't 490), **Egg Day** (with the year), and a button such as **By Feb 10, 2027** for any other date you have a saved plan for. A target or a date you follow a route for (see below) gets its own button too. Each button says when its plan was calculated, or "no saved plan yet", or "no saved plan with its times yet" when only an answer without its times is kept. A goal you follow a route for says so, for example "following · lands about Nov 4, 2026" or "following · working out its times".
 
 Everything under the switch follows the goal you pick: the route line, Next step, the events, the calendar reminders, the on-track chip, the shift total and the full timeline. A goal with nothing saved says "no saved plan for this goal yet" with **Work it out ›**, which opens that goal's screen.
 
 The card opens on the goal worked out last. Your pick holds for this visit; it isn't stored, and it goes back to the goal worked out last when you load another account or a new save.
 
-Within a goal, which plan it shows, in order: a plan from the save you loaded, then one priced with your current Awake hours and Time off, then one priced on the full simulator, then the best for the goal. The header says "Plan for Fastest to 490 TE calculated …", how it was priced (instant answer, Fast run, Exact run, Custom run, "estimate from the instant answer's data", or "simulator check" for an older one), what Awake hours it was priced with, and which save it came from. If your setup changed since, it says **Setup changed since this plan.** with **Get the instant answer for your Setup ›**. If the plan came from an older save, it says that too.
+Within a goal, which plan it shows, in order: a plan from the save you loaded, then one priced with your current Awake hours and Time off, then one priced on the full simulator, then the best for the goal. The header says "Plan for Target TE calculated …", how it was priced (instant answer, Fast run, Exact run, Custom run, "estimate from the instant answer's data", or "simulator check" for an older one), what Awake hours it was priced with, and which save it came from. If your setup changed since, it says **Setup changed since this plan.** with **Get the instant answer for your Setup ›**. If the plan came from an older save, it says that too.
 
 Under the switch, one line names the route: "Following 197 → 222 → 247 → 285 → 313 (Egg Day 2027)". The stop of the ascension you are in is underlined, and the stops already passed are grey. The same line goes into every calendar event.
 
@@ -85,7 +84,7 @@ The card shows:
 
 - **The egg** you are on, with its picture, which ascension of the plan you are in, and your TE so far.
 - **Building or Producing**, a badge on the egg's line, with your laying rate under it (see below).
-- **Hours ahead or behind.** A chip compares your loaded save with where the plan expected you to be (see "Hours ahead or behind" below). For example "On schedule (within an hour)" or "5 hours behind, as of 3:42 pm". When you are behind, Next step adds the same words with **Run Fast ›**, which opens the goal's screen with your save and Fast selected.
+- **Hours ahead or behind.** A chip compares your loaded save with where the plan expected you to be (see "Hours ahead or behind" below). For example "On schedule (within an hour)" or "5 hours behind, as of 3:42 PM". When you are behind, Next step adds the same words with **Run Fast ›**, which opens the goal's screen with your save and Fast selected.
 - **Keep building or Finish without buying**, when that choice applies (see below).
 - **Next step** and **Next shifts** (see below).
 - **The [[Build-up tracker]]**, folded: what to buy in your build-up, check-in by check-in.
@@ -104,13 +103,13 @@ The card shows:
 
 The prestige times wait for your Awake hours and past your No prestige days. With Time off ahead, the simulation ends the ascension when the time off starts and builds it again after. Next step then says "Your time off starts …: go to your home farm (this ascension ends at N TE)" before it, and "Back from your time off: prestige at … to build again" during it. Going to the home farm is a prestige.
 
-While it is worked out, the card says "Working out your shifts…", and after 20 seconds it adds "(can take a few minutes)". During a search it says "Your shifts are worked out once the search running now ends." A failure says "Could not work out your shifts:" with the reason, and "(trying once more in a minute)" when it will retry once. Until the simulation is in (or if it fails), Next step comes from the plan's events instead, for example "Shift to Humility today at 4:00 pm (in 1 h 20 m), then Kindness tomorrow at 9:15 am". When those times are exact (a Fast, Exact or Custom result), **Add to calendar** sits beside it.
+While it is worked out, the card says "Working out your shifts…", and after 20 seconds it adds "(can take a few minutes)". During a search it says "Your shifts are worked out once the search running now ends." A failure says "Could not work out your shifts:" with the reason, and "(trying once more in a minute)" when it will retry once. Until the simulation is in (or if it fails), Next step comes from the plan's events instead, for example "Shift to Humility today at 4:00 PM (in 1 h 20 m), then Kindness tomorrow at 9:15 AM". When those times are exact (a Fast, Exact or Custom result), **Add to calendar** sits beside it.
 
 The result is kept in this browser (`aap-follow-sim`), per account, save, route and Setup, so it is used at once next time. Since Release 7 it also carries the version of the code that worked it out: after an update that changes that code, it is simulated again.
 
 ### When starting fresh would be sooner
 
-If Right now follows a build-up that it has to follow (an unfinished build, or Setup's First ascension set to Continue my build-up), it also prices a fresh start for the same route. When starting fresh would end the ascension more than an hour sooner, a line says so: "Starting fresh would end this ascension 6d 12h sooner: Nov 25 at 1:00 am vs Dec 1 at 1:00 pm." with a **Switch to Soonest** button. The fresh start is priced a little after the build-up, so the line can appear a few minutes later.
+If Right now follows a build-up that it has to follow (an unfinished build, or Setup's First ascension set to Continue my build-up), it also prices a fresh start for the same route. When starting fresh would end the ascension more than an hour sooner, a line says so: "Starting fresh would end this ascension 6d 12h sooner: Nov 25 at 1:00 AM vs Dec 1 at 1:00 PM." with a **Switch to Soonest** button. The fresh start is priced a little after the build-up, so the line can appear a few minutes later.
 
 - **Switch to Soonest** follows the Soonest first ascension for this ascension only. The line becomes "Following Soonest for this ascension. Setup is unchanged." with **Undo**. It is kept in this browser for the account and the ascension, and never changes Setup.
 - No line shows under Setup's Prestige now, when you pick Finish without buying, when the route has exact legs, or when the difference is an hour or less.
@@ -137,11 +136,11 @@ What, When, How far, and an **Add** button.
 
 - Each row has the date, the time and how far away it is ("today, in 1 h 20 m", "in 2 days"). The next event is highlighted.
 - The last one that passed stays, greyed, marked "passed". A passed prestige says when the plan had you prestige and asks you to load a newer save.
-- A step whose time has passed but your save doesn't show done stays in amber: "Not done yet: shift to Curiosity (due 8:03 pm)".
+- A step whose time has passed but your save doesn't show done stays in amber: "Not done yet: shift to Curiosity (due 8:03 PM)".
 - The table shows what is ahead up to the next prestige (at most 6 events), then every later ascension's prestige ("A2 ends · Prestige at 247 TE"), then the goal. For a date, the goal row also shows the time to spare. A prestige that waits says so: "Waits for your hours: prestige …" or "Waits past your no-prestige days: prestige …".
 - On the instant answer's estimate, a prestige that runs into time off or falls on a no-prestige day is marked in amber, for example "Runs into your time off Oct 29–30: the ascension ends when it starts (going to your home farm is a prestige). Fast prices it."
 - Time off on a plan that prices it shows as its own rows: "Time off starts: to your home farm at N TE" and "Back from time off: prestige, build toward N TE again".
-- When the plan is the instant answer's, the times are rounded to the hour ("at around 3:00 pm"), there are no Add buttons, and a line under the table says "From the instant answer, rounded to the hour. For exact times on your account, use a run from Try next below."
+- When the plan is the instant answer's, the times are rounded to the hour ("at around 3:00 PM"), there are no Add buttons, and a line under the table says "From the instant answer, rounded to the hour. For exact times on your account, use a run from Try next below."
 - On a phone, When and How far sit under each event's name, with the Add button, so the name keeps the full width.
 
 Two shifts in the same minute show as one row. The usual case is Joo's H1 step: "Shift to Humility (Joo's H1 step: artifact swap), then straight to Kindness". The plan shifts to Humility only to swap to the delivery set, then shifts on to Kindness at once. Both shifts still count in the shift total below.
@@ -166,7 +165,7 @@ The badge says where you are in the current ascension:
 
 Since Release 7 it goes first by what your save wears: the delivery set means Producing, the earnings set means Building, whatever the plan says. Only when you wear a mix (or the two sets are the same) does the plan decide, and only when the plan has you on the egg your save is on. Otherwise there is no badge.
 
-Under the badge is your laying rate per hour. When you wear the set for that phase, it is your save's own rate ("· from your save"). Otherwise it is the plan's top rate for this ascension ("· projected"), when the plan agrees with your save. The badge only shows on a virtue farm.
+Under the badge is your laying rate per hour. When you wear the set for that phase, it is your save's own rate, and it names the set: "2.179q/hr with your earnings set" while building, "… with your delivery set" while producing. The delivery set roughly doubles the rate, so the figure changes at the swap to Humility. Otherwise it is the plan's top rate for this ascension ("· projected"), when the plan agrees with your save. The badge only shows on a virtue farm.
 
 ### Hours ahead or behind
 
@@ -177,14 +176,14 @@ Right now's chip and the pill on each saved run and saved answer (under Your run
 **What it says:**
 
 - **On schedule (within an hour)**, or **5 hours ahead** / **5 hours behind**. From 48 hours on it counts in days ("3 days behind").
-- **, as of 3:42 pm**: the time of your save (with the date, such as "as of Oct 20 at 3:42 pm", when it isn't today).
+- **, as of 3:42 PM**: the time of your save (with the date, such as "as of Oct 20 at 3:42 PM", when it isn't today).
 - **(estimate)** after the words when the plan is the instant answer's, not priced on the full simulator.
 - **Made from your latest save** when the plan came from the save you have loaded (within 10 minutes), so there is nothing to compare yet.
 - **Your loaded save is older than this plan**: load your latest save to compare.
 - **Done: you reached 490** (or your target) when the save is already there.
 - **Can't tell: saved without its timeline**, or **Can't tell: saved without each egg's TE**, for plans kept without them.
 
-Tap the pill for one line of detail, for example "Plan expected 245.3 TE by 3:42 pm; you had 244.1. Plan: ascension 3 of 5 by now · you: stop 2 of 5 reached." An ascension-by-ascension comparison adds "Rough: compared ascension by ascension." Every detail line ends: "A plan is a forecast: an hour or two either way is normal. Most accurate right after a shift."
+Tap the pill for one line of detail, for example "Plan expected 245.3 TE by 3:42 PM; you had 244.1. Plan: ascension 3 of 5 by now · you: stop 2 of 5 reached." An ascension-by-ascension comparison adds "Rough: compared ascension by ascension." Every detail line ends: "A plan is a forecast: an hour or two either way is normal. Most accurate right after a shift."
 
 A saved run or answer that isn't the route you follow for its goal shows its pill greyed, marked "not the route you follow". The pills on saved runs and answers are worked out only while that part of the list is open.
 
@@ -205,7 +204,7 @@ The button turns into **Following ✓** on the route you follow. A Leaderboard r
 
 You can also type one: under the route line, **Follow another route** takes stops split by spaces, commas or arrows ("197 222 247 490"). Each stop must be above the one before, 490 at most, and Fastest to N TE must end on N. Stops at or below your TE now are dropped.
 
-While you follow a route, the card names where it came from: **Following your pick** after a press, or **From the instant answer** / **From your Fast run** (Exact, Custom) when it became the route you follow by itself (see "The first answer for Fastest to 490 TE and Egg Day 2027" below). The events, Next step, timeline and calendar text follow that route. Its times come from what is already saved, in this order:
+While you follow a route, the card names where it came from: **Following your pick** after a press, or **From the instant answer** / **From your Fast run** (Exact, Custom) when it became the route you follow by itself (see "The first answer for Target TE and Egg Day 2027" below). The events, Next step, timeline and calendar text follow that route. Its times come from what is already saved, in this order:
 
 1. This save's own instant answer or Fast, Exact or Custom result, when the route you follow is that route: you keep its timeline (rounded to the hour for the instant answer, exact for a search). A run of yours on the Leaderboard counts here too (see "A run sent from another browser" below).
 2. An older save's Fast, Exact or Custom result for the same route. The card then says "priced on your save of …, may have drifted".
@@ -214,7 +213,7 @@ While you follow a route, the card names where it came from: **Following your pi
 
 **When the instant answer's pricing is missing.** Step 4 needs the instant answer's pricing for your save and Setup. Until Release 6 that existed only once the goal's screen had worked the instant answer out, so after a Setup change, or in a fresh browser, the route said it was not priced. Now My runs works that pricing out itself when it is missing: "Working out the instant answer for your setup…", or during a search "The instant answer for your setup is worked out once the search running now ends." It finds no routes, it only prices, and the newest Setup wins. The pricing is kept in this browser (`aap-follow-pricing`), per account, save, Setup and target, so a reload reads it at once.
 
-If it fails, the card says "No timeline for your route yet: the instant answer for your setup couldn't be worked out here (…)." with a button, **Open Highest TE by a date once so the instant answer can price it ›** (or the Fastest screen). The same button shows when there is nothing to estimate from at all. For a route past what the instant answer covers, or one it can't price, the card says so and points to a run from Try next. Even then, the ascension you are in is still simulated, so Next step and Next shifts still show.
+If it fails, the card says "No timeline for your route yet: the instant answer for your setup couldn't be worked out here (…)." with a button, **Open By Egg Day once so the instant answer can price it ›** (or the Fastest screen). The same button shows when there is nothing to estimate from at all. For a route past what the instant answer covers, or one it can't price, the card says so and points to a run from Try next. Even then, the ascension you are in is still simulated, so Next step and Next shifts still show.
 
 On a date it marks a route that misses it ("after Egg Day starts", or "after your date").
 
@@ -227,7 +226,7 @@ On a date it marks a route that misses it ("after Egg Day starts", or "after you
 - the route was set with other Awake hours than yours now;
 - the route starts with a build-up that buys nothing.
 
-Then it says why, for example "Your save doesn't match the route you follow: it's on Curiosity, but the route expects Kindness. The answer for this save finishes Dec 12 at 9:25 am.", with **Re-plan from this save** and **Keep mine**. Re-plan follows the answer for this save (the instant answer, or a Fast, Exact or Custom result of this save), and a line then says "Now following the answer for this save". Nothing changes until you press. The [[Build-up tracker]] has its own Re-plan button for its list.
+Then it says why, for example "Your save doesn't match the route you follow: it's on Curiosity, but the route expects Kindness. The answer for this save finishes Dec 12 at 9:25 AM.", with **Re-plan from this save** and **Keep mine**. Re-plan follows the answer for this save (the instant answer, or a Fast, Exact or Custom result of this save), and a line then says "Now following the answer for this save". Nothing changes until you press. The [[Build-up tracker]] has its own Re-plan button for its list.
 
 If a newer search result for the goal is better than the route you follow, Right now never swaps it in. It asks: "This is a better route than the one you're following (this one: …; yours: …). Do you want to follow it?", with **Follow it** and **Keep mine**. When the route you follow is the instant answer's estimate, a Fast, Exact or Custom result asks without comparing, because the two weren't priced the same way. An instant answer never asks about a route that a search priced. **Keep mine** hides the question for that result, in this browser.
 
@@ -243,7 +242,7 @@ If the CSV can't be fetched or read, the route stays on the estimate. A run sent
 
 On a copy of the site with the planner's server behind it, the route you follow is also saved online, so another device shows the same route when you load the same account there.
 
-- **When it is saved.** When you press **Follow this route**, **Follow it** or **Restore**, and once for the first answer of Fastest to 490 TE and Egg Day 2027 (below). One more case: when a page loads, a route you follow in this browser that is newer than the one saved online for that goal is saved too, once, so the newest route you followed wins on every device. Nothing else saves it.
+- **When it is saved.** When you press **Follow this route**, **Follow it** or **Restore**, and once for the first answer of Target TE and Egg Day 2027 (below). One more case: when a page loads, a route you follow in this browser that is newer than the one saved online for that goal is saved too, once, so the newest route you followed wins on every device. Nothing else saves it.
 - **Loading an account** reads the saved routes once. For each goal, the newer of the saved route and this browser's route is followed (by when Follow was pressed). If the saved routes can't be read, Right now says in amber "Couldn't read your routes saved online right now. Following still works in this browser." with **Retry ›**.
 - **Set elsewhere.** A route that was set with other Awake hours or another simulator version says so in one quiet line, for example "This route was set with different awake hours."
 - **Not saved online yet.** If a press couldn't be saved (offline, say), it is saved once on the next load, unless something newer is saved online for that goal by then. While it still isn't saved, Right now says "Not saved online yet: your other devices don't see this route." with **Save it online ›**. A save that fails says why, for example "Couldn't save the route online right now; it is still followed in this browser." or "Too many changes this hour. Try again later."
@@ -253,9 +252,9 @@ On a copy of the site with the planner's server behind it, the route you follow 
 
 Anyone who knows your player ID can work out the same key and see or change the route you follow. What is stored, and for how long, is on [[Privacy and security]].
 
-### The first answer for Fastest to 490 TE and Egg Day 2027
+### The first answer for Target TE and Egg Day 2027
 
-For **Fastest to 490 TE** and **Egg Day 2027** only, when you follow nothing for that goal, the first answer you get becomes the route you follow and is saved online once, the same way as a press. That is the instant answer as its box shows it (with Prefer fewer ascensions honoured), or a Fast, Exact or Custom result that takes over Right now, whichever comes first. It happens only after your saved routes were read on this load, so a route you follow on another device is never replaced, and not for a goal you stopped following on this device. After that, a better answer only asks (**Follow it** or **Keep mine**).
+For **Target TE** and **Egg Day 2027** only, when you follow nothing for that goal, the first answer you get becomes the route you follow and is saved online once, the same way as a press. That is the instant answer as its box shows it (with Prefer fewer ascensions honoured), or a Fast, Exact or Custom result that takes over Right now, whichever comes first. It happens only after your saved routes were read on this load, so a route you follow on another device is never replaced, and not for a goal you stopped following on this device. After that, a better answer only asks (**Follow it** or **Keep mine**).
 
 Every other goal (another date, a Fastest to N TE target of your own) is followed and saved when you press **Follow this route**.
 
@@ -265,7 +264,7 @@ The route you follow is also kept in this browser, per account and per goal, fil
 
 When your save has no virtue farm yet, there is nothing to do on a farm, so the card shows no Next step, events or calendar. It says **Not on virtue yet** and leads with **When should I start? ›**, which opens Science › When should I start? for this save (on the plan's route when there is one). It prices a route from every hour of the next week. The button opens the Science tab for this visit even when that tab is turned off in Setup.
 
-Above the button, each goal's saved plan gives one line, for example "If you start Oct 30 at 6:00 pm: 490 on Nov 20 at 3:00 am (Fastest to 490 TE, Fast run)", or "Egg Day 2027: no start time is priced yet". The route line reads "If you start then: Following …". With nothing priced at all, it says so.
+Above the button, each goal's saved plan gives one line, for example "If you start Oct 30 at 6:00 PM: 490 on Nov 20 at 3:00 AM (Target TE, Fast run)", or "Egg Day 2027: no start time is priced yet". The route line reads "If you start then: Following …". With nothing priced at all, it says so.
 
 ### Calendar reminders
 
@@ -308,7 +307,7 @@ It reads only the loaded save. Nothing is priced.
 
 Then six facts: **Shifts done**, **Next shift cost** (in soul eggs), **All planned shifts**, **Silos**, **Habs** (how full) and **Clothed TE** (with your earnings set, and what is equipped).
 
-**Silos** estimates your silos up to now, not just their size. The value is "about 14 h left" (or "under a minute left"), with a note such as "of 1d 2h · estimated from your save of Oct 25 at 10:09 am". Once they have run out it says "empty", with "since …" and the same note. The silos count as full at the farm's last step in your save and run down one second per second after that. Nothing else is simulated, and there is no hab fill. With no virtue farm in the save it says "—" and "no virtue farm in this save".
+**Silos** estimates your silos up to now, not just their size. The value is "about 14 h left" (or "under a minute left"), with a note such as "of 1d 2h · estimated from your save of Oct 25 at 10:09 AM". Once they have run out it says "empty", with "since …" and the same note. The silos count as full at the farm's last step in your save and run down one second per second after that. Nothing else is simulated, and there is no hab fill. With no virtue farm in the save it says "—" and "no virtue farm in this save".
 
 ### The planned-shift total
 
@@ -323,9 +322,9 @@ When the plan has only the instant answer's shifts, the total counts the shifts 
 
 ## The saved-answer tile
 
-One tile, for the goal picked on Right now's switch (Fastest to 490 TE, Egg Day with the year, or another date). Picking another goal on the switch changes the tile. (Until Release 6 there were two tiles, Fastest and Egg Day, side by side.) It shows the best answer already worked out for your save: the date (or the TE and time to spare), the number of ascensions, the route, when it was calculated, from which save, and how it was priced: instant answer, Fast, Exact or Custom. Older answers may also show "simulator check" (the retired Check exactly) or "Exact (wider)" (the retired Very high level).
+One tile, for the goal picked on Right now's switch (Target TE, Egg Day with the year, or another date). Picking another goal on the switch changes the tile. (Until Release 6 there were two tiles, Fastest and Egg Day, side by side.) It shows the best answer already worked out for your save: the date (or the TE and time to spare), the number of ascensions, the route, when it was calculated, from which save, and how it was priced: instant answer, Fast, Exact or Custom. Older answers may also show "simulator check" (the retired Check exactly) or "Exact (wider)" (the retired Very high level).
 
-The answers come from the instant answer and search results kept for your saves, older answers checked by the retired Check exactly, your runs on the Leaderboard, and Highest TE by a date answers saved here. Which one leads:
+The answers come from the instant answer and search results kept for your saves, older answers checked by the retired Check exactly, your runs on the Leaderboard, and By Egg Day answers saved here. Which one leads:
 
 1. An answer from the save you loaded (or one up to 2 hours older, or newer) before any other.
 2. One priced with your Awake hours and Time off as they are now, even if another finishes sooner.
@@ -343,9 +342,11 @@ Each tile has **How sure: High**, **Medium** or **Low**, with one reason. It is 
 **Low** when:
 
 - it was priced by an older simulator;
-- it was priced before your Awake hours changed;
+- it was priced before your Awake hours changed ("priced for your earlier awake hours");
+- it was worked out by an older version of this page and not yet redone;
+- your newer save is off the planned route ("needs a new search");
 - for Egg Day, it has under 2 hours to spare;
-- the save or the answer is more than 14 days old;
+- the save or the answer is more than 7 days old (since Release 10; it was 14), unless a newer save is on the planned route, which confirms it ("your newer save is on the planned route", Medium) and so rarely needs a new search;
 - your TE has moved since (your save's TE is not the one the answer started from).
 
 **High** when:
@@ -368,18 +369,18 @@ A search "agrees" when it ran on the same save (within 10 minutes) and reached t
 Up to four buttons, each opening its screen set up. You press Run there.
 
 - **Egg Day, Fast**, when Egg Day has no search behind it yet.
-- **Exact on my 490 route**, when Fastest to 490 TE has no Exact or stronger search yet.
-- **Custom (around n ascensions)**, when Fastest to 490 TE has no Custom run yet. You set the boxes on the screen.
+- **Exact on my 490 route**, when Target TE has no Exact or stronger search yet.
+- **Custom (around n ascensions)**, when Target TE has no Custom run yet. You set the boxes on the screen.
 
 (The Check exactly (Egg Day) and Check exactly (490) buttons went with Check exactly in Release 6.)
 
-Under them, one line can say when one more TE would come, for example "One more TE by Egg Day 2027 (249, on Kindness) would come Jul 15, 2027 at 3:10 am, after Egg Day starts, so it isn't counted." It uses only the egg being laid at the end of the route. Another egg would need a shift first.
+Under them, one line can say when one more TE would come, for example "One more TE by Egg Day 2027 (249, on Kindness) would come Jul 15, 2027 at 3:10 AM, after Egg Day starts, so it isn't counted." It uses only the egg being laid at the end of the route. Another egg would need a shift first.
 
 ## Your routes at a glance
 
 A folded heat map between Try next and Your runs (open on a wide screen, closed on a phone). It counts your routes into cells, one goal at a time, so you can see where your runs fall. (Until Release 6 it was a chart of points.)
 
-- **Where the routes come from:** what My runs already holds. Your runs on the Leaderboard (sent from this browser, and the "maybe you" ones), plus the saved runs and Highest TE by a date answers on this computer. It doesn't read the CSVs, fetch anything new, or price anything.
+- **Where the routes come from:** what My runs already holds. Your runs on the Leaderboard (sent from this browser, and the "maybe you" ones), plus the saved runs and By Egg Day answers on this computer. It doesn't read the CSVs, fetch anything new, or price anything.
 - **Goal:** a menu of the goals that have routes, with their counts. It opens on the goal with the most routes. Goals are never mixed.
 - **Across:** the number of ascensions, one column for each count your routes have, fewest first. Past 12 columns, the longest counts share the last one ("12+").
 - **Up:** for Fastest to N TE, the finish date; for a date, the TE reached. The rows are bins over your routes' range, lowest at the bottom, at most 10 rows.
@@ -388,17 +389,17 @@ A folded heat map between Try next and Your runs (open on a wide screen, closed 
 - **Pointing at a cell, tapping it or tabbing to it** fills a line under the map: how many routes it holds, where it is, and its best route with its details. A tap keeps the line until you tap again or press ×.
 - A sentence above the map says what it shows, and **The same routes as a list** gives the same data as a table: Route, Ascensions, Days (or TE and Spare), Finish, Level and From.
 
-Notes under the map say what was left out: runs saved here have no finish date, so they drop out of a Fastest goal's map, and Highest TE by a date runs that miss their date aren't shown.
+Notes under the map say what was left out: runs saved here have no finish date, so they drop out of a Fastest goal's map, and By Egg Day runs that miss their date aren't shown.
 
 ## Your runs
 
 One section with three buttons:
 
-- **Latest Fastest to 490 TE run** (your target's name): your newest Fastest search.
-- **Latest Egg Day run** (or **Latest Highest TE by a date run** for another date).
+- **Latest Target TE run** (your target's name): your newest Fastest search.
+- **Latest Egg Day run** (or **Latest By Egg Day run** for another date).
 - **All my runs (n)**: your runs on the Leaderboard, Saved on this computer (or "this phone"), and Not sent yet.
 
-It opens on the latest Fastest run; with none, the latest Highest TE by a date run; with neither, All my runs. Once you pick one it stays. **Dig deeper into your plan ›** and a tile's **See the routes ›** land here.
+It opens on the latest Fastest run; with none, the latest By Egg Day run; with neither, All my runs. Once you pick one it stays. **Dig deeper into your plan ›** and a tile's **See the routes ›** land here.
 
 Each run is compared with your instant answer: the one for your save on the day of the run.
 
@@ -408,7 +409,7 @@ The latest run shows:
 
 - the routes of your newest search, each with an arrow that opens its timeline (see [[Instant answer]]);
 - for Fastest (Fast, Exact or Custom), its other options and charts;
-- for Highest TE by a date, its best route for each number of ascensions and its top 50 routes, and the top routes so far while it runs.
+- for By Egg Day, its best route for each number of ascensions and its top 50 routes, and the top routes so far while it runs.
 
 A route whose times weren't kept has **Work them out**: one route on one worker, about half a minute, with Cancel.
 
@@ -417,7 +418,7 @@ The latest run is per account. It only shows a run made for the account you have
 ### All my runs
 
 - **Your runs on the Leaderboard.** Every run of yours on the [[Leaderboard]], of every kind and target. The Leaderboard's "Show runs from older simulators" switch doesn't apply here: My runs always lists them all.
-- **Saved on this computer.** The saved runs from Fastest and the saved answers from Highest TE by a date. **Open** puts one back on its screen. Each has an hours ahead or behind pill (see "Hours ahead or behind" above).
+- **Saved on this computer.** The saved runs from Fastest and the saved answers from By Egg Day. **Open** puts one back on its screen. Each has an hours ahead or behind pill (see "Hours ahead or behind" above).
 - **Not sent yet.** Finished results this browser kept because they never reached the Leaderboard, each with **Send it now**.
 
 Each part is open when it has something in it and folded when it is empty.
@@ -439,7 +440,7 @@ At the top of Your runs, **Share my instant answer with my runs** is a consent o
 
 From 4 runs on, Your runs on the Leaderboard has a bar of chip buttons, folded under **Filter and sort** (closed on a phone). They change this list only, not Right now. A chip only shows for a value your runs have, and a group only when it has two values or more. Within a group the chips are "or"; across groups, "and".
 
-- **Goal:** Fastest to 490 TE, Other targets, Egg Day (with the year), Other dates.
+- **Goal:** Target TE, Other targets, Egg Day (with the year), Other dates.
 - **Ascensions:** the route's length.
 - **Level:** Instant answer, Fast, Exact, Custom, or Not recorded (older rows).
 - **Hours:** My awake hours (runs planned around Awake hours) or Any time.
@@ -509,7 +510,7 @@ Your player ID is not sent to the Leaderboard. It only picks which of this brows
 ## See also
 
 - [[Instant answer]], for the route timeline and what the shift codes mean
-- [[Highest TE by a date]]
+- [[By Egg Day|Highest TE by a date]]
 - [[Fast and Exact|Search nearby]]
 - [[Custom|Exhaustive]]
 - [[Leaderboard]]

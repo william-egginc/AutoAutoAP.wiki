@@ -8,11 +8,19 @@ New here? Start with [[Getting started]].
 
 Nearly. It tries a stop at every TE (not every 5th), for 1 up to 12 ascensions, from fresh ascensions simulated ahead of time at every start TE from 120 to 489 and every hour of the week, each with 1, 2 or 3 sale weeks, with and without tier 13. To stay fast it keeps up to 6 unbeaten arrivals at each TE for each number of ascensions, and no route carries on from a stop above TE 360, since builds there already lay at full rate. It uses gear like yours when one has been built, otherwise maxed gear scaled to your delivery rate. A brute-force check of every route up to 4 ascensions found the same best TE. It doesn't try a fourth sale week. More in [[Instant answer]].
 
+### Whose gear is the instant answer built for?
+
+It takes the first that fits: a table built for gear exactly like yours; else, since Release 10, the closest of the tables built for 13 delivery sets (metronome, compass and gusset), moved to your gear, which it names on the card; else the fully maxed answer moved to your gear. The closest table is the one whose gear is nearest yours among those that cover your TE, and the next closest takes over above its last TE. See [[Instant answer]] and [[Releases]].
+
+### What is "Tell the maintainer which table answered"?
+
+A tick in Setup › Sharing, on to start (since Release 10.1). When the instant answer is worked out, your browser tells the planner's maintainer which kind of table answered (yours, one for your gear, your delivery set's, or the main one), which delivery set it was, your delivery set, whether no table exists for your set, your TE range (such as 150-199), and the app version. At most once a day per browser for each answer. No code for your account, never your player ID or your save. Only daily counts are kept, never shown publicly, to help build the tables people need. Untick it to stop; Withdraw and No thanks on the first-visit banner turn it off too. The artifact and stone details are separate, under **Share my search results**, and need your yes. See [[Privacy and security]].
+
 ### Why does it say there is no instant answer for my account? What is Get a quick estimate?
 
-The instant answer was simulated ahead of time for start TEs from 120 to 489. Below TE 120 (or when no instant answer exists for your TE yet) there is nothing to look up, so the card says "No instant answer below TE 120." or "No instant answer for your TE yet." Everything else still works.
+The instant answer was simulated ahead of time for start TEs from 120 to 489 (from 75 for the delivery sets listed under Release 10 on [[Releases]]). Below the lowest TE a table covers for you (or when no instant answer exists for your TE yet) there is nothing to look up, so the card says "No instant answer below TE 120." or "No instant answer for your TE yet." Everything else still works.
 
-In its place, Highest TE by a date has a **Get a quick estimate (about 10-15 min)** button. It runs a quick scan of 1 to 5 ascensions, then a Fast search near the scan's best route, held to about 15 minutes on your machine. Stop keeps the best so far. It's a quick estimate: Widen and run again or Custom look further. On Fastest to 490 TE, an **Open Highest TE by a date** button takes you there. See [[Build-up and low-TE accounts]].
+In its place, By Egg Day has a **Get a quick estimate (about 10-15 min)** button. It runs a quick scan of 1 to 5 ascensions, then a Fast search near the scan's best route, held to about 15 minutes on your machine. Stop keeps the best so far. It's a quick estimate: Widen and run again or Custom look further. On Target TE, an **Open By Egg Day** button takes you there. See [[Build-up and low-TE accounts]].
 
 ### Where did Check exactly, Light and the level bar go?
 
@@ -47,7 +55,7 @@ With Awake hours set, the instant answer gets a **Works inside my awake hours** 
 
 ### Why did Single run land days after Egg Day?
 
-Most likely the route came from the instant answer. Its routes are estimates, worked out ahead of time. **Simulate this plan** opens the route in Single run (Joo's original planner), which simulates every shift on your save its own way, and an estimate can finish there days later than the card said. On Highest TE by a date, a route can even miss the date on your account.
+Most likely the route came from the instant answer. Its routes are estimates, worked out ahead of time. **Simulate this plan** opens the route in Single run (Joo's original planner), which simulates every shift on your save its own way, and an estimate can finish there days later than the card said. On By Egg Day, a route can even miss the date on your account.
 
 What to do:
 
@@ -62,20 +70,20 @@ Until Release 6, a **Check exactly** button priced the instant answer's rows fir
 ### What are the default limits, and can they be removed?
 
 - The instant answer's **Ascensions from … to …** filter starts blank on both ends, which means any number. Clear a box to remove that end. Your choice is remembered in this browser. (It was "At most N ascensions" until Release 6.)
-- Fast and Exact's **Fewest ascensions** and **Most ascensions** (in the Search card's Settings on Fastest) are counted including your final target. Until you set them, they run from 3 to one more than the instant answer's count; with no instant answer, 5 and 8. On Fastest you can set Fewest down to 2 and Most up to 12, but there is no "no limit" choice. Highest TE by a date's Fast and Exact have the same kind of range, with **Use the instant answer's range** to follow it again.
+- Fast and Exact's **Fewest ascensions** and **Most ascensions** (in the Search card's Settings on Fastest) are counted including your final target. Until you set them, they run from 3 to one more than the instant answer's count; with no instant answer, 5 and 8. On Fastest you can set Fewest down to 2 and Most up to 12, but there is no "no limit" choice. By Egg Day's Fast and Exact have the same kind of range, with **Use the instant answer's range** to follow it again.
 - Custom has a minimum gap between stops. It starts at 0, which means no limit.
 
 ### Why did plans like "… 428 489 490" disappear from the instant answer?
 
 Those were padded plans: 8 to 10 ascensions that only added a pointless stop just under 490, such as `… 428 489 490` or `414 428 477 489 490`. The route finder no longer continues from a stop above 360 TE (`USEFUL_STOP_MAX = 360` in `src/search/routeFinder.ts`). By about TE 340 a build already lays at its full rate, so one more ascension cannot help, a point Carpet made. A route can still end above 360; it just doesn't carry on from there.
 
-The counts table shows rows up to one count past the best, and **Show more ascension counts** opens the rest. Plans to a 489 target are a separate thing: the Leaderboard's Fastest to 490 TE tab shows one target at a time and starts on your own Final target TE, so runs to 489 only show when you pick 489 (or "all") under **Target TE**. See [[Instant answer]] and [[Leaderboard]].
+The counts table shows rows up to one count past the best, and **Show more ascension counts** opens the rest. Plans to a 489 target are a separate thing: the Leaderboard's Target TE tab shows one target at a time and starts on your own Final target TE, so runs to 489 only show when you pick 489 (or "all") under **Target TE**. See [[Instant answer]] and [[Leaderboard]].
 
 ## Strategy
 
 ### Why can "one fewer prestige" be the better choice?
 
-Every ascension is a full rebuild, and every build is timed to end when the weekly Research Sale ends (Saturday 9:00 am Pacific). So moving a stop doesn't change the finish smoothly. It forms a sawtooth: a few TE get steadily better, then a jump of about 3 days where a build misses a sale end. An extra prestige pays another rebuild and can land on the wrong side of a sale. A badly timed prestige can cost up to a week. Past about TE 340, a build already lays at full rate, so an extra stop only adds a prestige. Near the end of a route, one TE costs about two days at TE 240-340. More in [[Build-up and low-TE accounts]].
+Every ascension is a full rebuild, and every build is timed to end when the weekly Research Sale ends (Saturday 9:00 AM Pacific). So moving a stop doesn't change the finish smoothly. It forms a sawtooth: a few TE get steadily better, then a jump of about 3 days where a build misses a sale end. An extra prestige pays another rebuild and can land on the wrong side of a sale. A badly timed prestige can cost up to a week. Past about TE 340, a build already lays at full rate, so an extra stop only adds a prestige. Near the end of a route, one TE costs about two days at TE 240-340. More in [[Build-up and low-TE accounts]].
 
 ### What does "First ascension" mean?
 
@@ -106,7 +114,7 @@ Purchases only on their own egg, one free shift at the start of an ascension, ar
 So waiting rarely pays, but the first prestige's day can. To look at your own:
 
 - **Science › When should I start?** prices one route from every hour of the next week. The tab is offered only before your first ascension (when your save isn't on virtue yet), for example when coming back after a break. Turn the Science tab on in Setup, or use **When should I start? ›** on [[My runs]], which opens it for that visit.
-- **Prestige by (experimental)** says how long your next prestige can wait before you lose a TE. See [[Highest TE by a date]].
+- **Prestige by (experimental)** says how long your next prestige can wait before you lose a TE. See [[By Egg Day|Highest TE by a date]].
 - **Try waiting before each prestige** prices a wait of a few hours before each prestige on your own route.
 
 ### What does Try waiting before each prestige do, and is it safe?
@@ -119,8 +127,8 @@ It is built to be safe. It uses the Awake hours in Setup, and warns if none are 
 
 It's a line above the instant answer's rows, and it is on by default: the green card leads with the route with the fewest ascensions that is still within your margin of the best:
 
-- **Fastest to 490 TE:** a margin in time (**within 12 h** to start with, 1 day, 2 days, custom, or Off).
-- **Highest TE by a date:** a margin in TE (**same TE** to start with, within 1 TE, 2 TE, custom, or Off). "Same TE" means fewer ascensions with no TE lost.
+- **Target TE:** a margin in time (**within 12 h** to start with, 1 day, 2 days, custom, or Off).
+- **By Egg Day:** a margin in TE (**same TE** to start with, within 1 TE, 2 TE, custom, or Off). "Same TE" means fewer ascensions with no TE lost.
 
 Your own pick, Off included, is remembered in this browser for each screen. With Release 6 the defaults changed from Off, and every earlier pick was reset once, so set Off again if you want it.
 
@@ -148,13 +156,13 @@ Because it will take hours. Above 300,000 routes, a note under the estimate give
 
 ### Would a graphics card (GPU) make it faster?
 
-Not as things stand. An ascension's time is almost all branchy decision logic that needs exact 64-bit numbers, which graphics cards do slowly (and browsers can't use at all). More CPU threads do help. Since release 4, searches also share each ascension's build (through the C3 research phase) across the last stops tried from the same start, which mostly speeds up Highest TE by a date and Custom, with the same results. The reasons and the measurements are on [[Would a GPU make it faster]].
+Not as things stand. An ascension's time is almost all branchy decision logic that needs exact 64-bit numbers, which graphics cards do slowly (and browsers can't use at all). More CPU threads do help. Since release 4, searches also share each ascension's build (through the C3 research phase) across the last stops tried from the same start, which mostly speeds up By Egg Day and Custom, with the same results. The reasons and the measurements are on [[Would a GPU make it faster]].
 
 ### Why does the planner say my save is old?
 
-The plan starts now, and your farm is caught up from the save's time at its current rate, but only for as long as your silos hold. Past that, the answers won't be accurate. Since Release 7 one save-age box says so on My runs, both Auto Planner goal screens and Single run's Setup bar: green "Up to date", yellow "Getting old" from half your silo time, red "Out of date" from nine tenths of it (never before 1 hour). Open Egg, Inc., let it sync, then press **Load latest save** in Setup or reload the page. On [[My runs]], the box also asks the server once per page load: if it has a newer save, the button reads "A newer save is on the server · Load it"; if not, Details says when the newest one was synced, with **Why is my save out of date?** (the game syncs only while it is open, so force close it and open it again).
+The plan starts now, and your farm is caught up from the save's time at its current rate, counting all the time since the sync. The longer ago it synced, the less the answers can be trusted. Since Release 9, a quiet save line says how old your save is and a silo line says when your silos run out, as of the save (amber when under 30% of your silo time is left), on My runs, both Auto Planner goal screens and Single run's Setup bar. Past a day old, the save line turns amber. Open Egg, Inc., let it sync, then press **Load latest save** in Setup or reload the page. On [[My runs]], the page also asks the server once per page load: if it has a newer save, the button reads "A newer save is on the server · Load it"; if not, Details says when the newest one was synced, with **Why is my save out of date?** (the game syncs only while it is open, so force close it and open it again).
 
-If the box says **Check your clock**, your save is later than your device's clock, so its age can't be told. Set your device's date and time to automatic, then reload.
+If the save line says **Check your clock**, your save is later than your device's clock, so its age can't be told. Set your device's date and time to automatic, then reload.
 
 ### Why does an answer say "(older version), checking…"?
 
@@ -168,7 +176,7 @@ Your save is fetched from the game's server through a relay and kept in your bro
 
 ### What is the "Help improve the planner" box?
 
-A box under the tabs that asks once in each browser, after a save is loaded. Its four ticks are sharing choices the site already had: share your runs when you press a share button, send your CSV with them (public), send private diagnostics with them, and share your search results (private, anonymous). They are all unticked when the box opens; tick the ones you want, or press **Yes to all** (it also turns on Share my instant answer with my runs and the Leaderboard tick under Run). **Hide** folds the box for this visit. It also asks whether to credit you by a name or keep you anonymous.
+A box under the tabs that asks once in each browser, after a save is loaded. Its four ticks are sharing choices the site already had: share your runs when you press a share button, send your CSV with them (public), send private diagnostics with them, and share your search results (private, anonymous), which since Release 10 also asks to share which table answered and your delivery and earnings artifacts with their stones (it asks once more if you ticked it before). They are all unticked when the box opens; tick the ones you want, or press **Yes to all** (it also turns on Share my instant answer with my runs and the Leaderboard tick under Run). **Hide** folds the box for this visit. It also asks whether to credit you by a name or keep you anonymous.
 
 - **Yes, help improve it** turns on what you ticked, for the account on screen only. All the choices start unticked, and Yes stays off until one is ticked. Another account loaded later is asked with a one-line strip.
 - **No thanks** changes nothing, and the box isn't shown again in this browser. Setup › Help improve the planner then lists only the sharing you turned on by hand, or says "Nothing is shared from this account."
@@ -179,7 +187,7 @@ Your answer is kept in this browser as `aap.study`. It holds scrambled forms (ha
 
 ### Is the route you follow saved online, and can an older one come back?
 
-Yes, when the planner's server is reachable. Pressing **Follow this route** also saves the route online, under a key made from your player ID (a scrambled form of it; the ID itself is never sent with it). Another device that loads the same account reads it, and the newer of the saved route and this browser's one is followed. The first answer for Fastest to 490 TE and for Egg Day 2027 is followed and saved by itself if you follow nothing yet; after that, a better answer only asks (**Follow it** or **Keep mine**). Every other goal is saved when you press Follow this route. Also, when a page loads, a route followed in this browser that is newer than the saved one is saved too, once, so the newest follow wins on every device.
+Yes, when the planner's server is reachable. Pressing **Follow this route** also saves the route online, under a key made from your player ID (a scrambled form of it; the ID itself is never sent with it). Another device that loads the same account reads it, and the newer of the saved route and this browser's one is followed. The first answer for Target TE and for Egg Day 2027 is followed and saved by itself if you follow nothing yet; after that, a better answer only asks (**Follow it** or **Keep mine**). Every other goal is saved when you press Follow this route. Also, when a page loads, a route followed in this browser that is newer than the saved one is saved too, once, so the newest follow wins on every device.
 
 - If a press couldn't be saved (offline, say), Right now on [[My runs]] says "Not saved online yet: your other devices don't see this route." with **Save it online**, and it is saved on the next load unless something newer is online by then.
 - **Earlier versions**, under the followed route on My runs › Right now, lists the last 5 versions for each goal. **Restore** puts one back and saves it again as the newest.
@@ -228,7 +236,7 @@ Since Release 7, **Download this save** writes no player ID (every ID is replace
 - [[Instant answer]]
 - [[Fast and Exact|Search nearby]]
 - [[Custom|Exhaustive]]
-- [[Highest TE by a date]]
+- [[By Egg Day|Highest TE by a date]]
 - [[Build-up and low-TE accounts]]
 - [[Leaderboard]]
 - [[My runs]]

@@ -4,7 +4,7 @@ Fast and Exact are two of the three choices on the Search card under the instant
 
 ## Where it is
 
-On Fastest to 490 TE and [[Highest TE by a date]], the page shows the **Instant answer** first, then one **Search** card. The card has a "How it works ›" link, a short intro ("Checks the instant answer harder, with the full simulator on your save. Pick how hard to look; your choice is remembered."), and three choices under "How to search":
+On Target TE and [[By Egg Day|Highest TE by a date]], the page shows the **Instant answer** first, then one **Search** card. The card has a "How it works ›" link, a short intro ("Checks the instant answer harder, with the full simulator on your save. Pick how hard to look; your choice is remembered."), and three choices under "How to search":
 
 | Choice | The card's tag | What it is |
 |---|---|---|
@@ -18,7 +18,7 @@ For Fast or Exact the card shows three lines (what it does, how long, what it fi
 
 ## The two strengths at a glance
 
-These are the Fastest to 490 TE versions. Highest TE by a date is covered further down.
+These are the Target TE versions. By Egg Day is covered further down.
 
 | Choice | What it adds | Reference time |
 |---|---|---|
@@ -35,7 +35,7 @@ Fast starts from the instant answer's route and:
 2. **Nudges each stop.** Moves one stop at a time, up to 8 TE either way, and fine-tunes the last stop again after every move that helps. Repeats until nothing moves, for at most 6 passes.
 3. **Tries the other ascension counts.** Every other count inside your limits that the instant answer has a route for starts from that route. Its last stop is fine-tuned and, unless it is more than two days behind by then, it gets one pass of nudges. The winning count is then fine-tuned in full.
 
-Why 8 TE: as you move a stop one TE at a time, the finish improves for 3 to 5 TE and then jumps about 3 days later when the build misses the weekly Research Sale (Saturday 9:00 am Pacific). An 8 TE window covers a whole run of good values and the jump that ends it. When the search was replayed over a 4,913-route box where every route's time was known, 4 TE either side was nearly enough and 7 was exact.
+Why 8 TE: as you move a stop one TE at a time, the finish improves for 3 to 5 TE and then jumps about 3 days later when the build misses the weekly Research Sale (Saturday 9:00 AM Pacific). An 8 TE window covers a whole run of good values and the jump that ends it. When the search was replayed over a 4,913-route box where every route's time was known, 4 TE either side was nearly enough and 7 was exact.
 
 ## Exact
 
@@ -60,7 +60,7 @@ The reference times come from players' runs up to Oct 13, 2026. The card also wo
 - Speed was about 70 routes a minute on 8 cores (7 workers), about 100 on 12 workers, and 120 to 140 on 16 to 19. Machines vary by about 30% either way.
 - On a 7-ascension route, Fast prices about 606 routes before its other-count pass (each other count adds a few hundred), and Exact about 2,274.
 - **Keep the tab in front.** A hidden tab runs several times slower. On one Edge run it went from about 125 routes a minute to 10-20 while hidden. See [[Long runs]].
-- **Shared builds (since release 4).** Most of an ascension's time is its build, up to and through the C3 research phase, and that part doesn't depend on the TE you stop at. So when a search tries several last stops from the same start, it builds once and reuses it for each one. The results don't change: on a test save every ascension came out identical with and without it. It helps most on Highest TE by a date, which tries many last stops for each set of early stops, and on [[Custom|Exhaustive]]. On one test save, pricing 6 last stops from one start went from 50.6 to 7.1 seconds. The reference times above were measured before this change.
+- **Shared builds (since release 4).** Most of an ascension's time is its build, up to and through the C3 research phase, and that part doesn't depend on the TE you stop at. So when a search tries several last stops from the same start, it builds once and reuses it for each one. The results don't change: on a test save every ascension came out identical with and without it. It helps most on By Egg Day, which tries many last stops for each set of early stops, and on [[Custom|Exhaustive]]. On one test save, pricing 6 last stops from one start went from 50.6 to 7.1 seconds. The reference times above were measured before this change.
 
 ## What players' runs have shown so far
 
@@ -69,13 +69,13 @@ From the analytics of Oct 13, 2026, from only a handful of real players. That is
 - **On Fastest, Fast is where the gain is.** In players' runs before Oct 23, on about 5 accounts, a short Fast search often found a route at least a day sooner than the instant answer's.
 - **Treat that as an upper bound.** Part of the gap came from how the old instant answer was priced (on the hour), and it has not been measured again since.
 - **Going bigger rarely added more.** On one save, Fast, Exact and the retired Very high (664, 1,805 and 5,237 routes) all ended on the same route.
-- **Highest TE by a date: no search beat the instant answer's TE** up to Oct 13, so expect a search to confirm it. That rests on only 2 like-for-like runs from one save.
+- **By Egg Day: no search beat the instant answer's TE** up to Oct 13, so expect a search to confirm it. That rests on only 2 like-for-like runs from one save.
 
 ## Where it starts, and why
 
 The search starts from the instant answer's fastest route inside your limits. The instant answer has already looked at every route, so starting there puts the search on the right "hill" far more often than a rough guess. It matters: on one test, the best route reachable from different first stops varied by days, and the penalty was jagged, with nothing to follow downhill.
 
-Under **Settings › Start from a different route** you can pick another of the instant answer's routes, one of your earlier routes, or type one (leave the final target off; it is added for you). A route you pick wins over the default. With no instant answer for your TE, Fast or Exact on Fastest starts from a route spaced out from your TE (the quick estimate is on Highest TE by a date; see below). The search moves stops and changes the count only a step at a time, so a route with far too few stops can't reach a much longer answer.
+Under **Settings › Start from a different route** you can pick another of the instant answer's routes, one of your earlier routes, or type one (leave the final target off; it is added for you). A route you pick wins over the default. With no instant answer for your TE, Fast or Exact on Fastest starts from a route spaced out from your TE (the quick estimate is on By Egg Day; see below). The search moves stops and changes the count only a step at a time, so a route with far too few stops can't reach a much longer answer.
 
 Limits, in Settings:
 
@@ -106,7 +106,7 @@ The run controls are the same for Fast, Exact and Custom:
 - While it runs, the choice can't change, and the other screen's search waits.
 - **Stop & keep best** stops it at any point. You keep the best route priced so far, with what the finished steps found. While it stops, a line says "Stopping: finishing the routes the workers already have. This can take a few minutes, longer on a phone or on Fastest, where each route is long. Your best so far is kept."
 - **Send best so far** can post the best route to the Leaderboard as an "in progress" row. The final result replaces it.
-- A finished result says which Awake hours and Time off it was priced with, for example "Priced with awake hours 9 am to 11 pm on Mon–Fri, no time off" or "Priced with any hour, no time off". It names the run's own settings, not what Setup says now, since you may have changed those since.
+- A finished result says which Awake hours and Time off it was priced with, for example "Priced with awake hours 9:00 AM to 11:00 PM on Mon–Fri, no time off" or "Priced with any hour, no time off". It names the run's own settings, not what Setup says now, since you may have changed those since.
 - Fast, Exact and Custom also keep your No prestige days: a prestige that would land on one waits for the next allowed time. See [[Getting started]].
 - **Follow this route** on the result card makes it the route [[My runs]] follows.
 - Rows sent to the Leaderboard record what found them. The Leaderboard's Level column shows Fast, Exact or Custom (and, for older rows, Exact (wider), Balanced (retired) or Instant answer).
@@ -118,14 +118,14 @@ The run controls are the same for Fast, Exact and Custom:
 - For overnight runs, crash recovery and watching from your phone, see [[Long runs]].
 - **Dig deeper into your plan ›** under the result card opens [[My runs]], where the latest run shows each of its routes' timelines, step by step (see "The route timeline" on [[Instant answer]]).
 
-## On Highest TE by a date
+## On By Egg Day
 
 The same two strengths, sized differently. For each number of ascensions the instant answer has, Fast tries every route with each early stop up to 3 TE either side of the answer's route (fewer on long routes). Exact uses one more TE either side. Each last stop is found to the exact TE.
 
-Fast is sized to stay under about 25 minutes and Exact about 2 hours. These are caps, not measurements. The card also has **Ascensions** from and to, "Use the instant answer's range", and **Open in Custom**, which opens Custom with these boxes filled in. More on [[Highest TE by a date]].
+Fast is sized to stay under about 25 minutes and Exact about 2 hours. These are caps, not measurements. The card also has **Ascensions** from and to, "Use the instant answer's range", and **Open in Custom**, which opens Custom with these boxes filled in. More on [[By Egg Day|Highest TE by a date]].
 
 **With no instant answer for your TE** (below TE 120, for example), the page offers **Get a quick estimate (about 10-15 min)**: a quick scan of 1 to 5 ascensions places the boxes, then the Fast and Exact search looks near its best, and one small widening round follows if the best sits on an edge and time is left. See [[Build-up and low-TE accounts]].
 
 ## See also
 
-[[Instant answer]] · [[Custom|Exhaustive]] · [[Highest TE by a date]] · [[Long runs]] · [[Leaderboard]] · [[My runs]] · [[FAQ]] · [[Home]]
+[[Instant answer]] · [[Custom|Exhaustive]] · [[By Egg Day|Highest TE by a date]] · [[Long runs]] · [[Leaderboard]] · [[My runs]] · [[FAQ]] · [[Home]]

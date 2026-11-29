@@ -8,12 +8,12 @@ Custom's intro says it plainly: **for proving an answer, not for finding a much 
 
 ## Where it is
 
-On Fastest to 490 TE and on [[Highest TE by a date]], the **Search** card under the instant answer has three choices: Fast, Exact and **Custom** (tagged "you set the boxes", "to prove it in your boxes"). Pick Custom to see its boxes. Older pages and older runs call it Exhaustive (and before that, Advanced); the search itself is unchanged.
+On Target TE and on [[By Egg Day|Highest TE by a date]], the **Search** card under the instant answer has three choices: Fast, Exact and **Custom** (tagged "you set the boxes", "to prove it in your boxes"). Pick Custom to see its boxes. Older pages and older runs call it Exhaustive (and before that, Advanced); the search itself is unchanged.
 
 Other ways in:
 
 - **Price this route**, in the amber "a longer route might win" note after a search, puts the instant answer's route into Box 1 and opens Custom. Press **Run Custom** to price it.
-- On Highest TE by a date, **Open in Custom** (under Fast and Exact) opens Custom with the boxes Fast or Exact would use filled in.
+- On By Egg Day, **Open in Custom** (under Fast and Exact) opens Custom with the boxes Fast or Exact would use filled in.
 - A Science sweep link opens Custom with everything filled in (see Science sweeps below).
 
 ## Boxes: one range of TEs per stop
@@ -66,7 +66,7 @@ Suggest also adds a box for one ascension fewer and one more, each at half the s
 
 ## Adding boxes: the queue
 
-Under "The space to search" ("The routes to try" on Highest TE by a date) you can add more boxes, each with its own ascension count (up to 12) and its own Suggest. One press of Run Custom runs them all, one after another. A table shows which box is running and what each finished box found. Each finished box is saved under Saved for later. Compare boxes by finish date.
+Under "The space to search" ("The routes to try" on By Egg Day) you can add more boxes, each with its own ascension count (up to 12) and its own Suggest. One press of Run Custom runs them all, one after another. A table shows which box is running and what each finished box found. Each finished box is saved under Saved for later. Compare boxes by finish date.
 
 ## Minimum gap
 
@@ -116,11 +116,11 @@ After a run:
 - If you stopped early, the card says it's the best of what was priced, not the best of the box.
 - If no route in the box reaches the target at all, the page says so. That is usually earnings on a low-TE account, not the box.
 
-**In players' runs so far:** the two Custom sweeps that pair cleanly with an instant answer gained 41 and 47 minutes, from ascending at once rather than on the hour. A partial sweep gained 12 hours. On Highest TE by a date, no search up to Oct 13, 2026 beat the instant answer's TE (only 2 like-for-like runs, from one save). These are small samples.
+**In players' runs so far:** the two Custom sweeps that pair cleanly with an instant answer gained 41 and 47 minutes, from ascending at once rather than on the hour. A partial sweep gained 12 hours. On By Egg Day, no search up to Oct 13, 2026 beat the instant answer's TE (only 2 like-for-like runs, from one save). These are small samples.
 
 ## Results, CSV and the Leaderboard
 
-- **Download CSV:** every route priced, one row per ascension. Safe to download mid-run. The page keeps each route's per-ascension detail in memory only for the fastest routes (Setup › This computer › **Keep per-ascension detail for [N] fastest routes**), and writes the rest to this computer's disk (the browser's private file storage) as the run goes, so the download has every route's detail. Where the browser can't do that (a private window, an older browser, or another tab of the same account holding the file), the routes past that number have blank per-ascension cells, and Setup › Memory says so. A download of a run that hasn't priced a route yet says to try again in a few seconds. The comment lines at the top (starting with `#`) describe the run, including `# searched:` (the boxes it looked at), `# ascensions:` (the counts and the minimum gap) and, on Highest TE by a date, `# workers:` (how many workers it ran on over its life, and the worker-hours). Comment lines contain no commas, so spreadsheet programs don't split them into columns.
+- **Download CSV:** every route priced, one row per ascension. Safe to download mid-run. The page keeps each route's per-ascension detail in memory only for the fastest routes (Setup › This computer › **Keep per-ascension detail for [N] fastest routes**), and writes the rest to this computer's disk (the browser's private file storage) as the run goes, so the download has every route's detail. Where the browser can't do that (a private window, an older browser, or another tab of the same account holding the file), the routes past that number have blank per-ascension cells, and Setup › Memory says so. A download of a run that hasn't priced a route yet says to try again in a few seconds. The comment lines at the top (starting with `#`) describe the run, including `# searched:` (the boxes it looked at), `# ascensions:` (the counts and the minimum gap) and, on By Egg Day, `# workers:` (how many workers it ran on over its life, and the worker-hours). Comment lines contain no commas, so spreadsheet programs don't split them into columns.
 - **Download diagnostics:** a small JSON file of what the run was given (save age, TE, research, gear). No save and no player ID.
 - **Run Custom** with **Send the result to the Leaderboard when it finishes** ticked, or **Share this result** afterwards, sends the result to the [[Leaderboard]] with the space it covered, the runners-up, the best route at each ascension count and the spread. "Send my CSV too" adds the CSV, compressed. On Fastest, the CSV a send uploads has per-ascension detail for the top 20,000 routes (fewer if it would be too big to upload); every other route keeps its one row with its total. The Leaderboard keeps each space you prove as its own row.
 - The result card can open the route in Single run (**Simulate this plan**), has **Follow this route** (the route [[My runs]] follows, saved online; see [[My runs]]), and, for a save not on virtue yet, "Check start times for this route" opens Science › When should I start?.
@@ -134,12 +134,12 @@ After a run:
 
 **Submit a sweep** is for a sweep you already ran. Pick the two files from Custom (Download CSV and Download diagnostics). The page reads and checks them in your browser and shows everything that will be sent before the button is live. You type the cores, RAM and workers the run used, since a browser can't tell RAM reliably.
 
-## On Highest TE by a date
+## On By Egg Day
 
 The ranges are for the early stops. For each set of early stops, the last stop is found to the exact TE that still makes the date, so it isn't held to a box. One 12-hour run there on Oct 10 simulated 153,785 routes.
 
-Suggest a space there (and the default box, and the sliders) never builds more than 20,000 sets of early stops, about 80,000 routes or a few hours on a typical machine. When the width and step you pick would go over, it uses coarser steps and says so. With no instant answer for your TE, the suggested box is centred on the quick estimate's best route. A box you type is never capped, but the big-box note and pop-ups above still apply. More on [[Highest TE by a date]].
+Suggest a space there (and the default box, and the sliders) never builds more than 20,000 sets of early stops, about 80,000 routes or a few hours on a typical machine. When the width and step you pick would go over, it uses coarser steps and says so. With no instant answer for your TE, the suggested box is centred on the quick estimate's best route. A box you type is never capped, but the big-box note and pop-ups above still apply. More on [[By Egg Day|Highest TE by a date]].
 
 ## See also
 
-[[Fast and Exact|Search nearby]] · [[Instant answer]] · [[Highest TE by a date]] · [[Long runs]] · [[Leaderboard]] · [[Privacy and security]] · [[Home]]
+[[Fast and Exact|Search nearby]] · [[Instant answer]] · [[By Egg Day|Highest TE by a date]] · [[Long runs]] · [[Leaderboard]] · [[Privacy and security]] · [[Home]]

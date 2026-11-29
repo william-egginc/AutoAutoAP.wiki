@@ -36,7 +36,7 @@ The [[Build-up tracker]] leaves out any set swap the simulator planned on anothe
 
 ## 4. The silo trick
 
-The weekly 2x earnings event runs from Monday 9:00 am to Tuesday 9:00 am Pacific. Cash earned while you are away is paid at 2x if you come back inside the event. So: make your last check-in on Sunday, then stay offline until a check-in inside Monday's event, with silos that hold long enough to cover the gap. It is wasted if you come online again on Sunday (the time away is cut short), or if the silos run out before you are back (the farm stops laying).
+The weekly 2x earnings event runs from Monday 9:00 AM to Tuesday 9:00 AM Pacific. Cash earned while you are away is paid at 2x if you come back inside the event. So: make your last check-in on Sunday, then stay offline until a check-in inside Monday's event, with silos that hold long enough to cover the gap. It is wasted if you come online again on Sunday (the time away is cut short), or if the silos run out before you are back (the farm stops laying).
 
 **What the planner does.** The [[Build-up tracker]] advises it: before each 2x event in your build-up it says when to go offline and when to come back, keeping 45 minutes of silo time spare, or says why the trick doesn't fit that week.
 
@@ -50,7 +50,7 @@ There is no waiting time between prestiges. A prestige means cycling through the
 
 Your silos are what keep the farm laying while you are away. They run down from your last check-in, and once they run out the farm earns nothing until you open the game.
 
-**Where the simulator does not follow this inside a plan.** The waits inside a planned ascension are not capped by your silos. A plan assumes you check in often enough that the silos never run out. The silo cap is used only to catch your farm up from your save's time to the plan's start. The save-age box on [[My runs]] uses your silo time to say how old is too old.
+**Where the simulator does not follow this inside a plan.** The waits inside a planned ascension are not capped by your silos. A plan assumes you check in often enough that the silos never run out. The silo cap is used only to catch your farm up from your save's time to the plan's start. The save line on [[My runs]] uses your silo time to say how old is too old.
 
 ## See also
 

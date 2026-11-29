@@ -1,4 +1,4 @@
-How to run a long search (a big Custom box on Fastest to 490 TE or Highest TE by a date, or a long Exact run) so that it finishes: workers, memory, big-box warnings, background tabs, crash recovery, watching from your phone, and the command line.
+How to run a long search (a big Custom box on Target TE or By Egg Day, or a long Exact run) so that it finishes: workers, memory, big-box warnings, background tabs, crash recovery, watching from your phone, and the command line.
 
 Every search runs in your own browser, on your own computer's cores. Nothing runs on a server. So a long run needs the tab open, the computer awake, and enough memory.
 
@@ -12,27 +12,27 @@ A **worker** is one copy of the simulator running on one core.
 - More is not always faster. On the one 20-thread PC measured so far, 12 workers were as fast as 19 (about 120 to 140 routes a minute either way).
 - Three presets sit above the slider: **Background** (a quarter of your cores, a small cache), **Balanced** (every core but one), **Overnight** (every core, and per-ascension detail kept for far more routes).
 
-**Above 16 workers**, a long run shows a warning beside Run: "More than 16 workers may run out of browser memory on long runs (each tab's workers share about 4 GB). It may work. If the tab crashes, the routes already priced are kept and you can carry on." It is a warning, never a block. It shows for Custom, and for a Fast or Exact search on Fastest to 490 TE estimated over about 2 hours.
+**Above 16 workers**, a long run shows a warning beside Run: "More than 16 workers may run out of browser memory on long runs (each tab's workers share about 4 GB). It may work. If the tab crashes, the routes already priced are kept and you can carry on." It is a warning, never a block. It shows for Custom, and for a Fast or Exact search on Target TE estimated over about 2 hours.
 
 ## Faster since release 4: one build, many last stops
 
 Most of an ascension's time goes into simulating its build: the start through the C3 research sale. That part doesn't depend on where the ascension ends. Before release 4, every last stop a search tried from the same start built the farm again. Now each worker keeps its last 8 builds and reuses one when the next route starts from the same point, the same save, hours and settings. The results are identical; only the time changes.
 
-- It helps most where a search tries many last stops from one start: Highest TE by a date (it homes in on the exact last stop) and big Custom boxes.
+- It helps most where a search tries many last stops from one start: By Egg Day (it homes in on the exact last stop) and big Custom boxes.
 - On one test save, 6 targets from one start went from about 51 seconds to 7. A small command-line Highest TE by a date run went from 171 seconds to 49.
-- On two long Highest TE by a date Custom runs (then called Exhaustive) on the same 19-worker PC (different boxes, one before and one after), each ascension simulated about twice as fast; whole routes were 23% faster on that box. Two runs, so a rough figure.
+- On two long By Egg Day Custom runs (then called Exhaustive) on the same 19-worker PC (different boxes, one before and one after), each ascension simulated about twice as fast; whole routes were 23% faster on that box. Two runs, so a rough figure.
 - Custom's time estimate uses this computer's own measured speed when it has one, so after a run (or Benchmark my PC) it reflects the faster builds. The typical times quoted for each level were measured before this change.
 
 ## Big boxes ask first
 
-A Custom box can hold far more routes than it looks. Since release 4 the page warns and asks before a very big one starts, on Fastest to 490 TE and on Highest TE by a date.
+A Custom box can hold far more routes than it looks. Since release 4 the page warns and asks before a very big one starts, on Target TE and on By Egg Day.
 
 - **Above 300,000 routes**, a note sits under the estimate: "Big box: N routes, about H hours on this computer (estimated from about R routes an hour on W workers, …)". It points to the command line, which runs the same search without a browser tab open. With no estimate yet it says "many hours".
 - **Above 100,000 routes**, pressing Run Custom asks once, with the same words, before anything starts. Cancel is the default; Esc or a click outside also cancels.
 - **Above 500,000 routes**, a second question follows the first yes: "This is a very big box: about H hours. Are you sure?"
 - A no to either starts nothing. Widen and run again asks the same way.
 
-Highest TE by a date's suggested boxes are also kept to 20,000 sets of early stops (about 80,000 routes, a few hours on a typical computer), with coarser steps when needed. A box you type yourself is never cut down.
+By Egg Day's suggested boxes are also kept to 20,000 sets of early stops (about 80,000 routes, a few hours on a typical computer), with coarser steps when needed. A box you type yourself is never cut down.
 
 ## Stopping a run
 
@@ -59,7 +59,7 @@ Highest TE by a date's suggested boxes are also kept to 20,000 sets of early sto
 
 ## The progress bar
 
-A run's progress is one floating bar that stays at the top of the page on every tab, so you can look at the [[Leaderboard]] or [[My runs]] while it goes. It shows what is running, how far it has got, about how long is left, and the best so far, with **Stop & keep best** beside it (and **Send best so far** when the run can send one). **Jump to it** scrolls to the run's panel, and from another tab **Show it** takes you back to the run's screen. A folded **Details** line holds what the panel's own progress used to add, such as the measured seconds per route, the first guess (Highest TE by a date) and the ascensions simulated. There is no second progress bar inside the panel any more.
+A run's progress is one floating bar that stays at the top of the page on every tab, so you can look at the [[Leaderboard]] or [[My runs]] while it goes. It shows what is running, how far it has got, about how long is left, and the best so far, with **Stop & keep best** beside it (and **Send best so far** when the run can send one). **Jump to it** scrolls to the run's panel, and from another tab **Show it** takes you back to the run's screen. A folded **Details** line holds what the panel's own progress used to add, such as the measured seconds per route, the first guess (By Egg Day) and the ascensions simulated. There is no second progress bar inside the panel any more.
 
 ## Hidden tabs and sleep
 
@@ -104,9 +104,9 @@ Carrying on replays every route already priced without simulating it again, then
 
 ## Run log, black box and diagnostics
 
-- **Run log (for checking):** on Fast and Exact (Fastest to 490 TE), a folded list of every stage and every accepted move, in order. Handy for bug reports.
+- **Run log (for checking):** on Fast and Exact (Target TE), a folded list of every stage and every accepted move, in order. Handy for bug reports.
 - **The black box:** a few KB in this browser that records what the page was doing every beat of a run (phase, progress, workers, tab hidden or not, memory where reported; the last 40 beats). It is how the page can tell you what happened after a crash. "Download the black box" saves it as a file. It isn't sent anywhere by itself.
-- **Download diagnostics** (Custom on Fastest to 490 TE): a small file of what the run was given. Attach it to a report.
+- **Download diagnostics** (Custom on Target TE): a small file of what the run was given. Attach it to a report.
 - **Also send diagnostics** (off unless you tick it, or tick "Tick this by default from now on"): memory readings, how many workers ran (and, since release 4, the worker-hours the whole run had, so a run whose worker count changed can still be compared fairly), any crash or carry-on, the run's size and time, the app version, and your browser and system. It goes with a result you share or a progress send, privately to Williamthe5thc, never on the Leaderboard, no player ID and no save. Kept for 180 days. See [[Privacy and security]].
 
 ## What the CSV says about a long run
@@ -114,7 +114,7 @@ Carrying on replays every route already priced without simulating it again, then
 A run's CSV starts with comment lines. Since release 4 they also say:
 
 - **`# searched:`** the boxes the run looked at, and **`# ascensions:`** the range of ascension counts (and the minimum gap, if set). The same words show in a run's details on My runs and the Leaderboard as **What was searched**.
-- **`# workers:`** on Highest TE by a date runs: how many workers it had over its life, for example "19 from the start; 5 from …; 19 from …", then the worker-hours and whether the tab was ever hidden.
+- **`# workers:`** on By Egg Day runs: how many workers it had over its life, for example "19 from the start; 5 from …; 19 from …", then the worker-hours and whether the tab was ever hidden.
 
 The fixed words in those lines no longer contain commas, so Numbers and Excel don't split them into columns.
 
@@ -129,7 +129,7 @@ The CSV also says how much per-ascension detail it has:
 
 Tick **Watch this run from your phone** in Stepping away?. When the run starts you get a private link and a QR code. Scan it, then bookmark it or Add to Home Screen. You can close the phone page; it keeps updating when you open it.
 
-- **What it shows:** progress, time left, the best route so far with its TE and finish date (days to spare on Highest TE by a date), when it last reported, and your optional label. If a run stops reporting for 15 minutes, it says so.
+- **What it shows:** progress, time left, the best route so far with its TE and finish date (days to spare on By Egg Day), when it last reported, and your optional label. If a run stops reporting for 15 minutes, it says so.
 - **How often:** your tab sends every 5 minutes, and at once when the run starts, finishes, stops or fails. The phone page checks every minute.
 - **Encrypted:** progress is locked with a key that lives only in the part of the link after `#`, which browsers never send to a server. The server stores data it can't read. Never your save, player ID or name. Only someone with the link or QR code can see it, so keep it private.
 - **Kept 7 days:** a run is forgotten 7 days after its last report.
@@ -172,4 +172,4 @@ Killed or restarted? Run the same command again: with `--out` it carries on from
 
 ## See also
 
-[[Would a GPU make it faster]] · [[Fast and Exact|Search nearby]] · [[Custom|Exhaustive]] · [[Highest TE by a date]] · [[Privacy and security]] · [[Leaderboard]] · [[My runs]] · [[FAQ]] · [[Home]]
+[[Would a GPU make it faster]] · [[Fast and Exact|Search nearby]] · [[Custom|Exhaustive]] · [[By Egg Day|Highest TE by a date]] · [[Privacy and security]] · [[Leaderboard]] · [[My runs]] · [[FAQ]] · [[Home]]

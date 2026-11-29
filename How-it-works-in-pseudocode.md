@@ -46,7 +46,7 @@ So the builds are precomputed once, and the tails are worked out on the spot.
 
 ```
 for start_TE in 120..489 (top down; one file per TE; resumable; --max-start-te can stop it lower, e.g. 339):
-    for hour in 0..167 (Pacific hour of week, hour 0 = Monday 12:00 am PT, in a fixed reference week Jan 11 2027):
+    for hour in 0..167 (Pacific hour of week, hour 0 = Monday 12:00 AM PT, in a fixed reference week Jan 11 2027):
         state = canonicalStartState(save_gear, start_TE)   # as if the last ascension just ended at that TE:
                                                            # reset farm, TE spread over the 5 eggs, each exactly on its threshold
         builds = []
@@ -85,7 +85,7 @@ Fast/Exact on Fastest:   start from the instant answer's route; solve the last s
 Fast/Exact on a date:    for each ascension count, every route within ±1-3 TE of the instant answer's
                          route at each early stop
 Custom:                  every route inside the boxes you set ("195-197:2; 209-240:1; ...")
-Highest TE by a date:    each last stop found to the exact TE (bracket: one route makes the date, the next misses)
+By Egg Day:    each last stop found to the exact TE (bracket: one route makes the date, the next misses)
 speed-ups:  legs shared between routes with the same prefix (checkpointed);
             C3 builds shared across targets from one start (release 4)
 workers:    one simulator per CPU thread; the store deals out batches; a checkpoint lets a long run resume

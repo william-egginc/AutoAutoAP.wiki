@@ -57,13 +57,13 @@ This is one route on one account, so treat the sizes as examples, not rules.
 - Waits that ran past a Saturday sale end pushed later ascensions back a week, and lost 50 to 120 hours.
 - Mid-week, waiting lost time.
 
-**Why waiting can help at all.** A fresh build ends at the end of its last Research Sale (Saturday 9:00 am Pacific), however early it starts. So the first hours of a new build earn very little, while the old farm is laying at its best. When a stop comes just before a Friday sale, those hours are worth more on the old farm.
+**Why waiting can help at all.** A fresh build ends at the end of its last Research Sale (Saturday 9:00 AM Pacific), however early it starts. So the first hours of a new build earn very little, while the old farm is laying at its best. When a stop comes just before a Friday sale, those hours are worth more on the old farm.
 
 ## What the planner does
 
-- **It searches whole-TE stops only.** Stopping short lost in every case tested, so a part-TE stop would only make every search bigger for nothing. This is true of the instant answer, Fast, Exact, Custom and [[Highest TE by a date]]. See [[Searches in detail]].
+- **It searches whole-TE stops only.** Stopping short lost in every case tested, so a part-TE stop would only make every search bigger for nothing. This is true of the instant answer, Fast, Exact, Custom and [[By Egg Day|Highest TE by a date]]. See [[Searches in detail]].
 - **It credits waits your Awake hours force.** If your Awake hours, or a No prestige day set in Setup, make you wait to prestige, the eggs the farm lays meanwhile count toward your next ascension. On a no-prestige day they count only up to the farm's silo time; a wait for Awake hours alone counts in full.
-- **Since release 4, it can try waiting on purpose, when asked.** Under a search's result (a Fast or Exact result on Fastest to 490 TE, any result on Highest TE by a date), a button **Try waiting before each prestige** prices that route with a wait of 1 to 24 hours before each prestige. Until Release 6 the button sat under Check exactly, which is retired. It takes several minutes or more, because it runs the full simulator a few hundred times.
+- **Since release 4, it can try waiting on purpose, when asked.** Under a search's result (a Fast or Exact result on Target TE, any result on By Egg Day), a button **Try waiting before each prestige** prices that route with a wait of 1 to 24 hours before each prestige. Until Release 6 the button sat under Check exactly, which is retired. It takes several minutes or more, because it runs the full simulator a few hundred times.
 - **It suggests a wait only when it is safe.** A wait must gain more than half an hour, and being 2 hours off either way must cost less than three times the gain. Otherwise it says to prestige as soon as you reach the stop.
 - **Set your Awake hours first.** Without them, the waits assume you can shift eggs at any hour. Waits are not added to the bigger searches: trying them at every prestige of every route would multiply the cost many times over.
 
@@ -93,5 +93,5 @@ These figures are from two test accounts and a grid of start TEs and hours, so t
 
 - [[Instant answer]]: how routes are priced
 - [[Searches in detail]]: how each search walks the stops
-- [[Highest TE by a date]]: Egg Day and other deadlines
+- [[By Egg Day|Highest TE by a date]]: Egg Day and other deadlines
 - [[FAQ]]

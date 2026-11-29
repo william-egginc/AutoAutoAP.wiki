@@ -29,7 +29,7 @@ It is for players who want Joo's planner and its results, with a quick way to pi
 ## What it does not have
 
 - **No hours or time off.** Every route is "any hour": each ascension starts on the next whole hour after the last one ends, day or night. Joo's planner does not plan around playing hours yet.
-- **Filters are coming.** The Filters box (number of ascensions, no starts between 10 pm and 5 am, dates to avoid, gear) is shown but switched off until Joo's planner supports playing hours.
+- **Filters are coming.** The Filters box (number of ascensions, no starts between 10:00 PM and 5:00 AM, dates to avoid, gear) is shown but switched off until Joo's planner supports playing hours.
 - **No searches beyond the instant answer.** No Fast, Exact or Custom search, no Prestige by, and no Try waiting before each prestige.
 - **No leaderboard.** The site sends nothing to the main planner's Leaderboard and reads nothing from it.
 - **No answer outside the table.** Below TE 75 or above TE 339 the card says there is no instant answer yet. The Auto Planner tab still works as always.
@@ -38,7 +38,7 @@ It is for players who want Joo's planner and its results, with a quick way to pi
 
 1. **Load your save** with your player ID, as on Joo's planner.
 2. **Open Find a run** (the third tab).
-3. **Pick a goal** under "I want to…": **Reach 490 TE**, or **Get the most TE by a date**. The date starts on Egg Day. The deadline is 9:00 am that day, in your time zone.
+3. **Pick a goal** under "I want to…": **Reach 490 TE**, or **Get the most TE by a date**. The date starts on Egg Day. The deadline is 9:00 AM that day, in your time zone.
 4. **Check the setup line.** It says how old your save is, and that the setup is any hour with no time off. **Edit setup** opens Joo's own form on the Auto Planner tab (start time, time zone).
 5. **Read the rows.** Each row is one number of ascensions: the route, when it finishes (or the TE it reaches by your date), and how far it is behind the best row. The times are estimates until you check a route exactly.
 6. **Open a row** to see each ascension's start and end.

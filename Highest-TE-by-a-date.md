@@ -1,10 +1,10 @@
-# Highest TE by a date
+# By Egg Day (Highest TE by a date)
 
-Highest TE by a date finds the highest TE you can reach by a date you pick (Egg Day by default), from your save and Setup.
+By Egg Day finds the highest TE you can reach by a date you pick (Egg Day by default), from your save and Setup.
 
 ## What it answers
 
-Fastest to 490 TE asks when you get there. Highest TE by a date asks how far you can get by then. The finish line is a date, and the answer is the highest TE reached by it, then the most time to spare at that TE.
+Target TE asks when you get there. By Egg Day asks how far you can get by then. The finish line is a date, and the answer is the highest TE reached by it, then the most time to spare at that TE.
 
 Plans include the weekly Research Sale and the Monday 2× earnings boost, the same as Single run (Joo's Classic planner). Other game events aren't simulated. Like any run, it uses the plan start, Awake hours, No prestige days, Time off and computer settings in Setup.
 
@@ -14,7 +14,7 @@ Near the end of a route, one more TE is worth about two days at TE 240-340. So a
 
 At the top is the [[Instant answer]], in a folding section titled "Instant answer". Its green card is headed "Highest TE by" your date:
 
-- the TE you reach and the time to spare, marked **tight** when it's under a day;
+- the TE you reach and the time to spare, marked **tight** when it's under a day. With under about 2 days to spare, and the note that the quick estimate can be late showing, the tag says **close call** and a line says the TE may miss the date and to run Custom to confirm. If a Custom search has already found a lower TE for that date, the line says so and calls it confirmed;
 - the route and when it gets there, with a folded **When each step happens** (when each prestige and stop falls, to the hour);
 - **Simulate this plan** and **Follow this route**;
 - under it, **Every number of ascensions**: one row for each count near the best, each with the instant answer's TE and spare, when it is reached, the route, and the same two buttons.
@@ -38,7 +38,7 @@ When a search (Fast, Exact or Custom) finishes, its best route shows in a green 
 - **Simulate this plan** opens the route in Single run (Joo's Classic planner) and simulates every shift on your save. Share, CSV and Save answer sit beside it (the CSV is the full file: where this browser can keep detail on this computer's disk, it ends with a section listing every priced route's ascensions), and **Follow this route** makes it the route [[My runs]] follows.
 - **Try waiting before each prestige** prices this route with a wait of 1 to 24 hours before each prestige, on your Awake hours from Setup, and shows the spare at your date. It suggests a wait only when it is worth it and safe. It runs only when you press it (it sat on the instant answer's card until Release 6). See [[Instant answer]].
 - **The ascension table** has an arrow on each ascension that opens its steps in order (C1, I1, K1, C2 and so on, each with its egg, start, length and TE), then each egg's first and last time. H1 usually shows 0 seconds: it is the artifact swap. See "What the shift codes mean" on [[Instant answer]].
-- **Dig deeper into your plan ›** under the card opens [[My runs]] at Your runs. Press **Latest Egg Day run** (or **Latest Highest TE by a date run**) there if it opens on Fastest; it shows the timeline of each of the run's top routes.
+- **Dig deeper into your plan ›** under the card opens [[My runs]] at Your runs. Press **Latest Egg Day run** (or **Latest By Egg Day run**) there if it opens on Fastest; it shows the timeline of each of the run's top routes.
 
 **Best for each stop count**, under the card, has the same arrow on each row whose times were kept. The run's top routes are on [[My runs]] › Your runs, also with an arrow on each row; a row whose times weren't kept has a **Work them out** button there (one route on one worker, about half a minute, with Cancel).
 
@@ -76,7 +76,7 @@ Below TE 120, or when no instant answer exists for your TE yet, the card says "N
 2. **A Fast search** around the scan's best route for each count, in boxes sized to what is left of about 15 minutes on your machine.
 3. **One small widening round,** only if the best route sits on an edge of its box that can move and the time left allows it.
 
-If an earlier Highest TE by a date answer exists for the same date, priced from within 3 TE of your TE now, it starts from that instead of a scan. **Stop & keep best** ends it at any point. The best route then shows in the card with "This is a quick estimate: Widen and run again looks further." (or "Custom looks further, in boxes you set."). Run Fast or Run Exact runs the same thing. Tested on one save lowered to TE 90, 100 and 115, it took about 12 minutes on 5 workers.
+If an earlier By Egg Day answer exists for the same date, priced from within 3 TE of your TE now, it starts from that instead of a scan. **Stop & keep best** ends it at any point. The best route then shows in the card with "This is a quick estimate: Widen and run again looks further." (or "Custom looks further, in boxes you set."). Run Fast or Run Exact runs the same thing. Tested on one save lowered to TE 90, 100 and 115, it took about 12 minutes on 5 workers.
 
 ## Custom here
 
@@ -101,7 +101,7 @@ So a long search here mostly confirms the instant answer. That may change as mor
 
 ## Prestige by (experimental)
 
-**What it estimates.** How long your next prestige can wait before you lose a TE. It shows as one line under the instant answer, for example: "Prestige by Fri Nov 27, 2 pm to keep 248 TE", then what you'd get after that. On Fastest to 490 TE the same line says how long you can wait before your finish date slips by more than an hour.
+**What it estimates.** How long your next prestige can wait before you lose a TE. It shows as one line under the instant answer, for example: "Prestige by Fri Nov 27, 2:00 PM to keep 248 TE", then what you'd get after that. On Target TE the same line says how long you can wait before your finish date slips by more than an hour.
 
 **How.** It prices your routes again from each later whole hour, up to 8 days ahead. The farm keeps laying while you wait, for as long as its silos hold. Then it confirms the hour the answer drops with the route finder itself. The time it gives is a whole hour, one before the last start that keeps it. It only shows when your next prestige is within about a week, or the window is short. It is worked out on the route the green card shows, so with Prefer fewer ascensions on it is for the route with fewer ascensions. It doesn't know your no-prestige days ("Fast, Exact or Custom do").
 

@@ -1,4 +1,4 @@
-Load your save, find your way around the screens, fill in Setup, and get your first route on Fastest to 490 TE.
+Load your save, find your way around the screens, fill in Setup, and get your first route on Target TE.
 
 The planner is an unofficial fan tool, built on Joo's Auto Ascension Planner and the wasmegg tools. It is not affiliated with Auxbrain.
 
@@ -12,9 +12,9 @@ The top of the page shows "Player Backup From" with the time of the save it load
 
 ### Keep your save fresh
 
-The planner can only see what the game last synced. A plan starts **now** by default, and the planner catches your farm up from the save's time to now at its current rate, the same credit the game gives for time away. That catch-up stops at what your silos hold.
+The planner can only see what the game last synced. A plan starts **now** by default, and the planner catches your farm up from the save's time to now at its current rate, the same credit the game gives for time away. That catch-up counts all the time since the sync; the longer ago that was, the less the answers can be trusted (the save line says when).
 
-- A save-age box says how fresh your save is: green "Up to date", yellow "Getting old" from half the time your silos hold, red "Out of date" from nine tenths of it. Past that, the answers won't be accurate. See [[My runs]].
+- A save line says how old your save is, and a silo line says when your silos run out, as of the save (amber when low). Past a day old, let the game sync and load a fresh save, or the answers won't be accurate. See [[My runs]].
 - If you bought anything since the save, it isn't in the plan.
 - To refresh: open Egg, Inc., let it sync, then come back and press **Load latest save** (in Setup, under Your save) or reload the page.
 
@@ -25,12 +25,12 @@ On **Single run**, the button that rebuilds the plan is **Generate Plan**, or **
 Two tabs always show at the top: **Manual Planner** and **Auto Planner**. **My runs** shows once the account has something on it: a route you follow, an instant answer or saved answer, a kept search result, a saved run, or a Leaderboard run seen there before. It also shows while a search runs. Two more, **Leaderboard** and **Science**, are off until you turn them on in Setup › How the site shows things (**Show the Leaderboard tab**, **Show the Science tab**). The choice is kept in this browser. A link to one of them (a shared link, or a button such as "When should I start? ›") still opens it, for that visit only.
 
 - **Manual Planner.** Plan an ascension step by step yourself: research, habs, vehicles, egg shifts. It also has Plan Future Ascension, Continue Current Ascension and Reconcile Plan.
-- **Auto Planner.** Three screens: Fastest to 490 TE, Highest TE by a date and Single run. A new player, once the first save loads, lands on Highest TE by a date with Egg Day picked. A returning player gets the last tab they used.
+- **Auto Planner.** Three screens: Target TE, By Egg Day and Single run. A new player, once the first save loads, lands on By Egg Day with Egg Day picked. A returning player gets the last tab they used.
   - **Single run** (Joo's Classic planner). Type the TEs you want to ascend at and it lays out every ascension from your start, with the weekly Research Sale and the Monday 2× earnings boost in it. Its **Artifacts & Stones** section lets you pick the earnings set, the delivery set and the stones to plan with, instead of what your save holds, and each ascension can take its own choice.
-  - **Fastest to 490 TE.** Finds the stops that get you to your target soonest. The name follows your Final target TE, so it reads "Fastest to 400 TE" if you set 400.
-  - **Highest TE by a date.** The highest TE you can reach by a date you pick. See [[Highest TE by a date]].
-- **My runs.** Where you are now (your save's age and whether the server has a newer one, a switch between Fastest to 490 TE, Egg Day and any other date you planned for (each named by its date), the route you follow, **Next step** and **Next shifts** worked out on your loaded save, the [[Build-up tracker]], the full timeline, hours ahead or behind, Building or Producing, Try next, your eggs, silos and gear, your saved answers with How sure), then all your runs: the latest, the ones on the Leaderboard (hidden ones too), what this browser saved, and results not sent yet. See [[My runs]].
-- **Leaderboard** (when turned on). Egg Day, Fastest to 490 TE, All runs, Other dates (Highest TE by a date answers for any date but Egg Day), Your latest run (now one line pointing to My runs), and Insights (charts from everybody's shared runs). See [[Leaderboard]].
+  - **Target TE.** Finds the stops that get you to your target soonest. The name follows your Final target TE, so it reads "Fastest to 400 TE" if you set 400.
+  - **By Egg Day.** The highest TE you can reach by a date you pick. See [[By Egg Day|Highest TE by a date]].
+- **My runs.** Where you are now (your save's age and whether the server has a newer one, a switch between Target TE, Egg Day and any other date you planned for (each named by its date), the route you follow, **Next step** and **Next shifts** worked out on your loaded save, the [[Build-up tracker]], the full timeline, hours ahead or behind, Building or Producing, Try next, your eggs, silos and gear, your saved answers with How sure), then all your runs: the latest, the ones on the Leaderboard (hidden ones too), what this browser saved, and results not sent yet. See [[My runs]].
+- **Leaderboard** (when turned on). Egg Day, Target TE, All runs, Other dates (By Egg Day answers for any date but Egg Day), Your latest run (now one line pointing to My runs), and Insights (charts from everybody's shared runs). See [[Leaderboard]].
 - **Science** (when turned on). How it works (how the planner finds routes and how it was checked), What we need to check (runs the Leaderboard still needs), Submit a sweep (upload a sweep's files), and When should I start? (one route priced from every hour of the next week).
 
 A copy of the site with no leaderboard behind it never shows Leaderboard or Science, and their boxes in Setup are greyed out.
@@ -46,20 +46,20 @@ Once a save is loaded, a box titled **Help improve the planner** sits just under
 
 It also has **Credit me as** (with a name) or **Stay anonymous**. Every choice starts unticked, and **Yes, help improve it** stays off until you tick at least one (**No thanks** is always there); **Yes to all** ticks all four, also turns on **Share my instant answer with my runs** and the Leaderboard tick under Run, and says yes in one press. Yes turns on what you ticked, for the account on screen only. Anything you leave unticked stays off. **No thanks** changes nothing and the box doesn't come back in this browser. **Credit me as** or **Stay anonymous** is one setting for the account: the same choice shows in Before you send and goes with each send. Either way, change or withdraw your answer later in Setup › Help improve the planner. See [[Privacy and security]] for what this sends.
 
-Fastest and Highest TE by a date have the same layout: the [[Instant answer]] first, then one **Search** card with three choices: **Fast** and **Exact** (see [[Fast and Exact|Search nearby]]) and **Custom** (see [[Custom|Exhaustive]]). Until Oct 22, 2026 these were the Nearby routes and Exhaustive tabs.
+Fastest and By Egg Day have the same layout: the [[Instant answer]] first, then one **Search** card with three choices: **Fast** and **Exact** (see [[Fast and Exact|Search nearby]]) and **Custom** (see [[Custom|Exhaustive]]). Until Oct 22, 2026 these were the Nearby routes and Exhaustive tabs.
 
 ## Setup and the dock
 
 On every Auto Planner screen, and on My runs, there is a floating **Setup** button at the bottom right. You can drag it anywhere; double-click the handle to put it back. The gear opens Setup. The **−** and **+** beside it change the number of workers without opening anything.
 
-There is one setup for all three Auto Planner screens. Change it once and Single run, Fastest and Highest TE by a date all use it. While a search runs, the plan start, Awake hours, No prestige days and Time off are locked, because they change which route is fastest. Stop the search (your best so far is kept), change them, and press Run again.
+There is one setup for all three Auto Planner screens. Change it once and Single run, Fastest and By Egg Day all use it. While a search runs, the plan start, Awake hours, No prestige days and Time off are locked, because they change which route is fastest. Stop the search (your best so far is kept), change them, and press Run again.
 
 What is in it:
 
 - **Your save.** Your TE, save age, soul eggs, epic research and colleggtibles, and **Load latest save**.
 - **When the plan starts.** If you don't set a start, the plan is timed from right now, which moves every time you reload. Set a date and time before a long run.
 - **First ascension.** What happens to the ascension you are in now: Soonest (the default; it tries the others and takes the quickest), Continue my build-up, Finish without buying, or Prestige now. See [[Build-up and low-TE accounts]].
-- **Awake hours.** When you are on the virtue farm and able to shift or prestige. "Any hour" (the default) prestiges the moment each stop is reached, day or night. Or choose **Awake hours** and pick a daily window (7 am to 11 pm to start with) and the days you play: each egg shift and each prestige then happens only inside it, and one that falls outside waits for your next hour. You are still on the virtue farm while it waits, so the farm keeps laying and the TE it reaches counts; the wait counts in that ascension's time. Single run doesn't plan around Awake hours yet; Fastest to 490 TE and Highest TE by a date do.
+- **Awake hours.** When you are on the virtue farm and able to shift or prestige. "Any hour" (the default) prestiges the moment each stop is reached, day or night. Or choose **Awake hours** and pick a daily window (7:00 AM to 11:00 PM to start with) and the days you play: each egg shift and each prestige then happens only inside it, and one that falls outside waits for your next hour. You are still on the virtue farm while it waits, so the farm keeps laying and the TE it reaches counts; the wait counts in that ascension's time. Single run doesn't plan around Awake hours yet; Target TE and By Egg Day do.
 - **No prestige days.** Days you stay on the virtue farm but won't prestige (press **Add days**; the first day added is tomorrow). Egg shifts still happen on them. A prestige that would land on one waits for the next allowed time (inside your Awake hours, if you set them), and the farm keeps laying while it waits, until its silos run out (Setup gives the time with your save's silos). The instant answer keeps them, and so do Fast, Exact and Custom. Single run doesn't plan around them yet.
 - **Time off.** Days off the virtue farm, on the home farm: up to 8 stretches (Egg Day is the usual one). Nothing is earned on virtue while you are away. The ascension you are in ends when the time off starts and keeps the TE it reached, and coming back is a complete rebuild toward the same stop. The searches price every route with the time off in it.
 - **This computer.** Workers (half your cores, at most 12, until you pick a number; your pick is remembered), presets (Background, Balanced, Overnight), what to do when the tab is in the background, and **Keep my computer awake while a search runs** (on by default). Its fold **Memory · detail kept for N routes** has **Keep per-ascension detail for [N] fastest routes** (0 keeps all; the default depends on the computer's memory). Past that number, the per-ascension detail of the other routes still goes to this computer's disk as the run goes, so Download CSV has every route's detail; a line there says when this browser can't do that (a private window, for example). See [[Long runs]].
@@ -89,13 +89,13 @@ Two settings live outside the dock:
 
 ## Your first run on Fastest
 
-1. Open **Auto Planner**, then **Fastest to 490 TE**.
+1. Open **Auto Planner**, then **Target TE**.
 2. **The instant answer** appears within a few seconds. It looks your routes up in ascensions simulated ahead of time, so it covers every number of ascensions at once. It shows a route and a row for each number of ascensions. With **Prefer fewer ascensions** at its default, the route shown is the one with the fewest ascensions that finishes within 12 h of the fastest; a line says so, with **Show the fastest instead ›**.
 3. The instant answer is an estimate, and it never changes by itself. To price routes on your own save, use the **Search** card under it. Pick **Fast** (picked to start with), **Exact** or **Custom**, and press **Run** (the button reads Run Fast, Run Exact or Run Custom). Nothing runs until you do. The tick under it, **Send the result to the Leaderboard when it finishes**, starts ticked if you said yes to sharing and unticked otherwise; ticked with sharing off, it opens **Before you send** instead of starting. Fast searches the routes near the instant answer's; in players' runs so far it took about 5 to 10 minutes on an 8-core computer. Exact is a wider search near it, and Custom tries every route in boxes you set. Each says how long it should take on your computer. Its result shows in the card, and the instant answer points to it ("Fast found … See it ↓"). Until Release 6 a **Check exactly** button and a four-level bar (Light, Fast, Exact, Very high) did this job; both are gone.
 4. After a search on Fastest, if the instant answer has a route with a different number of ascensions that may finish sooner, an amber note says so. Its **Price this route** button puts that route in Custom's first box; press **Run Custom** to price it.
-5. **Follow this route**, on the instant answer, each row and a search's result, makes [[My runs]]' Right now follow that route. The first answer for Fastest to 490 TE and for Egg Day 2027 is followed by itself if you follow nothing yet. With the planner's server reachable, the route you follow is also saved online, so another device that loads the same account sees it, and My runs keeps its **Earlier versions** with **Restore**. See [[My runs]].
+5. **Follow this route**, on the instant answer, each row and a search's result, makes [[My runs]]' Right now follow that route. The first answer for Target TE and for Egg Day 2027 is followed by itself if you follow nothing yet. With the planner's server reachable, the route you follow is also saved online, so another device that loads the same account sees it, and My runs keeps its **Earlier versions** with **Restore**. See [[My runs]].
 6. **Simulate this plan** opens a route in **Single run** (Joo's original planner) and simulates every shift on your save: when each TE arrives, and each ascension's dates and purchases.
-7. Ascend at the times the plan shows. A few hours either side of the weekly Research Sale (it ends Saturday 9:00 am Pacific) can move a route by days.
+7. Ascend at the times the plan shows. A few hours either side of the weekly Research Sale (it ends Saturday 9:00 AM Pacific) can move a route by days.
 
 Each result says which Awake hours and Time off it was priced with, for example "Priced with any hour, no time off". Under a search's result, **Dig deeper into your plan ›** opens [[My runs]] at Your runs, where the latest run shows each of its routes step by step.
 
@@ -110,7 +110,7 @@ After each real ascension, load your latest save and run it again. Several route
 Everything below is kept in this browser, for each player ID. Clearing site data deletes it. (The route you follow, Setup and your sharing choices are the exceptions: they are also saved online when the server is reachable; see above and [[My runs]].) [[My runs]] gathers it in one place, under Your runs: the latest run, Saved on this computer, and Not sent yet.
 
 - **Saved for later** (was Saved runs; Fast, Exact and Custom runs): the list is in Custom, and in My runs. Up to 20; past that, the oldest is dropped. Saving the same run again refreshes its entry (the button says "Saved ✓"). Each keeps the save it was priced from, and an unfinished Custom run can carry on.
-- **Saved answers** (Highest TE by a date): **Save this answer** next to the result, then Open or Delete from the list. Saving the same answer again refreshes its entry ("Saved ✓"). They are in My runs too.
+- **Saved answers** (By Egg Day): **Save this answer** next to the result, then Open or Delete from the list. Saving the same answer again refreshes its entry ("Saved ✓"). They are in My runs too.
 - **Results not sent yet**: finished results that never reached the Leaderboard, with **Send it now**, in My runs.
 - **Setup** and your consent choices: remembered for each account, and partly saved online (see above, and [[Leaderboard]]).
 - **The last instant answer** for the same save and setup shows at once on your next visit ("Saved from …"), with **Work it out again**.
@@ -122,7 +122,7 @@ Everything below is kept in this browser, for each player ID. Clearing site data
 - [[Instant answer]]
 - [[Fast and Exact|Search nearby]]
 - [[Custom|Exhaustive]]
-- [[Highest TE by a date]]
+- [[By Egg Day|Highest TE by a date]]
 - [[Build-up and low-TE accounts]]
 - [[Long runs]]
 - [[Leaderboard]]

@@ -6,7 +6,7 @@ The **Build-up tracker** is a folded list on [[My runs]], under Right now's Next
 
 The fold is closed by default. It opens by itself while you are in a build-up, once per account and ascension; after that, if you close it, it stays closed for that ascension. A new ascension opens it again.
 
-The closed fold has one line, for example "47 of 208 check-ins done · next 12:17 pm (in 14 min)". Other states say:
+The closed fold has one line, for example "47 of 208 check-ins done · next 12:17 PM (in 14 min)". Other states say:
 
 - **No save:** "Load your save to see your build-up here."
 - **No route followed:** "Follow a route on Right now and its build-up shows here." If you follow a route for another goal (Egg Day 2027, say), it names that goal and gives a **Show Egg Day 2027** button, which switches Right now to it.
@@ -34,7 +34,7 @@ Above the days:
 - "Plan from your save of … · check-ins at least 1 min apart · lines tick themselves from your save; tick the rest by hand."
 - The buy rule: "Buys follow Smart Buy, set to 3 sales (the Manual Planner's 70% Return card with its stepper on 3)". The number is the plan's own sale count (1, 2 or 3). A plan that only finishes the ascension, with no buying, has no such line.
 
-Then one section per day, in your time zone. Each day says how many check-ins it has and how many of its lines are done. A day on which the clocks change says so ("clocks go back 1 h at 2:00 am"). Today and the next day with check-ins start open; other days show only their bold lines, their event lines and the first line not done yet, with **Show all N**.
+Then one section per day, in your time zone. Each day says how many check-ins it has and how many of its lines are done. A day on which the clocks change says so ("clocks go back 1 h at 2:00 AM"). Today and the next day with check-ins start open; other days show only their bold lines, their event lines and the first line not done yet, with **Show all N**.
 
 Each check-in has one line per kind of thing to do, in the order to do it, with its time:
 
@@ -47,11 +47,21 @@ Each check-in has one line per kind of thing to do, in the order to do it, with 
 
 Times are 12-hour with am/pm, rounded down to the minute.
 
+## Stages
+
+The list is split into three stages, named in a band where a stage starts ("Focus on ROI from 11:16 AM", with the day when it starts on another day) and in the header ("now: Buying to Tier 13"). Each stage has its own colour, and a key explains them.
+
+- **Buying to Tier 13:** every research buy up to and including the one that unlocks Tier 13, wherever the plan unlocks it. The check-in that holds that buy reads Buying to Tier 13 whatever else it buys. No such stage when Tier 13 is already open at the start or never reached.
+- **Focus on ROI:** the research bought for the best return, everything that is neither of the other two.
+- **Delivery research:** the unbroken last run of research buys that raise delivery, from no earlier than the start of the sale that holds the last buy.
+
+A check-in with no research (habs, vehicles, silos, shifts, waits, the swap) takes the stage of the one before it, and stages only move forward. A research tier that unlocks shows as a line, and in Compact as a chip with the check-in's time. Compact splits a day by stage.
+
 ## The silo trick
 
 Before each Monday 2x earnings event, the tracker checks whether the silo trick fits. The trick: after your last check-in before the event, stay offline until a check-in inside the event, with silos that hold long enough. The cash earned while away is paid at 2x when you come back inside the event. It is wasted if you come online again before the event (the time away is cut), or if the silos run out first.
 
-When it fits, the tracker adds a line such as "last Sunday check-in: collect, then go offline until Mon 10:01 am (26 h 15 min)" with "27 h of silos, 45 min spare", and a "back online inside the 2x event" line. It keeps 45 minutes of silo time spare.
+When it fits, the tracker adds a line such as "last Sunday check-in: collect, then go offline until Mon 10:01 AM (26 h 15 min)" with "27 h of silos, 45 min spare", and a "back online inside the 2x event" line. It keeps 45 minutes of silo time spare.
 
 When it does not fit, an amber line says why, and a strip at the top counts them ("The silo trick does not fit this plan once: see the amber lines"):
 

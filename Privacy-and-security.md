@@ -10,15 +10,16 @@ The planner fetches your save from the game's server through a small relay that 
 
 The planner does not send your save or your player ID anywhere else. (The route you follow, your sharing choices, your Setup and your newest instant answers are saved online under a key made from your player ID, never the ID itself; see "The route you follow, saved online", "Your choices and Setup, saved online" and "Your instant answers, saved online" below.)
 
-My runs also asks the game's server, through the same relay, how new your save there is: once per page load, quietly, the same request as **Load**. It is skipped when you are offline or your save is under 10 minutes old, and the save it gets is never put into the planner by itself. See "The save-age box" on [[My runs]].
+My runs also asks the game's server, through the same relay, how new your save there is: once per page load, quietly, the same request as **Load**. It is skipped when you are offline or your save is under 10 minutes old, and the save it gets is never put into the planner by itself. See "The save line and the silo line" on [[My runs]].
 
 ## What goes online, and the code made from your ID
 
 - **Saved online while Save online in Setup is on (it is on to start), under a code made from your player ID:** the route you follow, your Setup and sharing choices (with the name you are credited as), your starting TE and Build-up tracker ticks and plan, and your newest instant answers. The same code on another device shows them.
-- **The code is a SHA-256 hash of your ID.** It is scrambled, not anonymous: it is not salted yet, so anyone who knows an ID can work out its code, and read or change what is saved under it. A salted code is planned.
+- **If you turn on Put my plan in my calendar,** the planned times and short titles of your shifts, buys and ascensions are also saved online, under a scrambled key that is not your player ID (see "Your calendar link" below).
+- **The code is a hash of your ID.** It is scrambled, not anonymous: anyone who knows an ID can work out its code, and read or change what is saved under it. The planner’s server stores the code under a secret salt, so a copy of the server’s database can’t be matched to an ID by its codes. The code itself still travels to the server each time you sync.
 - **On the Leaderboard:** only what you tick. Never your player ID or your save.
 - **Never leaves your browser:** your full save, with your ID. To load it, your ID goes to the game's server through the planner's relay; the planner's server never gets the save.
-- A search expected to take 2 hours or more tells the planner's server that it started and ended, with a random code for that search, its kind, its estimated time, the page version, when it started and why it ended. Nothing about you. You can turn it off in Setup.
+- A search expected to take 2 hours or more 
 
 ## What stays in your browser
 
@@ -30,7 +31,7 @@ The planner runs in your browser. It keeps these in the browser's own storage on
 - **Setup, per account**: Awake hours, hold shifts, Time off, No prestige days and first ascension, kept for each account under a key made from a SHA-256 hash of its player ID (`aap-setup:` and the hash), never the ID itself. Setup says "Remembered for this account" with a **Reset to defaults** link. The plan start is never remembered, and workers stay one per browser, since they describe the computer, not the account.
 - **Saved for later (was Saved runs) and saved answers**, unfinished runs, the history kept by the retired Check exactly, and up to 3 unsent results with their CSVs. Your newest instant answers are also saved online (below).
 - **The route you follow**, per account and goal, under a key made from a SHA-256 hash of the player ID (`aap-follow:` and the hash), never the ID itself. It is also saved online (below).
-- **Sharing choices, per account**: your yes to the acknowledgement, "Send my CSV too", diagnostics, "Share my search results", "Share my instant answer with my runs", the Stepping away? options, a science sweep's "I understand", and your "Credit me as" name. The choices are kept under `aap-consent:` and the same kind of hash, never the player ID. Choices this browser used to keep for every account were moved once to the first account that loaded, then deleted, so a second account never inherits them.
+- **Sharing choices, per account**: your yes to the acknowledgement, "Send my CSV too", diagnostics, "Share my search results", your yes to the table and artifact details with them, "Tell the maintainer which table answered", "Share my instant answer with my runs", the Stepping away? options, a science sweep's "I understand", and your "Credit me as" name. The choices are kept under `aap-consent:` and the same kind of hash, never the player ID. Choices this browser used to keep for every account were moved once to the first account that loaded, then deleted, so a second account never inherits them.
 - **Your answer to Help improve the planner** (`aap.study`, one per browser; see below). It holds Yes, No thanks or withdrawn, when you answered, the four ticks, whether you chose a name or anonymous, and, for each account that answered, the same kind of SHA-256 hash as above with that account's yes, no, or a withdraw still to apply. No player ID and no name. The name itself is your **Credit me as** name, kept with the sharing choices above.
 - **The owner code**: a random code per account (see below).
 - **What My runs remembers**: up to 12 timezone and gear combinations seen for each account, so your own runs are still recognised after your gear changes. Filed under a scrambled form of the account, never sent. Also the simulation of the ascension you are in (`aap-follow-sim`) and the instant answer's pricing it worked out (`aap-follow-pricing`), per account (a hash, never the player ID), save and Setup. Since Release 7 also the [[Build-up tracker]]'s plan, ticks and fold choice (`aap.buildup.` and a hash of the account), and your Keep building or Finish without buying pick (`aap.a1choice.` and a hash of the account). See [[My runs]].
@@ -81,8 +82,10 @@ Every consent box works the same way:
 | The CSV of the run | With a row, if "Send my CSV too" is ticked (starts ticked once you agree); always on the Science sweep page. It has every route the run priced, with per-ascension detail for the top 20,000 routes (see below) | Public |
 | Private diagnostics | Only if you tick "Also send diagnostics" | Never shown publicly |
 | Search results shared with the maintainer (with the instant answer for the same goal) | Only if you tick "Share this result" or turn on "Share my search results" (until Release 6: "Share this check" and "Keep sharing my checks") | Never shown publicly |
+| Table and gear details with those search results: which table answered (or that none exists for your set), your delivery artifacts (metronome, compass, gusset) and earnings artifacts (necklace, totem, cube, ankh) with the stones set in them, and your clothed TE, never your spare stones | Only after you agree to them. Ticking the box now agrees; if you ticked it before they were added (Release 10), the page asks you once more and sends none of them until you say yes. Withdraw turns it off | Never shown publicly |
+| Which table answered: which kind of table answered the instant answer, your delivery set, your TE range (such as 150-199) and the app version; no code for your account | On unless you untick it in Setup › Sharing; at most once a day per browser for each answer (Release 10.1; see "Which table answered" below) | Daily counts only, never shown publicly |
 | Your instant answer beside each run you send | Only if you turn on "Share my instant answer with my runs" | Public, with the run |
-| The route you follow | When you press Follow this route, Follow it or Restore, and once for the first answer of Fastest to 490 TE and Egg Day 2027 (see below) | Anyone who knows your player ID |
+| The route you follow | When you press Follow this route, Follow it or Restore, and once for the first answer of Target TE and Egg Day 2027 (see below) | Anyone who knows your player ID |
 | Your sharing choices and Setup | When you change them (see below) | Anyone who knows your player ID |
 | Your instant answers, with how they were priced | Each time a new instant answer is worked out and kept in this browser (see below) | Anyone who knows your player ID |
 | The page's version | At most once a day; Global Privacy Control or Do Not Track turns it off | Never shown publicly |
@@ -93,8 +96,8 @@ Sends are anonymous unless you type a name into the **Credit me as** box. Since 
 
 ### The CSV that is sent, and the one you download
 
-- **Download CSV** (under a search's result, or in Highest TE by a date's result row) is the full file. With the detail on disk (above) it has every route's per-ascension detail. Highest TE by a date's full file adds a third section with every priced route's legs, on rows tagged `pricedleg`. It is a download: nothing is sent.
-- **The CSV a send uploads** has every route the run priced, with per-ascension detail for the top 20,000 routes, the same rule Highest TE by a date already used. Since Release 6 this holds for Fastest to 490 TE too, from the detail on disk. It is compressed, and anything shaped like a player ID is taken out first. If it is over the upload limit (64 MB compressed), the planner tries 5,000 routes' detail, then none. Progress sends are unchanged.
+- **Download CSV** (under a search's result, or in By Egg Day's result row) is the full file. With the detail on disk (above) it has every route's per-ascension detail. By Egg Day's full file adds a third section with every priced route's legs, on rows tagged `pricedleg`. It is a download: nothing is sent.
+- **The CSV a send uploads** has every route the run priced, with per-ascension detail for the top 20,000 routes, the same rule By Egg Day already used. Since Release 6 this holds for Target TE too, from the detail on disk. It is compressed, and anything shaped like a player ID is taken out first. If it is over the upload limit (64 MB compressed), the planner tries 5,000 routes' detail, then none. Progress sends are unchanged.
 - The command line writes the same two: `run.csv.gz` is what a send uploads, and `run-full.csv.gz` has every route's detail. `--no-submit-csv` leaves the CSV out of the send. See [[Long runs]].
 
 ### Downloads
@@ -158,7 +161,7 @@ My runs can add your plan's shifts and prestiges to a calendar. The planner buil
 
 On a copy of the site with the planner's server behind it, the route you follow on My runs is saved online, so another device shows the same route when you load your account there. See "Follow this route, saved online" on [[My runs]].
 
-- **When it is saved.** When you press **Follow this route**, **Follow it** or **Restore**. Also, for Fastest to 490 TE and Egg Day 2027 only, the first answer you get becomes the route you follow and is saved once, unless you already follow one for that goal. That happens only after your saved routes were read, so a route you follow on another device is never replaced. One more case: when a page loads, a route you follow in this browser that is newer than the one saved online for that goal is saved too, once. Nothing else saves it. If a press couldn't be saved (offline, say), it is saved once on the next load, unless something newer is saved online by then.
+- **When it is saved.** When you press **Follow this route**, **Follow it** or **Restore**. Also, for Target TE and Egg Day 2027 only, the first answer you get becomes the route you follow and is saved once, unless you already follow one for that goal. That happens only after your saved routes were read, so a route you follow on another device is never replaced. One more case: when a page loads, a route you follow in this browser that is newer than the one saved online for that goal is saved too, once. Nothing else saves it. If a press couldn't be saved (offline, say), it is saved once on the next load, unless something newer is saved online by then.
 - **The key.** The route is stored under a key made in your browser from your player ID: a SHA-256 hash of a fixed prefix and the ID. The ID itself is never sent with it, and the planner refuses to send a value that holds anything shaped like a player ID. Anyone who knows your player ID can work out the same key, so they can see the route you follow, and change it.
 - **What is stored:** the route (the stops), the goal, when you set it, where it came from (the instant answer, a Fast, Exact or Custom run, or picked by hand), when the plan starts and when it finishes, its TE and time to spare, the Awake hours window you used, the time of your save, and the simulator and planner version. Never your player ID or a name. Your days, Time off and No prestige days are not stored.
 - **Versions and limits.** The last 5 versions of each goal are kept, for up to 8 goals. At most 30 changes an hour are saved, and 4 KB a route. **Restore**, under **Earlier versions** on My runs, saves an earlier version again as the newest.
@@ -203,17 +206,37 @@ With Save online on (it is on to start), these are also saved online for your ac
 - **The switch:** **Save online** in Setup covers all of it: your followed routes, Setup and sharing choices, saved answers, starting TE, and Build-up tracker ticks and plan. It is on to start, and it is per device. Off, this device saves nothing online and shows nothing from online, and what is already saved online stays until you delete it.
 - **Delete it:** **Delete everything saved online for this account** deletes everything saved online under your code: your followed routes, Setup and sharing choices, instant answers, starting TE, tracker ticks and plan. Your save and everything kept in this browser stay. After it, Save online is off on this device.
 
+## Your calendar link
+
+If you turn on Put my plan in my calendar, the planner makes a private link. Your calendar app subscribes to it and shows the planned times of your shifts, buys and ascensions, with short titles. It shows no player ID, name or save. This is separate from the **Download .ics** file under "Calendar reminders", which sends nothing.
+
+- **Who can see it:** anyone who has the link, so treat it like a password. The link is shown only to you. We keep just a scrambled fingerprint of it, so not even the maintainer can see or rebuild your link. Your calendar company can see it: Google or Apple keeps a copy of the events on its own servers, under its own privacy policy, and keeps the link in your account.
+- **What we store:** the planned times and short titles, under a scrambled key, never your player ID. They sit on the planner's server so the link can show them, and the maintainer could read them there, but they carry no ID or name.
+- **Who can make one:** anyone who knows your player ID can make a link for it, as with saved routes and Setup.
+- **How old it is:** your calendar may be up to a day behind the planner.
+- **Reset or delete:** Reset link stops the old link at once. Deleting what is saved online removes your links too. Your calendar company's copy stays until your calendar drops it, which is usually its next refresh.
+- **How long it is kept:** a link is removed after 90 days in which no calendar app has checked it. The 90 days count from the last check, so a calendar that is still subscribed never expires. A link that no calendar app has ever fetched is removed after 7 days. You can make a new link any time.
+
+## Which table answered
+
+Since Release 10.1, when the instant answer is worked out, your browser tells the planner's maintainer, anonymously, which table answered it. It is on unless you untick **Tell the maintainer which table answered** in Setup › Sharing (hint: "anonymous; helps build the tables people need").
+
+- **What is sent:** which kind of table answered the instant answer (yours, one for your gear, your delivery set's, or the main one), which delivery set it was, your delivery set, whether no table exists for your set, your TE range (such as 150-199), and the app version. At most once a day per browser for each answer.
+- **What is not sent:** no code for your account, never your player ID or your save.
+- **What is kept:** only daily counts, in case we need them later, never shown publicly. We use them to see which tables players need.
+- **Turn it off:** untick it in Setup › Sharing. **Withdraw** turns it off too, and so does No thanks on the first-visit banner. An account that loads later in a browser that said No starts with it off. It covers only this count: the artifact and stone details are separate, under **Share my search results**, and need your yes.
+
 ## Long searches tell the maintainer they are running
 
-When you start a search that is expected to take 2 hours or more, your page tells the planner's server. The maintainer uses it to see that a long search is running, and waits before updating the site. An update makes open pages reload, which would lose the search. The page shows a banner only if the maintainer plans an update of the site while your long search is still running. It says when, and asks you to message Williamthe5thc on Discord so the update waits for it. You can close the banner.
+When you start a search that is expected to take 2 hours or more, your page tells the planner's server when it starts and when it stops. There is no switch for this. It stays on while the maintainer is updating the site, and will be switched off later. The maintainer uses it to see that a long search is running, and waits before updating the site. An update makes open pages reload, which would lose the search. The page shows a banner only if the maintainer plans an update of the site while your long search is still running. It says when, and asks you to message Williamthe5thc on Discord so the update waits for it. You can close the banner.
 
-- **What is sent:** a random code made for this one search (not linked to your player ID, an account code, a name or any other record); the kind of search (Fast, Exact, Custom, or Highest TE by a date); the time it is expected to take; the version of the page (its build time); when it started; and, when it ends, that it ended and why (finished, cancelled, the tab was closed, or failed).
+- **What is sent:** a random code made for this one search (not linked to your player ID, an account code, a name or any other record); the kind of search (Fast, Exact, Custom, or By Egg Day); the time it is expected to take; the version of the page (its build time); when it started; and, when it ends, that it ended and why (finished, cancelled, the tab was closed, or failed).
 - **What is not sent:** your player ID, your save, your route, your name, your Setup or any account code.
 - **Addresses:** no address is stored. The server uses your address only to limit how often one address can start a long search announcement a day, through a keyed code (it cannot be turned back into the address without a secret key) that is deleted after about 3 days.
 - **Who sees it:** only the maintainer, privately. A phone note tells the maintainer that a long search started or ended: its kind, its estimated time, when it started and should end, how many are running, and, at the end, why it ended and how long it ran. The note has no search code, no page version and no address.
 - **How long it is kept:** deleted about 3 days after the search ends. If a page disappears without saying the search ended, the record is deleted about 3 days after the search should have ended.
 - **What it does not do:** it does not check whether the page is still open. If you close the tab, the page tries to say so. If the tab or the browser is lost another way, nothing is sent.
-- **Turn it off:** in Setup. Nothing is then sent about your searches. The banner does not depend on the switch.
+- **No switch:** this is on for every long search for as long as the maintainer is updating the site. It will be switched off later. Nothing about you or your account is sent.
 
 ## The owner code
 
@@ -236,6 +259,7 @@ Sent data goes to a small service on Cloudflare (a Cloudflare Worker with Cloudf
 | Your choices and Setup | The planner's server, under the same key | No time limit; the last 5 versions are kept, for each of the two values. |
 | Your instant answers | The planner's server, under the same key | No time limit. Up to 8 per account; a new one replaces the one saved longest ago. |
 | Version counts | The planner's server | 30 days |
+| Which table answered | The planner's server | Daily counts only; no automatic deletion |
 | Refused results and their CSVs | The planner's server, never served | 180 days |
 | Phone-watch messages | The planner's server (encrypted) | 7 days after the last update |
 | Your IP address | Not in any record | Used only to slow floods of requests: held for 2 minutes in a temporary key, or counted by Cloudflare's edge limits without being stored |

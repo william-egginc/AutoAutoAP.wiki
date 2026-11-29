@@ -14,10 +14,10 @@ Nothing reaches the Leaderboard unless you tick the acknowledgement and press a 
 
 The Leaderboard has six views, in this order:
 
-- **Egg Day** (shown with the year, for example "Egg Day 2027"). Opens first. The highest TE each player can reach by Egg Day (July 14, 9:00 am Pacific), from [[Highest TE by a date]] with the Egg Day preset. Players are ranked by the TE they reach, then by time to spare. Game events are not simulated, including Egg Day's own.
-- **Fastest to 490 TE** (the number follows the Target TE picker; with no target picked it says "Fastest to a target TE"). Named players ranked by when their current best plan reaches the target. How far along they already are counts, so this shows who gets there first, not whose plan is best. Press **Use** to put a route into the Auto Planner and price it on your account.
+- **Egg Day** (shown with the year, for example "Egg Day 2027"). Opens first. The highest TE each player can reach by Egg Day (July 14, 9:00 AM Pacific), from [[By Egg Day|Highest TE by a date]] with the Egg Day preset. Players are ranked by the TE they reach, then by time to spare. Game events are not simulated, including Egg Day's own.
+- **Target TE** (the number follows the Target TE picker; with no target picked it says "Fastest to a target TE"). Named players ranked by when their current best plan reaches the target. How far along they already are counts, so this shows who gets there first, not whose plan is best. Press **Use** to put a route into the Auto Planner and price it on your account.
 - **All runs.** Every run on the Leaderboard, every column sortable. A result sent more than once shows once, with a count; open it to see each copy and its CSV.
-- **Other dates.** The same as Egg Day for every other date (Highest TE by a date answers), one table per date.
+- **Other dates.** The same as Egg Day for every other date (By Egg Day answers), one table per date.
 - **Your latest run.** One line now: "Your latest run is now in My runs ›". The block itself moved to [[My runs]], and it only shows a run made for the account you have loaded.
 - **Insights.** Charts built from the Leaderboard's runs: which ascension count finishes first, where each stop lands, whether one more ascension helps, gear, sale plans, and more. Its section "Runs the planner can't help yet" is the flagged list (below).
 
@@ -29,9 +29,9 @@ The old **My plans** view is gone. Your own runs, with filters, are on [[My runs
 
 ### You, and "maybe you"
 
-On Fastest to 490 TE your own line carries a green **you** tag. That comes from a private code this browser keeps (see "The owner code" below). A line tagged **maybe you** has the same timezone and gear as the save you loaded, but this browser holds no code that proves it is yours.
+On Target TE your own line carries a green **you** tag. That comes from a private code this browser keeps (see "The owner code" below). A line tagged **maybe you** has the same timezone and gear as the save you loaded, but this browser holds no code that proves it is yours.
 
-If your best plan was sent anonymously, Fastest to 490 TE shows a line only you can see: where you would place if you added a name.
+If your best plan was sent anonymously, Target TE shows a line only you can see: where you would place if you added a name.
 
 ## Which simulator priced a run
 
@@ -62,16 +62,16 @@ All of these are still in the public row data the Leaderboard downloads (anyone 
 
 ## Compare finish dates, not total days
 
-A plan's length counts from its own start. Run the same plan a day later and it is a day shorter. A leaderboard sorted by length rewards whoever sent most recently, so Fastest to 490 TE ranks by **finish date**.
+A plan's length counts from its own start. Run the same plan a day later and it is a day shorter. A leaderboard sorted by length rewards whoever sent most recently, so Target TE ranks by **finish date**.
 
 The same goes for your own runs. Two plans that started on different days can't be compared by their day counts. Compare when each one finishes, within one account. A route's length on someone else's account says little about yours until you press **Use** and price it from your save.
 
-### How Fastest to 490 TE is judged
+### How Target TE is judged
 
 - A player's line is their earliest-finishing plan that still counts.
 - A plan stops counting when a newer run of the same plan replaces it (newest wins, earlier or later), when a newer run shows the player 2 or more TE behind where the plan said they would be, when it is a what-if (starts more than 12 hours after it was sent, before its save, or from a higher TE than the save), or when it is older than 30 days.
 - Only your own runs can knock out your plans. Nobody can do it by sending runs under your name.
-- Anonymous runs are not ranked on Fastest to 490 TE. On Egg Day and Other dates they are listed but not ranked.
+- Anonymous runs are not ranked on Target TE. On Egg Day and Other dates they are listed but not ranked.
 - Runs tagged **in progress** are a run's best so far. They lose every tie to a finished row.
 - A row from the retired Light level (now labelled "Instant answer") and a searched row of the same plan never replace each other. Light priced a route at once rather than searching, so the two are different measurements. Only a newer row of the same kind replaces an older one.
 
@@ -79,7 +79,7 @@ The same goes for your own runs. Two plans that started on different days can't 
 
 Every search screen has the same send box.
 
-A result says which Awake hours and Time off it was priced with, for example "Priced with awake hours 9 am to 11 pm on Mon–Fri, time off Oct 20–22" or "Priced with any hour, no time off". It names the run's own settings, not Setup as it is now, which may have changed since.
+A result says which Awake hours and Time off it was priced with, for example "Priced with awake hours 9:00 AM to 11:00 PM on Mon–Fri, time off Oct 20–22" or "Priced with any hour, no time off". It names the run's own settings, not Setup as it is now, which may have changed since.
 
 1. **Tick the acknowledgement**, in the fold **Before you send** under Run. It lists what goes: the route, its dates and target (or deadline), your artifact inventory, timezone, local plan start, and the random code this browser keeps for the account. Not your player ID. On Fastest it also sends your best three plans already on the Leaderboard, re-priced from this save. The row also carries the Awake hours window and time-off dates the run was priced with (see "What a public row shows").
 
@@ -106,13 +106,13 @@ Runs on the Leaderboard, and your own runs on My runs, have **Follow this route*
 
 ### Every row records its level
 
-Each row records which level found it: **quick** (Fast), **normal** (Exact) or **exhaustive** (Custom, or Highest TE by a date's boxes). Older rows can also say **light** (the retired Light level, which priced routes at once rather than searching) or **thorough** (Very high, now switched off). The Level column shows these as Fast, Exact, Custom (**Custom · partial** for a sweep cut short), **Fast or Exact** for a Highest TE by a date row that doesn't say which, and for older rows **Instant answer** (Light), **Exact (wider)** (Very high) or **Balanced (retired)**. A re-check line made from a later run says **re-check**. The level is how the Leaderboard tells a Light row from a searched one (see "How Fastest to 490 TE is judged").
+Each row records which level found it: **quick** (Fast), **normal** (Exact) or **exhaustive** (Custom, or By Egg Day's boxes). Older rows can also say **light** (the retired Light level, which priced routes at once rather than searching) or **thorough** (Very high, now switched off). The Level column shows these as Fast, Exact, Custom (**Custom · partial** for a sweep cut short), **Fast or Exact** for a By Egg Day row that doesn't say which, and for older rows **Instant answer** (Light), **Exact (wider)** (Very high) or **Balanced (retired)**. A re-check line made from a later run says **re-check**. The level is how the Leaderboard tells a Light row from a searched one (see "How Target TE is judged").
 
 ### Credit me as
 
 Choose **Submit anonymously** or **Credit me as** and type a name (up to 40 characters). Sends are anonymous unless you pick a name.
 
-There is one name per account for the whole site. A name typed on Fastest is already filled in on Highest TE by a date, Custom, Science's sweep runner and the unsent results. Before you type one, the box shows the account's own in-game name. Named or anonymous is one setting for the account too: the Help improve the planner box, every Before you send and the send itself use the same choice, and it is saved online with your other sharing choices. A run carried on after a crash keeps the name it started with.
+There is one name per account for the whole site. A name typed on Fastest is already filled in on By Egg Day, Custom, Science's sweep runner and the unsent results. Before you type one, the box shows the account's own in-game name. Named or anonymous is one setting for the account too: the Help improve the planner box, every Before you send and the send itself use the same choice, and it is saved online with your other sharing choices. A run carried on after a crash keeps the name it started with.
 
 Named rows sent from the same browser code are shown as one player. Anonymous rows are not linked to anything. You can put a name on an anonymous row later from the same browser.
 
@@ -164,7 +164,7 @@ The first time this browser sends for an account, it makes a random code and kee
 
 It is what lets the Leaderboard:
 
-- show your own rows in [[My runs]] and tag you on Fastest to 490 TE, anonymous ones included;
+- show your own rows in [[My runs]] and tag you on Target TE, anonymous ones included;
 - store the same result once when you send it twice;
 - let you put a name on a run you sent anonymously;
 - let your later runs replace your own older and in-progress plans, which nobody else's can;
@@ -187,7 +187,7 @@ followed by the reasons, in plain words. For a backdated plan, for example: "it 
 
 **Hide from the public** is one click on your own rows, in the row details here or in [[My runs]].
 
-- It hides them from every public view (Fastest to 490 TE, All runs, Egg Day, Other dates, the flagged list) and stops other people downloading their CSV.
+- It hides them from every public view (Target TE, All runs, Egg Day, Other dates, the flagged list) and stops other people downloading their CSV.
 - You and the planner's maintainer still see them. Nothing is deleted.
 - **Show again** undoes it.
 - A hidden row leaves the public lists within about a minute.
@@ -199,7 +199,7 @@ Rows and CSVs are public while they show, so someone may have saved a copy befor
 ## See also
 
 - [[My runs]], your own runs, filters and hidden runs
-- [[Highest TE by a date]] and [[Fast and Exact|Search nearby]], the searches that feed the Leaderboard
+- [[By Egg Day|Highest TE by a date]] and [[Fast and Exact|Search nearby]], the searches that feed the Leaderboard
 - [[Custom|Exhaustive]]
 - [[Long runs]], including the phone watch
 - [[Privacy and security]]

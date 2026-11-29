@@ -90,7 +90,7 @@ This applies wherever the simulator runs on this site: Single run, Fast, Exact a
 
 ### What is different from higher-TE accounts
 
-- **No instant answer below TE 120.** The instant answer starts at TE 120, so the card says "No instant answer below TE 120." and offers a quick estimate instead (next section). The searches still work. On Fastest to 490 TE, Fast and Exact start from a route spaced out from your TE, or one you type. Custom works on the boxes you set. The Prestige by line needs the instant answer, so it doesn't show either.
+- **No instant answer below TE 120.** The instant answer starts at TE 120, so the card says "No instant answer below TE 120." and offers a quick estimate instead (next section). The searches still work. On Target TE, Fast and Exact start from a route spaced out from your TE, or one you type. Custom works on the boxes you set. The Prestige by line needs the instant answer, so it doesn't show either.
 - **A note when your opening needs rounds.** The instant answer area says your fresh ascension goes round research, vehicles and habs some number of times, and about how long before its habs are maxed. The instant answer's ascensions may not use this opening, so their dates for those ascensions are rough. A Fast search prices the rounds. This note can show at any TE.
 - **Each ascension decides for itself.** The opening is decided per fresh build, from that build's own start. Once a later ascension can max its habs in one pass, it opens with one pass.
 - **The Integrity check reads differently.** When the rounds are used, they replace the long wait, so there's usually no stall warning. If all 10 rounds are needed, the last round's wait is what's measured.
@@ -98,9 +98,9 @@ This applies wherever the simulator runs on this site: Single run, Fast, Exact a
 
 ### Get a quick estimate
 
-Where the instant answer would be, Highest TE by a date shows a **Get a quick estimate (about 10-15 min)** button. Pick a date, then press it. It runs a quick scan of 1 to 5 ascensions, then a Fast search near the scan's best route, and widens a box once by itself if the best sits on its edge and time is left. The whole thing is held to about 15 minutes on your machine, and **Stop & keep best** ends it early with the best route so far. The result is marked "This is a quick estimate", with **Widen and run again** or Custom to look further.
+Where the instant answer would be, By Egg Day shows a **Get a quick estimate (about 10-15 min)** button. Pick a date, then press it. It runs a quick scan of 1 to 5 ascensions, then a Fast search near the scan's best route, and widens a box once by itself if the best sits on its edge and time is left. The whole thing is held to about 15 minutes on your machine, and **Stop & keep best** ends it early with the best route so far. The result is marked "This is a quick estimate", with **Widen and run again** or Custom to look further.
 
-On Fastest to 490 TE the card points to it: "The quick estimate is on Highest TE by a date", with an **Open Highest TE by a date** button. Fast and Exact still run on Fastest, starting from a route spaced out from your TE.
+On Target TE the card points to it: "The quick estimate is on By Egg Day", with an **Open By Egg Day** button. Fast and Exact still run on Fastest, starting from a route spaced out from your TE.
 
 Why it exists: on one low-TE player's search, every early stop of the best route sat on the low edge of its box, so the real best was outside every box. The quick scan places the boxes around real routes first. Tested on one save lowered to TE 90, 100 and 115 (Egg Day, 5 workers), it took about 12 minutes.
 
@@ -128,5 +128,5 @@ If a search finds no route that finishes at all, it says so ("No route in this s
 - [[Getting started]]
 - [[Fast and Exact|Search nearby]]
 - [[Custom|Exhaustive]]
-- [[Highest TE by a date]]
+- [[By Egg Day|Highest TE by a date]]
 - [[FAQ]]

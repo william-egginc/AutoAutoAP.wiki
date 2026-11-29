@@ -127,7 +127,7 @@ From `git log --stat -- src/auto src/engine`, excluding Joo's and Carpet's own c
 | `a7d70e4f` | Sep 29, 2026 | `export.ts`, `useAscensionGenerator.ts` | Exported plans carry the search's time-off cuts (`timeOffCuts`), tied to the plan start. |
 | `afe07874` | Sep 29, 2026 | `useAscensionGenerator.ts` | No continue for A1 when time off moves A1's start. |
 | `c6453eac` | Sep 29, 2026 | `useAscensionGenerator.ts` | Plans built from a search include its time off (cuts act as end-time overrides). |
-| `c4f48b52` | Sep 24, 2026 | `ascension.ts`, `engine/compute.ts` | Plan start defaults to now; catch-up from the save's last sync is capped at what the silos hold (`src/lib/saveAge.ts`). |
+| `c4f48b52` | Sep 24, 2026 | `ascension.ts`, `engine/compute.ts` | Plan start defaults to now; catch-up from the save's last sync was capped at what the silos hold (`src/lib/saveAge.ts`); the cap was dropped on Nov 10, 2026. |
 | `ba999eb7` | Sep 22, 2026 | `shifts/helpers/earningsSet.ts` (deleted) | Removed an orphaned `ensureEarningsSetEquipped`, made redundant by upstream's C1 fix. |
 | `0eb38338` | Sep 20, 2026 | `shifts/c1.ts`, `shifts/helpers/earningsSet.ts` | Equip the earnings set before C1 buys. Superseded two days later by Joo's `fc826760`, taken in merge `283ffa8c`. |
 | `0527db42` | Sep 10, 2026 | `useAscensionGenerator.ts` | Single run's continue variant is scored on `getOptimalELRSet`, not the equipped set. |
@@ -153,7 +153,7 @@ The guard and the specs below are in the repo. The order is a **suggestion** bui
    - the `holdForPlayer` calls in `ascension.ts` (`continueOpening`, `runUntilShift`, `runAscension`, `runContinueCurrent`), with the hold dropped when its shift is dropped;
    - the opening switch: the `openingFallback(context) === 'rounds'` line in `runC1K1I1Segment` and `continueOpeningRounds`, which `buildUp.ts` also calls;
    - the `stayOnCuriosity` branch in C3's step 1;
-   - the catch-up capped at the silos (`c4f48b52`);
+   - the catch-up capped at the silos (`c4f48b52`; dropped on Nov 10, 2026);
    - Continue scored on the best delivery set (`getOptimalELRSet`), applied after Joo's `makeContinueState` in `useAscensionGenerator.ts`;
    - the ELR structure cache in `src/lib/artifacts/virtue.ts`.
    - Check for both copies surviving. In `283ffa8c` git auto-merged `c1.ts` "without a conflict and kept BOTH implementations".

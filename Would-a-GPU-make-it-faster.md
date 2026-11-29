@@ -50,7 +50,7 @@ So the note's reading is that **roughly 80% of an ascension is branchy decision 
 |---|---|---|---|
 | Simulator on the graphics card (CUDA) | 0.3x to 2x of the 14900K alone (a guess) | low | months, plus a second copy of the simulator to keep exact; impossible in the browser |
 | Only the instant answer's sweeps on the card | sweeps 3x to 10x faster, saving under about 3 seconds per answer | medium | weeks, separate program only, impossible in the browser |
-| Share the C3 build across targets (built in release 4) | about 6x measured on one ascension with 6 targets; about 8-9x estimated for a long Highest TE by a date run | high on exactness, medium on the factor | days, in the search code, no simulator change |
+| Share the C3 build across targets (built in release 4) | about 6x measured on one ascension with 6 targets; about 8-9x estimated for a long By Egg Day run | high on exactness, medium on the factor | days, in the search code, no simulator change |
 | Speed up the simulator's slow spots | 1.2x to 1.4x per ascension (a guess) | medium | days, in Joo's code, needs re-checking |
 | Use the 14900K's 32 threads | about 1.7x the current test PC (estimate) | medium | none; just run it |
 | Rewrite the simulator for WebAssembly | 1.5x to 3x (a guess) | low | close to a full rewrite |
@@ -75,10 +75,10 @@ These are estimates, not measurements on that machine.
 
 ### Share the C3 build (built in release 4)
 
-The build up to C3 depends on where and when an ascension starts, never on its target TE. When the note was written, searches redid it for every target they tried from the same start. The code said so itself: in Highest TE by a date, "trying many last stops costs one extra leg each".
+The build up to C3 depends on where and when an ascension starts, never on its target TE. When the note was written, searches redid it for every target they tried from the same start. The code said so itself: in By Egg Day, "trying many last stops costs one extra leg each".
 
 - **Measured once:** a test account at TE 250, 6 targets from 265 to 290. Six separate ascensions took 26.5 seconds. One shared build plus six short finishes took 4.4 seconds. The results were byte for byte the same: 6.1x faster.
-- **Estimated** for the 42-hour Highest TE by a date run: about 95 worker-hours instead of about 840, roughly 8-9x less work. The real gain depends on how often work is reused.
+- **Estimated** for the 42-hour By Egg Day run: about 95 worker-hours instead of about 840, roughly 8-9x less work. The real gain depends on how often work is reused.
 - Together with the 14900K, that 42-hour run might take about 3 hours (estimate).
 
 When the note was written (Oct 16, 2026), only **Continue my build-up** reused its build to C3 across the targets it priced, and the open problem was memory: one build with its actions is about 22 MB, so it couldn't simply be kept for every start. Since release 4, each worker keeps its last 8 builds in a trimmed form (only what the rest of the ascension reads, not every action) and reuses one when the next route starts from the same point, with identical results. What that changed in practice is measured on [[Long runs]] ("Faster since release 4").
