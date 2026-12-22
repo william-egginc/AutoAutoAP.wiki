@@ -89,7 +89,7 @@ A box beside Run on every search, with four helpers for runs left going for hour
 1. **Carry on by itself after a crash.** If the browser closes the page mid-run, the next time it opens it counts down 10 seconds (with a Cancel button) and carries on with fewer workers: about a quarter fewer, at least one fewer. It won't do this more than 3 times an hour, or for a run unfinished for over 24 hours. A page you reload or close on purpose is not carried on by itself.
 2. **Watch this run from a second tab and reopen it if it crashes.** Opens a small watcher tab that checks in about once a minute. If the run goes quiet for 2 minutes, it reopens the run's page (at most 3 times an hour), and the page carries on. Keep both tabs open. If the browser blocks the watcher as a pop-up, the box says how to allow it.
 3. **Watch this run from your phone.** See below.
-4. **Send my progress every 1 hour** (or 2 to 6 hours) **while this runs.** Puts your best so far on the [[Leaderboard]] as an in-progress row, with the CSV so far if "Send my CSV too" is ticked and diagnostics if "Also send diagnostics" is. Only when something new was priced. The finished run replaces it all. It asks for your OK when a run starts, unless you start it with "Send the result to the Leaderboard" ticked under Run. (Until Release 6 that was the **Find and submit** button.)
+4. **Send my progress every 1 hour** (or 2 to 6 hours) **while this runs.** Puts your best so far on the [[Leaderboard]] as an in-progress row, with the CSV so far if "Send my CSV too" is ticked. Only when something new was priced. The finished run replaces it all. It asks for your OK when a run starts, unless you start it with "Send the result to the Leaderboard" ticked under Run. (Until Release 6 that was the **Find and submit** button.)
 
 ## Carrying on after a crash or refresh
 
@@ -107,7 +107,6 @@ Carrying on replays every route already priced without simulating it again, then
 - **Run log (for checking):** on Fast and Exact (Target TE), a folded list of every stage and every accepted move, in order. Handy for bug reports.
 - **The black box:** a few KB in this browser that records what the page was doing every beat of a run (phase, progress, workers, tab hidden or not, memory where reported; the last 40 beats). It is how the page can tell you what happened after a crash. "Download the black box" saves it as a file. It isn't sent anywhere by itself.
 - **Download diagnostics** (Custom on Target TE): a small file of what the run was given. Attach it to a report.
-- **Also send diagnostics** (off unless you tick it, or tick "Tick this by default from now on"): memory readings, how many workers ran (and, since release 4, the worker-hours the whole run had, so a run whose worker count changed can still be compared fairly), any crash or carry-on, the run's size and time, the app version, and your browser and system. It goes with a result you share or a progress send, privately to Williamthe5thc, never on the Leaderboard, no player ID and no save. Kept for 180 days. See [[Privacy and security]].
 
 ## What the CSV says about a long run
 

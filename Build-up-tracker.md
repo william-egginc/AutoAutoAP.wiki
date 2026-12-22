@@ -114,3 +114,13 @@ A kept plan worked out by an older version of the page is dropped once and worke
 - [[Build-up and low-TE accounts]]
 - [[Game rules the planner follows]]
 - [[Releases]]
+
+## Changes since Release 10.3 (live as of Release 11.1)
+
+The sections above describe the tracker as it was at Release 10.3. Since then ([[Releases]]):
+
+- **Timing.** The tracker times buying from a played-through run: research is a bit quicker, and habs, vehicles, train cars, silos and artifact swaps count too (Release 10.15). It allows a couple of seconds per research and warns 30 minutes before a sale ends (Release 10.14).
+- **Re-timing.** Each newer save re-times the buys you have not made, and the buys in a check-in are listed in the game's research order (Release 10.12).
+- **Check-ins.** Missed check-ins fold into one "Due now" list (Release 10.14). Research buys close together are one check-in, so there are fewer of them, with "Next check-in" under Now (Release 11). The "at least 1 minute apart" rule above is the older grouping.
+- **Humility ships.** A "send your ships" line at each Humility stop follows the Humility stops choice on [[My runs]].
+- After a newer save or an account switch, a plan from a half-loaded farm is no longer kept (Release 10.18).

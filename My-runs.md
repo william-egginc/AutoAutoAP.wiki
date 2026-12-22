@@ -254,7 +254,7 @@ Anyone who knows your player ID can work out the same key and see or change the 
 
 ### The first answer for Target TE and Egg Day 2027
 
-For **Target TE** and **Egg Day 2027** only, when you follow nothing for that goal, the first answer you get becomes the route you follow and is saved online once, the same way as a press. That is the instant answer as its box shows it (with Prefer fewer ascensions honoured), or a Fast, Exact or Custom result that takes over Right now, whichever comes first. It happens only after your saved routes were read on this load, so a route you follow on another device is never replaced, and not for a goal you stopped following on this device. After that, a better answer only asks (**Follow it** or **Keep mine**).
+For **Target TE** and **Egg Day 2027** only, when you follow nothing for that goal, the first answer you get becomes the route you follow and is saved online once, the same way as a press. That is the instant answer as its box shows it (with Prefer fewer ascensions honoured), or a Fast, Exact or Custom result that takes over Right now, whichever comes first. It happens only after your saved routes were read on this load, so a route you follow on another device is never replaced, and not for a goal you stopped following in this browser. After that, a better answer only asks (**Follow it** or **Keep mine**).
 
 Every other goal (another date, a Fastest to N TE target of your own) is followed and saved when you press **Follow this route**.
 
@@ -517,3 +517,11 @@ Your player ID is not sent to the Leaderboard. It only picks which of this brows
 - [[Getting started]]
 - [[Privacy and security]]
 - [[Home]]
+
+## Changes since Release 10.3 (live as of Release 11.1)
+
+- **Humility stops** is a choice on this page, above the Build-up tracker (it moved here from Setup). The options are: **No ships** (no "send your ships" line in the tracker; your route does not change), **Ships, then shift** (adds a "send your ships" line at each Humility stop, and the route carries on as planned; your route does not change), **Wait for ships, then shift** (send your ships, then stay on Humility until they are back and your next Humility TE has come, whichever is later; every later date moves) and **Next TE, then leave** (your route stays on Humility until your next Humility TE, then carries on; every later date moves). While one of the last two is set, instant answers are off and the page works your route out exactly, which takes longer.
+- **Next step** leads with a shift that is due ("Shift to ... now"). On a fresh start, Right now and My runs show "Prestige now" and follow your newest save, not the old run's shift times (Release 10.5 to 10.7).
+- **A followed route** plans to finish your current ascension. A fresh start is offered only if it is over an hour sooner.
+- After a newer save or an account switch, Right now shows "Working out your shifts" once, instead of keeping a plan from a half-loaded farm (Release 10.18).
+- A run that finishes without being sent to the Leaderboard says so, with **Send it now** (Release 10.12).

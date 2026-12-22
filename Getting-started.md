@@ -41,7 +41,6 @@ Once a save is loaded, a box titled **Help improve the planner** sits just under
 
 - Share my runs on the leaderboard when I press a share button
 - Send my CSV with them (public)
-- Send private diagnostics with them
 - Share my search results (private, anonymous)
 
 It also has **Credit me as** (with a name) or **Stay anonymous**. Every choice starts unticked, and **Yes, help improve it** stays off until you tick at least one (**No thanks** is always there); **Yes to all** ticks all four, also turns on **Share my instant answer with my runs** and the Leaderboard tick under Run, and says yes in one press. Yes turns on what you ticked, for the account on screen only. Anything you leave unticked stays off. **No thanks** changes nothing and the box doesn't come back in this browser. **Credit me as** or **Stay anonymous** is one setting for the account: the same choice shows in Before you send and goes with each send. Either way, change or withdraw your answer later in Setup › Help improve the planner. See [[Privacy and security]] for what this sends.

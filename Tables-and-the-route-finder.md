@@ -119,7 +119,7 @@ A player above a table's top gets their one fresh ascension simulated live (`src
 When the route finder has nothing for the player's TE, the slot where the answer would be shows `src/components/auto/NoInstantAnswer.vue` (release 4) instead of the old amber note:
 
 - **When it appears:** the instant answer has settled with none. Either the player's TE is below the table's lowest start ("No instant answer below TE 120.", with "Your route starts at TE N." under it), or there is no table at all ("No instant answer for your TE yet.", `noInstantHeading(null)` in `src/search/autoWiden.ts`). The folded section's summary reads "none for your TE".
-- **On By Egg Day:** one button, **Get a quick estimate (about 10-15 min)** (`QUICK_ESTIMATE_LABEL`), with the line "A quick scan of 1 to 5 ascensions, then Fast and Exact near its best, held to about 15 min on this device. Stop keeps the best route so far." It runs the same fallback as Run Fast or Run Exact with no instant answer: the quick scan places a box per count around its best route, Fast and Exact's search covers those boxes, and at most one small widening round follows (`FALLBACK_BUDGET_SECONDS` = 900). While it runs, the card shows its status, **Stop & keep best**, and "Show its progress"; afterwards "See it under Fast and Exact". The button is greyed, with the reason, while Setup is still loading, another run is going, the save has a problem, or Run Fast or Run Exact would refuse (`quickEstimateIssue`). Details: [[Searches in detail]].
+- **On By Egg Day:** one button, **Get a quick estimate (about 10-15 min)** (`QUICK_ESTIMATE_LABEL`), with the line "A quick scan of 1 to 5 ascensions, then Fast and Exact near its best, held to about 15 min on this phone or computer. Stop keeps the best route so far." It runs the same fallback as Run Fast or Run Exact with no instant answer: the quick scan places a box per count around its best route, Fast and Exact's search covers those boxes, and at most one small widening round follows (`FALLBACK_BUDGET_SECONDS` = 900). While it runs, the card shows its status, **Stop & keep best**, and "Show its progress"; afterwards "See it under Fast and Exact". The button is greyed, with the reason, while Setup is still loading, another run is going, the save has a problem, or Run Fast or Run Exact would refuse (`quickEstimateIssue`). Details: [[Searches in detail]].
 - **On Fastest:** there is no quick estimate of its own, because Fastest's coarse scan was retired on Oct 12. The card says the quick estimate is on By Egg Day, with **Open By Egg Day**, and that Fast and Exact still runs here, "starting from a route spaced out from your TE".
 - The By Egg Day edge warning after such a run adds a line saying the search started from a rough guess (`bandCheck.ts` `noInstantAnswerText`).
 
@@ -232,13 +232,21 @@ This is a Node CLI, bundled by `vite.search.config.ts` (`npx vite build --config
 
 Gotcha from the maintainer's notes: `meta.json` keeps the last run's `from`/`to`, so set it to the full range before `--pack`.
 
+**Tables built by helpers.** Players who lend a PC don't build from git. They get a **kit** (a zip of about 1.7 MB), install only Node v23.10.0, and run `run-list.ps1`, which calls the generator once per job:
+
+```powershell
+node dist-nc\precompute.js --backup tables\sim5\start-state.json --combos tables\sim5\stage_combos3.json --combo <c> --generate --v2 --out out\<name> --from <a> --to <b> --jobs <n>
+```
+
+`dist-nc` is the sim5 bundle from commit `f50d32e04` (on the `sim5-tables` branch) with one cache, the structure cache in `virtue.ts`, switched off by a hand edit to the compiled file (7 Dec 2026). No branch reproduces it, so a build from the repository gives slightly different numbers until the cache patch lands. `pnpm tables:build` and `pnpm tables:verify` (on the `sim5-tables` branch only) are no longer the helper route. The helper's steps are on [[Helping build tables]]. Returned folders are checked with `--check-bin` on two machines before they go to the beta site.
+
 ## 12. The bit-check
 
 **What it verifies.** `--verify-cells` rebuilds sample cells with the code as it is now and compares `JSON.stringify` of the builds with the stored line. The files hold `JSON.stringify` of the same objects, so equal strings mean equal to the bit. It refuses a table built on another reference week, or with `--reference` given wrongly.
 
 **The guard.** `src/search/simVersion.spec.ts` hashes `SIM_SOURCES` (`src/engine`, `src/auto`, `tableBuild.ts`, `precomputedLeg.ts`; every `.ts` except specs) and compares the hash with `SIM_SOURCE_HASH`. When it fails, someone decides which case it is (`simVersion.ts`):
 
-- **Results changed:** bump `SIM_VERSION` (now `2026-10-21-egg-beta2`; `2026-10-13-lowte-gate` from Oct 13 to 21, 2026). Then regenerate the tables, or restamp them after a bit-check shows they are identical, and update the hash.
+- **Results changed:** bump `SIM_VERSION` (now `2026-11-14-sim5`; `2026-10-21-egg-beta2` from Oct 21 to Nov 14, 2026; `2026-10-13-lowte-gate` from Oct 13 to 21, 2026). Then regenerate the tables, or restamp them after a bit-check shows they are identical, and update the hash.
 - **Results unchanged** (bit-check all identical): update `SIM_SOURCE_HASH` only.
 
 Not everything a cell touches (`lib/`, `calculations/`) is hashed, so a change there needs a manual bump.

@@ -10,6 +10,7 @@ The planner is an unofficial fan tool built on **Joo's** Auto Ascension Planner 
 |---|---|
 | [[Architecture]] | Joo's simulator versus the AutoAutoAP layer, where AutoAutoAP hooks into the simulator, the shared build to C3, the SIM_VERSION guard, the data flow of one request, a module map |
 | [[Tables and the route finder]] | How the precomputed tables are built, gear keys and aliases, the k and scale correction, the bit-check, the generator, the route finder, what happens with no table for a TE, known errors |
+| [[Helping build tables]] | The steps for a player lending a Windows PC to build instant-answer tables: Node, the kit, the run script, stopping and resuming, what is sent back and how it is checked |
 | [[Searches in detail]] | The Run button and its Leaderboard tick, Fast and Exact and their stages, Custom (in code: the exhaustive search) and big boxes, By Egg Day and its no-instant-answer fallback, Prefer fewer ascensions, Awake hours, No prestige days and Time off, Try waiting before each prestige, Prestige by, what a CSV records, measured costs |
 | [[Reliability]] | The worker pool and memory, the per-ascension detail kept on disk (the leg spill), carry-on, the black box, delta CSVs, progress sends, the phone watch, hidden tabs |
 | [[Collector]] | The Cloudflare Worker: endpoints (including `/follow` and `/prefs`), keys, retention, the stored fields, quarantine, hidden rows, the hourly sweep |
@@ -20,7 +21,7 @@ The planner is an unofficial fan tool built on **Joo's** Auto Ascension Planner 
 
 1. The browser loads your save (through a small relay) and runs everything locally: the **instant answer** from a precomputed table, then, only when you press Run on the Search card, a **Fast**, **Exact** or **Custom** search that prices routes with the full simulator in web workers.
 2. The simulator itself (`src/auto`, `src/engine`) is Joo's. The AutoAutoAP layer (`src/search`, `src/stores/chainSearch.ts`, the workers, the tables) sits on top and calls it.
-3. A result row (and optionally a CSV and private diagnostics) goes to the **collector**, a Cloudflare Worker with KV and D1 storage, only when the player sends it: Run with "Send the result to the Leaderboard when it finishes" ticked, or a send button. The collector also keeps each account's followed route (`/follow`) and its sharing choices and Setup (`/prefs`), under a key made from the player ID, never the ID itself.
+3. A result row (and optionally a CSV) goes to the **collector**, a Cloudflare Worker with KV and D1 storage, only when the player sends it: Run with "Send the result to the Leaderboard when it finishes" ticked, or a send button. The collector also keeps each account's followed route (`/follow`) and its sharing choices and Setup (`/prefs`), under a key made from the player ID, never the ID itself.
 4. A guard (`src/search/simVersion.spec.ts`) hashes the simulator sources, so a change that could alter results cannot slip past the tables built from it.
 5. The same search code runs on Node for the command line (`scripts/fastsearch.ts`, `scripts/siteRun.ts`), for runs too long for a browser tab.
 

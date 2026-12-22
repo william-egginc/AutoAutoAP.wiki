@@ -128,7 +128,7 @@ Option 3, "Use fewer workers", was retired on Oct 11. `readOptions` always reads
 - **Across a reload and a carry-on.** From Nov 13 the box also keeps a **page load** entry (how the page was opened, and how long since the last beat it found) and a **carry on** entry (Stepping away?'s countdown carried the run on, or the player did), with the save the run carried on from. The second-tab watcher notes how it reopened the page. The download shows the box as it is now (live) and the last save in the beats, so a page that died, reloaded and carried on no longer reads as one long stall. These live in `lib/blackBoxDiag.ts`, outside the result code hash.
 - **Sent?** Never by itself. "Download the black box" saves the full report.
 
-**Diagnostics.** "Also send diagnostics" sends `diagnosticsSummary`. It holds:
+**Diagnostics.** (No longer sent: the "Also send diagnostics" choice was removed in Dec 2026, and ones sent before are kept until they expire.) It sent `diagnosticsSummary`, which held:
 
 - browser family and OS, cores, workers, carry-ons;
 - whether the last visit crashed, and the crash beat, trimmed;
@@ -141,7 +141,7 @@ Never in it: player ID, save, run note or user-agent string. The collector store
 
 "Send best so far" and "Send my progress every N hours" (`src/search/progressSend.ts`, `src/search/bestSoFarAuto.ts`, `src/search/submission.ts` `asProvisional`).
 
-- **The row.** A progress send posts a provisional row (`provisional: true`, `progress: {done, total}`), plus the CSV so far and, if ticked, diagnostics. A later send or the final row replaces it (`replaces: <id>`). A Custom run's (in code: a full sweep's) provisional row is marked `stoppedEarly`, with no `proof` and no `rechecks`.
+- **The row.** A progress send posts a provisional row (`provisional: true`, `progress: {done, total}`), plus the CSV so far. A later send or the final row replaces it (`replaces: <id>`). A Custom run's (in code: a full sweep's) provisional row is marked `stoppedEarly`, with no `proof` and no `rechecks`.
 - **Spacing:**
   - The app waits `BEST_SO_FAR_GAP_MS = 30 min` between sends.
   - The automatic interval is 1-6 h (`AUTO_EVERY_MIN`, default 60 min), checked on a 15-s ticker.

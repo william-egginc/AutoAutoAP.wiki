@@ -256,3 +256,7 @@ On By Egg Day, no search up to Oct 13, 2026 beat the instant answer's TE, but th
 - [[My runs]]
 - [[Long runs]]
 - [[FAQ]]
+
+## Changes since Release 10.3 (live as of Release 11.1)
+
+Instant answers cover more gear at lower TE, including weaker earnings sets from TE 60 (Release 10.12). They match your gear the same way every time, and some gear sets get more accurate dates (Release 10.14). With **Wait for ships, then shift** or **Next TE, then leave** set on [[My runs]], instant answers are off and the page works the route out exactly.

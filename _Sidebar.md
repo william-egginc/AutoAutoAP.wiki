@@ -27,6 +27,7 @@
 - [[How it works in pseudocode]]
 - [[Architecture]]
 - [[Tables and the route finder]]
+- [[Helping build tables]]
 - [[Searches in detail]]
 - [[Reliability]]
 - [[Collector]]

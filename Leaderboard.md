@@ -91,10 +91,10 @@ If you said yes in the **Help improve the planner** box (see [[Getting started]]
 
 ### Your yes is remembered per account
 
-The acknowledgement, and the other yes/no boxes (Send my CSV too, the diagnostics default, Share my search results, Share my instant answer with my runs, the Stepping away? options, a Science sweep's "I understand"), all work the same way:
+The acknowledgement, and the other yes/no boxes (Send my CSV too, Share my search results, Share my instant answer with my runs, the Stepping away? options, a Science sweep's "I understand"), all work the same way:
 
 - Your choice is kept **for each account**, in this browser, filed under a scrambled form of the account, never under the player ID. A yes for one account is never carried to another.
-- The sharing choices (the acknowledgement, Send my CSV too, the diagnostics default, Share my search results and Share my instant answer with my runs) are also saved online for the account, under a code made from your player ID, so another browser starts with them. The Stepping away? options and a sweep's "I understand" stay in this browser. See "Saved online" on [[Getting started]].
+- The sharing choices (the acknowledgement, Send my CSV too, Share my search results and Share my instant answer with my runs) are also saved online for the account, under a code made from your player ID, so another browser starts with them. The Stepping away? options and a sweep's "I understand" stay in this browser. See "Saved online" on [[Getting started]].
 - Once agreed, the box has **Remember my choice for this account** (on to start with), **Withdraw** and **Done**. With Remember off, the yes lasts for this visit only.
 - A remembered yes folds to **one line**: a tick, a short summary, and **Change**. Untick that line to turn it off in one click.
 - **Withdrawing applies at once.** It stops a Run's final send, Send best so far, the automatic progress sends, a run carried on after a crash, and kept unsent results from going on that yes.
@@ -123,10 +123,6 @@ Named rows sent from the same browser code are shown as one player. Anonymous ro
 - Nothing is sent until you tick the agreement. Once you have, the CSV box starts ticked. Untick it to send the headline alone.
 - The CSV is **public**. Anyone can download the CSV of a row from the Leaderboard.
 - The Science sweep runner always sends one.
-
-### Private diagnostics
-
-**Also send diagnostics** sends memory readings, how many workers ran, any crash or carry-on, the run's size and time, the app version, and your browser and system. They go privately to the planner's maintainer and are never shown on the Leaderboard. Off unless you tick it. "Tick this by default from now on" saves the choice.
 
 ### Sharing search results with the maintainer
 

@@ -4,6 +4,65 @@ What changed on the planner at <https://egg.williamstest.fyi/>, newest first, wi
 
 Dates and times are Mountain time (MDT until Nov 1, 2026, MST after). Each dated heading is when the update went live on the site. The numbered releases are the bigger updates from Oct 15, 2026 on. Smaller updates before them are listed by date.
 
+## Release 11.2: Dec 22, 2026
+
+> Changed: Diagnostics are no longer sent
+
+- **Diagnostics.** The planner no longer asks to send diagnostics with a run, and this site sends none, whatever you chose before. (The beta site still has the choice.) Ones already sent are kept until they expire (180 days).
+
+## Release 11.1: Dec 22, 2026
+
+> New: A small fix for loading another account while a run is going
+
+- **Another account loaded mid-run.** A run keeps its own account: if you load another account while it runs, nothing of the run goes under the other account's name, its sharing choice or its code.
+
+## Release 11: Dec 18, 2026, 5:02 PM
+
+> New: Fewer check-ins in the Build-up tracker, "Next check-in" under Now, and a new Humility option, "Wait for ships, then shift"
+
+- **Fewer check-ins.** Research buys close together are now one check-in, so there are fewer, with "Next check-in" under Now. See [[Build-up tracker]].
+- **Humility stops.** The choice is on [[My runs]], above the Build-up tracker. The options are No ships, Ships, then shift, Wait for ships, then shift, and Next TE, then leave. The last two change your route, and every later date moves.
+- Kept answers are worked out again once.
+
+## Release 10.18: Dec 12, 2026, about 4:10 PM
+
+> Fixed: the tracker and Right now could keep a plan from a half-loaded farm
+
+- **After a newer save or switching accounts**, the tracker and Right now could keep a plan made from a half-loaded farm. Once after this update, Right now shows "Working out your shifts" for a while.
+
+## Release 10.15: Dec 9, 2026
+
+> New: The Build-up tracker times buying from a played-through run
+
+- Research is a bit quicker, and habs, vehicles, train cars, silos and artifact swaps now count too.
+
+## Release 10.14: Dec 7, 2026
+
+> New: Instant answers match your gear the same way every time; tracker timing; choices saved on leave
+
+- **Instant answers** match your gear the same way every time, and some gear sets get more accurate dates.
+- **The Build-up tracker** allows a couple of seconds per research, warns 30 minutes before a sale ends, and folds missed check-ins into one "Due now" list.
+- **Choices you change just before leaving the page** are now saved.
+
+## Release 10.12: Dec 5, 2026
+
+> New: Low-TE instant answers, tracker re-time, a line for a run that was not sent, and the calendar starts ticked
+
+- **Instant answers** cover more gear at lower TE, including weaker earnings sets from TE 60.
+- **The Build-up tracker** re-times the buys you have not made from each newer save, and lists the buys in each check-in in the game's research order.
+- **A run that finishes without being sent to the Leaderboard** now says so, with Send it now.
+- **Put my plan in my calendar** starts ticked in Setup. Nothing is shared and no link is made until you press Get link, and unticking it stops every link.
+
+## Releases 10.5 to 10.7: Dec 4, 2026
+
+> New: Next step leads with a shift that is due, and several plan fixes
+
+- **Next step** leads with a shift that is due ("Shift to ... now"). The Build-up tracker no longer says you are behind on skipped optional buys or check-ins, and the first Curiosity stop keeps its Kindness time.
+- **Right now and My runs** show "Prestige now" on a fresh start and follow your newest save, not the old run's shift times.
+- **A followed route** plans to finish your current ascension. A fresh start is offered only if it is over an hour sooner.
+- **Continue my build-up** no longer adds Kindness or Integrity shifts you have already done, and a Humility farm past the opening keeps the gear it wears.
+- Odd lines like "73 billion days sooner" are gone, and the "best by Egg Day" box compares like with like.
+
 ## Release 10.3: Nov 26, 2026, 3:01 PM
 
 > New: Two small fixes to the tour pictures
